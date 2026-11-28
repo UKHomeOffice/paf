@@ -4,6 +4,9 @@ import AxeBuilder from '@axe-core/playwright';
 export class basePage {
   readonly page: Page;
   readonly headerText: Locator;
+  readonly dateDay: Locator;
+  readonly dateMonth: Locator;
+  readonly dateYear: Locator;
   readonly continueButton: Locator;
   readonly submitButton: Locator;
   readonly thereIsAProblemText: Locator;
@@ -12,6 +15,9 @@ export class basePage {
   constructor(page: Page) {
     this.page = page;
     this.headerText = page.locator('h1');
+    this.dateDay = page.locator('input[id*="day"]');
+    this.dateMonth = page.locator('input[id*="month"]');
+    this.dateYear = page.locator('input[id*="year"]');
     this.continueButton = page.getByRole('button', { name: /^(Continue|Save and continue)$/ });
     this.submitButton = page.getByRole('button', { name: /^(Submit|Confirm submission)$/ });
     this.thereIsAProblemText = page.locator('#error-summary-title');
@@ -94,17 +100,11 @@ export class basePage {
     }
   }
 
-  async fillDateByPrefix(prefix: string, value: string) {
+  async enterDateOrDob(value: string) {
     const [day, month, year] = value.split('/');
-
-    await this.fillIfPresent(`${prefix}-day`, day);
-    await this.fillIfPresent(`${prefix}-month`, month);
-    await this.fillIfPresent(`${prefix}-year`, year);
-  }
-
-  async autocompleteById(id: string, value: string) {
-    await this.fillIfPresent(id, value);
-    await this.page.keyboard.press('Tab');
+    await this.clearAndEnterTextInElement(this.dateDay, day);
+    await this.clearAndEnterTextInElement(this.dateMonth, month);
+    await this.clearAndEnterTextInElement(this.dateYear, year);
   }
 
   async completeTextPage(ids: string[], value: string) {

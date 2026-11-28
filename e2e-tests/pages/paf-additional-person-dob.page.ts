@@ -13,7 +13,7 @@ export class pafAdditionalPersonDobPage extends basePage {
 
   async answerAdditionalPersonDateOfBirth() {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.fillDateByPrefix('personAddDob', c.DOB);
+    await this.enterDateOrDob(c.DOB);
     await this.clickContinueButton();
   }
 }

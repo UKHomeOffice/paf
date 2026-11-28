@@ -24,7 +24,7 @@ export class pafCrimeDateTimeCrimeWillHappenPage extends basePage {
 
   async answerCrimeDateTime() {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.fillDateByPrefix('date-crime-will-happen', c.FUTURE_DATE);
+    await this.enterDateOrDob(c.FUTURE_DATE);
     await this.clearAndEnterTextInElement(this.timeCrimeWillHappenHour, c.TIME_HOUR);
     await this.clearAndEnterTextInElement(this.timeCrimeWillHappenMinute, c.TIME_MINUTE);
     await this.clickContinueButton();
