@@ -51,21 +51,20 @@ export class basePage {
     await this.submitButton.click();
   }
 
-  async selectByLabel(label: string) {
-    const roleOption = this.page
-      .getByRole('radio', { name: label, exact: true })
-      .or(this.page.getByRole('checkbox', { name: label, exact: true }));
+  async selectRadioOrCheckOptionWithText(optionText: string) {
+    const roleOption = this.page.getByRole('radio', { name: optionText, exact: true })
+      .or(this.page.getByRole('checkbox', { name: optionText, exact: true }));
 
     if (await roleOption.count()) {
       await roleOption.first().click();
       return;
     }
 
-    await this.page.getByLabel(label, { exact: true }).click();
+    await this.page.getByLabel(optionText, { exact: true }).click();
   }
 
   async selectAndContinue(label: string) {
-    await this.selectByLabel(label);
+    await this.selectRadioOrCheckOptionWithText(label);
     await this.clickContinueButton();
   }
 
@@ -76,8 +75,9 @@ export class basePage {
     await this.selectAndContinue(label);
   }
 
-  async fillById(id: string, value: string) {
-    await this.page.locator(`#${id}`).fill(value);
+  async clearAndEnterTextInElement(locator: Locator, text: string) {
+    await locator.fill(text);
+    await locator.press('Tab');
   }
 
   async fillIfPresent(id: string, value: string) {
@@ -92,15 +92,6 @@ export class basePage {
     for (const id of ids) {
       await this.fillIfPresent(id, value);
     }
-  }
-
-  async enterDateByLegend(legend: string, value: string) {
-    const [day, month, year] = value.split('/');
-    const group = this.page.getByRole('group', { name: legend });
-
-    await group.getByLabel('Day').fill(day);
-    await group.getByLabel('Month').fill(month);
-    await group.getByLabel('Year').fill(year);
   }
 
   async fillDateByPrefix(prefix: string, value: string) {
@@ -127,5 +118,11 @@ export class basePage {
 
   async getErrorSummaryListText(): Promise<string | null> {
     return await this.errorSummaryList.textContent();
+  }
+
+  generateRandomAlphabetString(length: number): string {
+    if (!Number.isSafeInteger(length) || length < 0) throw new Error(`Invalid random string length: ${length}`);
+    const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
+    return Array.from({ length }, () => alphabet[Math.floor(Math.random() * alphabet.length)]).join('');
   }
 }

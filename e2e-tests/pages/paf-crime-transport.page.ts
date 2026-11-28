@@ -19,35 +19,35 @@ export class pafCrimeTransportPage extends basePage {
       case 'No':
         return this.crimeTransportNoAnswer();
       case 'Vehicle':
-        await this.selectByLabel('Yes');
+        await this.selectRadioOrCheckOptionWithText('Yes');
         await this.crimeTransportVehicleAnswer();
         break;
       case 'Boat':
-        await this.selectByLabel('Yes');
+        await this.selectRadioOrCheckOptionWithText('Yes');
         await this.crimeTransportBoatAnswer();
         break;
       case 'Train':
-        await this.selectByLabel('Yes');
+        await this.selectRadioOrCheckOptionWithText('Yes');
         await this.crimeTransportTrainAnswer();
         break;
       case 'Aeroplane':
-        await this.selectByLabel('Yes');
+        await this.selectRadioOrCheckOptionWithText('Yes');
         await this.crimeTransportAeroplaneAnswer();
         break;
       case 'All':
-        await this.selectByLabel('Yes');
+        await this.selectRadioOrCheckOptionWithText('Yes');
         await this.crimeTransportVehicleAnswer();
         await this.crimeTransportBoatAnswer();
         await this.crimeTransportTrainAnswer();
         await this.crimeTransportAeroplaneAnswer();
         break;
       case 'Vehicle, Train':
-        await this.selectByLabel('Yes');
+        await this.selectRadioOrCheckOptionWithText('Yes');
         await this.crimeTransportVehicleAnswer();
         await this.crimeTransportTrainAnswer();
         break;
       case 'Boat, Train, Vehicle':
-        await this.selectByLabel('Yes');
+        await this.selectRadioOrCheckOptionWithText('Yes');
         await this.crimeTransportBoatAnswer();
         await this.crimeTransportTrainAnswer();
         await this.crimeTransportVehicleAnswer();
@@ -60,19 +60,19 @@ export class pafCrimeTransportPage extends basePage {
   }
 
   async crimeTransportVehicleAnswer() {
-    await this.selectByLabel('Vehicle');
+    await this.selectRadioOrCheckOptionWithText('Vehicle');
   }
 
   async crimeTransportBoatAnswer() {
-    await this.selectByLabel('Boat');
+    await this.selectRadioOrCheckOptionWithText('Boat');
   }
 
   async crimeTransportTrainAnswer() {
-    await this.selectByLabel('Train');
+    await this.selectRadioOrCheckOptionWithText('Train');
   }
 
   async crimeTransportAeroplaneAnswer() {
-    await this.selectByLabel('Aeroplane');
+    await this.selectRadioOrCheckOptionWithText('Aeroplane');
   }
 
   async crimeTransportIdontKnowAnswer() {

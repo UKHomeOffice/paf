@@ -14,7 +14,7 @@ export class pafOtherInformationAnotherCrimePage extends basePage {
   async answerAnotherCrime(value: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     if (value.trim().toLowerCase() === 'yes') {
-      await this.selectByLabel('Yes');
+      await this.selectRadioOrCheckOptionWithText('Yes');
       await this.fillIfPresent('other-info-another-crime-description', c.TEXT);
       await this.clickContinueButton();
     } else {

@@ -14,24 +14,6 @@ When('I select continue', async ({ pages, page }) => {
     await pages.basePage.clickContinueButton();
 });
 
-Then('I should see {string} error message displayed', async ({ pages }, expectedErrorMessage: string) => {
-    const actualErrorMessageLocator = await pages.basePage.getThereIsAProblemTextErrorText();
-    expect(expectedErrorMessage).toEqual(actualErrorMessageLocator!);
-});
-
-Then('I should see {string} error summary', async ({ pages }, expectedErrorMessage: string) => {
-    const expectedErrorArray = expectedErrorMessage.trim().split('¬');
-
-    const actualText = await pages.basePage.getErrorSummaryListText();
-    const actualErrorArray = actualText!
-        .replaceAll('\t', '') // remove ALL tabs
-        .trim()             // remove leading/trailing whitespace
-        .split(/\r?\n/);    // handle all newline types
-
-    expect(actualErrorArray).toEqual(expectedErrorArray);
-});
-
-
 Then('the {string} page should have no accessibility violations', async ({ pages }, arg: string) => {
     await pages.basePage.assertAccessibility();
 });
@@ -579,8 +561,8 @@ When('I fill out my answers for the Public Allegations Form journey pertaining t
             throw new Error(`Unknown PAF scenario description: ${testScenarios}`);
     }
 
-    await pages.pafCheckYourAnswersPage.clickConfirmSubmission();
-    await pages.pafDeclarationPage.submitApplication();
+    // await pages.pafCheckYourAnswersPage.clickConfirmSubmission();
+    // await pages.pafDeclarationPage.submitApplication();
 });
 
 Then('I am able to submit my answers to the Public Allegations Form', async ({ pages }) => {

@@ -13,7 +13,7 @@ export class pafPersonStudyInstitutionOwnerPage extends basePage {
   async answerInstitutionOwnerKnowledge(value: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     if (value.trim().toLowerCase() === 'yes') {
-      await this.selectByLabel('Yes');
+      await this.selectRadioOrCheckOptionWithText('Yes');
       await this.fillIfPresent('report-person-study-institution-owner', c.TEXT);
       await this.clickContinueButton();
     } else {

@@ -14,7 +14,7 @@ export class pafOrganisationCompanyOwnerPage extends basePage {
   async answerOrganisationOwnerKnowledge(value: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     if (value.trim().toLowerCase() === 'yes') {
-      await this.selectByLabel('Yes');
+      await this.selectRadioOrCheckOptionWithText('Yes');
       await this.fillIfPresent('company-owner', c.TEXT);
       await this.clickContinueButton();
     } else {

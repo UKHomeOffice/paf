@@ -13,7 +13,7 @@ export class pafAboutYouContactPage extends basePage {
 
   async answerAboutYouContactDetails() {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.selectByLabel('Yes');
+    await this.selectRadioOrCheckOptionWithText('Yes');
     await this.fillIfPresent('contact-number', c.TELEPHONE);
     await this.fillIfPresent('when-to-contact', c.TEXT);
     await this.clickContinueButton();

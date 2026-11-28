@@ -16,7 +16,7 @@ export class pafCrimeAnotherLocationPage extends basePage {
 
     await this.assertPageTitle(await this.expectedPageTitle());
     if (value.trim().toLowerCase() === 'yes') {
-      await this.selectByLabel('Yes');
+      await this.selectRadioOrCheckOptionWithText('Yes');
       await this.fillMany(
         [
           'crime-another-location-address-line1',

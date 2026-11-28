@@ -1,7 +1,21 @@
 import { basePage } from './base-page';
 import { ConstantsLib as c } from '../utility-helper/constants-lib';
+import { Page } from '@playwright/test';
 
 export class pafCrimeWhenCrimeHappenedPage extends basePage {
+
+  readonly happeningNowInfo: string;
+  readonly ongoingInfo: string;
+  readonly alreadyHappenedInfo: string;
+
+
+  constructor(page: Page) {
+    super(page);
+    this.happeningNowInfo = "happening-now-info";
+    this.ongoingInfo = "ongoing-info";
+    this.alreadyHappenedInfo = "already-happened-info";
+  }
+
   async expectedPageTitle(): Promise<string> {
     const title = await this.page.title();
 
@@ -15,16 +29,16 @@ export class pafCrimeWhenCrimeHappenedPage extends basePage {
 
     switch (value) {
       case 'Happening now':
-        await this.selectByLabel('Happening now');
-        await this.fillIfPresent('happening-now-info', c.TEXT);
+        await this.selectRadioOrCheckOptionWithText('Happening now');
+        await this.fillIfPresent(this.happeningNowInfo, c.TEXT);
         return this.clickContinueButton();
       case 'Ongoing':
-        await this.selectByLabel('Ongoing');
-        await this.fillIfPresent('ongoing-info', c.TEXT);
+        await this.selectRadioOrCheckOptionWithText('Ongoing');
+        await this.fillIfPresent(this.ongoingInfo, c.TEXT);
         return this.clickContinueButton();
       case 'Already happened':
-        await this.selectByLabel('Already happened');
-        await this.fillIfPresent('already-happened-info', c.TEXT);
+        await this.selectRadioOrCheckOptionWithText('Already happened');
+        await this.fillIfPresent(this.alreadyHappenedInfo, c.TEXT);
         return this.clickContinueButton();
       case 'Not yet happened':
         return await this.selectAndContinue('Not yet happened');

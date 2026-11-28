@@ -14,7 +14,7 @@ export class pafPersonTransportVehicleTypePage extends basePage {
     const parentLabel = this.vehicleParentLabel(vehicleType);
 
     if (parentLabel) {
-      await this.selectByLabel(parentLabel);
+      await this.selectRadioOrCheckOptionWithText(parentLabel);
     }
 
     await this.selectAndContinue(vehicleType);
