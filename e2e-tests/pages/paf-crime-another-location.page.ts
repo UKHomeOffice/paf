@@ -1,7 +1,20 @@
 import { basePage } from './base-page';
 import { ConstantsLib as c } from '../utility-helper/constants-lib';
 
+import type { Locator, Page } from '@playwright/test';
+
 export class pafCrimeAnotherLocationPage extends basePage {
+  readonly crimeAnotherLocationAddressPostcode: Locator;
+  readonly crimeAnotherLocationPhone: Locator;
+  readonly crimeAnotherLocationCountry: Locator;
+
+  constructor(page: Page) {
+    super(page);
+    this.crimeAnotherLocationAddressPostcode = page.locator('#crime-another-location-address-postcode');
+    this.crimeAnotherLocationPhone = page.locator('#crime-another-location-phone');
+    this.crimeAnotherLocationCountry = page.locator('#crime-another-location-country');
+  }
+
   async expectedPageTitle(): Promise<string> {
     const title = await this.page.title();
 
@@ -26,9 +39,9 @@ export class pafCrimeAnotherLocationPage extends basePage {
         ],
         c.ADDRESS_LINE_1
       );
-      await this.fillIfPresent('crime-another-location-address-postcode', c.POSTCODE);
-      await this.fillIfPresent('crime-another-location-phone', c.TELEPHONE);
-      await this.autocompleteById('crime-another-location-country', c.COUNTRY_UK);
+      await this.clearAndEnterTextInElement(this.crimeAnotherLocationAddressPostcode, c.POSTCODE);
+      await this.clearAndEnterTextInElement(this.crimeAnotherLocationPhone, c.TELEPHONE);
+      await this.clearAndEnterTextInElement(this.crimeAnotherLocationCountry, c.COUNTRY_UK);
       await this.clickContinueButton();
     } else {
       await this.crimeAnotherLocationNoAnswer();

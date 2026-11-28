@@ -1,7 +1,20 @@
 import { basePage } from './base-page';
 import { ConstantsLib as c } from '../utility-helper/constants-lib';
 
+import type { Locator, Page } from '@playwright/test';
+
 export class pafOrganisationCompanyContactPage extends basePage {
+  readonly companyPhone: Locator;
+  readonly companyEmail: Locator;
+  readonly companyWebsite: Locator;
+
+  constructor(page: Page) {
+    super(page);
+    this.companyPhone = page.locator('#company-phone');
+    this.companyEmail = page.locator('#company-email');
+    this.companyWebsite = page.locator('#company-website');
+  }
+
   async expectedPageTitle(): Promise<string> {
     const title = await this.page.title();
 
@@ -13,9 +26,9 @@ export class pafOrganisationCompanyContactPage extends basePage {
 
   async answerOrganisationContactDetails() {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.fillIfPresent('company-phone', c.TELEPHONE);
-    await this.fillIfPresent('company-email', c.SAS_HOF_EMAIL);
-    await this.fillIfPresent('company-website', c.WEBSITE);
+    await this.clearAndEnterTextInElement(this.companyPhone, c.TELEPHONE);
+    await this.clearAndEnterTextInElement(this.companyEmail, c.SAS_HOF_EMAIL);
+    await this.clearAndEnterTextInElement(this.companyWebsite, c.WEBSITE);
     await this.clickContinueButton();
   }
 }

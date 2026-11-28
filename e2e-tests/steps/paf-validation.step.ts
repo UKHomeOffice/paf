@@ -46,15 +46,15 @@ When('I choose to select {string} and enter {string} characters in {string} page
             var value = pages.pafCrimeWhenCrimeHappenedPage.generateRandomAlphabetString(parseInt(charLenght));
             if (option === 'Happening now') {
                 await pages.pafCrimeWhenCrimeHappenedPage.selectRadioOrCheckOptionWithText('Happening now');
-                await pages.pafCrimeWhenCrimeHappenedPage.fillIfPresent(pages.pafCrimeWhenCrimeHappenedPage.happeningNowInfo, value);
+                await pages.pafCrimeWhenCrimeHappenedPage.clearAndEnterTextInElement(pages.pafCrimeWhenCrimeHappenedPage.happeningNowInfo, value);
             }
             if (option === 'Ongoing') {
                 await pages.pafCrimeWhenCrimeHappenedPage.selectRadioOrCheckOptionWithText('Ongoing');
-                await pages.pafCrimeWhenCrimeHappenedPage.fillIfPresent(pages.pafCrimeWhenCrimeHappenedPage.ongoingInfo, value);
+                await pages.pafCrimeWhenCrimeHappenedPage.clearAndEnterTextInElement(pages.pafCrimeWhenCrimeHappenedPage.ongoingInfo, value);
             }
             if (option === 'Already happened') {
                 await pages.pafCrimeWhenCrimeHappenedPage.selectRadioOrCheckOptionWithText('Already happened');
-                await pages.pafCrimeWhenCrimeHappenedPage.fillIfPresent(pages.pafCrimeWhenCrimeHappenedPage.alreadyHappenedInfo, value);
+                await pages.pafCrimeWhenCrimeHappenedPage.clearAndEnterTextInElement(pages.pafCrimeWhenCrimeHappenedPage.alreadyHappenedInfo, value);
             }
             break;
 

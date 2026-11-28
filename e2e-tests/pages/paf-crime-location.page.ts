@@ -1,7 +1,20 @@
 import { basePage } from './base-page';
 import { ConstantsLib as c } from '../utility-helper/constants-lib';
 
+import type { Locator, Page } from '@playwright/test';
+
 export class pafCrimeLocationPage extends basePage {
+  readonly crimeLocationAddressPostcode: Locator;
+  readonly crimeLocationPhone: Locator;
+  readonly crimeLocationCountry: Locator;
+
+  constructor(page: Page) {
+    super(page);
+    this.crimeLocationAddressPostcode = page.locator('#crime-location-address-postcode');
+    this.crimeLocationPhone = page.locator('#crime-location-phone');
+    this.crimeLocationCountry = page.locator('#crime-location-country');
+  }
+
   async expectedPageTitle(): Promise<string> {
     const title = await this.page.title();
 
@@ -24,9 +37,9 @@ export class pafCrimeLocationPage extends basePage {
         ],
         c.ADDRESS_LINE_1
       );
-      await this.fillIfPresent('crime-location-address-postcode', c.POSTCODE);
-      await this.fillIfPresent('crime-location-phone', c.TELEPHONE);
-      await this.autocompleteById('crime-location-country', c.COUNTRY_UK);
+      await this.clearAndEnterTextInElement(this.crimeLocationAddressPostcode, c.POSTCODE);
+      await this.clearAndEnterTextInElement(this.crimeLocationPhone, c.TELEPHONE);
+      await this.clearAndEnterTextInElement(this.crimeLocationCountry, c.COUNTRY_UK);
       await this.clickContinueButton();
     } else {
           await this.selectAndContinue('No');

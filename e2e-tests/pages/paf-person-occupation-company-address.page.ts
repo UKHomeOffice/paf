@@ -1,7 +1,20 @@
 import { basePage } from './base-page';
 import { ConstantsLib as c } from '../utility-helper/constants-lib';
 
+import type { Locator, Page } from '@playwright/test';
+
 export class pafPersonOccupationCompanyAddressPage extends basePage {
+  readonly reportPersonOccupationCompanyAddressPostcode: Locator;
+  readonly reportPersonOccupationCompanyPhone: Locator;
+  readonly reportPersonOccupationCompanyEmail: Locator;
+
+  constructor(page: Page) {
+    super(page);
+    this.reportPersonOccupationCompanyAddressPostcode = page.locator('#report-person-occupation-company-address-postcode');
+    this.reportPersonOccupationCompanyPhone = page.locator('#report-person-occupation-company-phone');
+    this.reportPersonOccupationCompanyEmail = page.locator('#report-person-occupation-company-email');
+  }
+
   async expectedPageTitle(): Promise<string> {
     const title = await this.page.title();
 
@@ -21,9 +34,8 @@ export class pafPersonOccupationCompanyAddressPage extends basePage {
       ],
       c.ADDRESS_LINE_1
     );
-    await this.fillIfPresent('report-person-occupation-company-address-postcode', c.POSTCODE);
-    await this.fillIfPresent('report-person-occupation-company-phone', c.TELEPHONE);
-    await this.fillIfPresent('report-person-occupation-company-email', c.SAS_HOF_EMAIL);
+    await this.clearAndEnterTextInElement(this.reportPersonOccupationCompanyAddressPostcode, c.POSTCODE);
+    await this.clearAndEnterTextInElement(this.reportPersonOccupationCompanyPhone, c.TELEPHONE);
     await this.clickContinueButton();
   }
 }

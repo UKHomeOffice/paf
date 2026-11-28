@@ -1,7 +1,16 @@
 import { basePage } from './base-page';
 import { ConstantsLib as c } from '../utility-helper/constants-lib';
 
+import type { Locator, Page } from '@playwright/test';
+
 export class pafPersonAddressOutsideUkPage extends basePage {
+  readonly reportPersonLocationOutsideUkAddressCountry: Locator;
+
+  constructor(page: Page) {
+    super(page);
+    this.reportPersonLocationOutsideUkAddressCountry = page.locator('#report-person-location-outside-uk-address-country');
+  }
+
   async expectedPageTitle(): Promise<string> {
     const title = await this.page.title();
 
@@ -22,7 +31,7 @@ export class pafPersonAddressOutsideUkPage extends basePage {
       ],
       c.ADDRESS_LINE_1
     );
-    await this.autocompleteById('report-person-location-outside-uk-address-country', c.COUNTRY);
+    await this.clearAndEnterTextInElement(this.reportPersonLocationOutsideUkAddressCountry, c.COUNTRY);
     await this.clickContinueButton();
   }
 }

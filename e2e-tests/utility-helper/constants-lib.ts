@@ -21,6 +21,7 @@ export class ConstantsLib {
     static readonly TELEPHONE = '02087364536';
     static readonly TRAVEL_DETAILS = '0000000000';
     static readonly SAS_HOF_EMAIL = requiredEnv('SAS_HOF_EMAIL');
+    static readonly URL = 'https://www.example.com';
     static readonly WEBSITE = 'https://www.example.com';
     static readonly COMPANY_NAME = 'Test UK Ltd';
     static readonly FLIGHT_NUMBER = 'BA123';
