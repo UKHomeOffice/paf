@@ -5,10 +5,12 @@ import type { Locator, Page } from '@playwright/test';
 
 export class pafPersonStudyInstitutionOwnerPage extends basePage {
   readonly reportPersonStudyInstitutionOwner: Locator;
+  readonly whoOwnsOrManages: Locator;
 
   constructor(page: Page) {
     super(page);
     this.reportPersonStudyInstitutionOwner = page.locator('#report-person-study-institution-owner');
+    this.whoOwnsOrManages = page.locator('#report-person-study-manager');
   }
 
   async expectedPageTitle(): Promise<string> {
@@ -21,6 +23,7 @@ export class pafPersonStudyInstitutionOwnerPage extends basePage {
 
   async answerInstitutionOwnerKnowledge(value: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
+    await this.clearAndEnterTextInElement(this.whoOwnsOrManages, c.TEXT);
     await this.answerYesNoUnknown(value);
   }
 }

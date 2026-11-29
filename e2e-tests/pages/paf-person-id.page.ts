@@ -1,7 +1,20 @@
 import { basePage } from './base-page';
 import { ConstantsLib as c } from '../utility-helper/constants-lib';
 
+import type { Locator, Page } from '@playwright/test';
+
 export class pafPersonIdPage extends basePage {
+  readonly reportPersonPassport: Locator;
+  readonly reportPersonId: Locator;
+  readonly reportPersonNi: Locator;
+
+  constructor(page: Page) {
+    super(page);
+    this.reportPersonPassport = page.locator('#report-person-passport');
+    this.reportPersonId = page.locator('#report-person-id');
+    this.reportPersonNi = page.locator('#report-person-ni');
+  }
+
   async expectedPageTitle(): Promise<string> {
     const title = await this.page.title();
 
@@ -12,6 +25,9 @@ export class pafPersonIdPage extends basePage {
 
   async answerPersonIdentification() {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.completeTextPage(['report-person-passport', 'report-person-id', 'report-person-ni'], c.TEXT);
+    await this.clearAndEnterTextInElement(this.reportPersonPassport, c.TEXT);
+    await this.clearAndEnterTextInElement(this.reportPersonId, c.TEXT);
+    await this.clearAndEnterTextInElement(this.reportPersonNi, c.TEXT);
+    await this.clickContinueButton();
   }
 }

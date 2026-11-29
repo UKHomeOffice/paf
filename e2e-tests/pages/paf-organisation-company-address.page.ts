@@ -4,10 +4,18 @@ import { ConstantsLib as c } from '../utility-helper/constants-lib';
 import type { Locator, Page } from '@playwright/test';
 
 export class pafOrganisationCompanyAddressPage extends basePage {
+  readonly companyAddressLine1: Locator;
+  readonly companyAddressLine2: Locator;
+  readonly companyTown: Locator;
+  readonly companyCounty: Locator;
   readonly companyPostcode: Locator;
 
   constructor(page: Page) {
     super(page);
+    this.companyAddressLine1 = page.locator('#company-address-line1');
+    this.companyAddressLine2 = page.locator('#company-address-line2');
+    this.companyTown = page.locator('#company-town');
+    this.companyCounty = page.locator('#company-county');
     this.companyPostcode = page.locator('#company-postcode');
   }
 
@@ -22,10 +30,10 @@ export class pafOrganisationCompanyAddressPage extends basePage {
 
   async answerOrganisationAddress() {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.fillMany(
-      ['company-address-line1', 'company-address-line2', 'company-town', 'company-county'],
-      c.ADDRESS_LINE_1
-    );
+    await this.clearAndEnterTextInElement(this.companyAddressLine1, c.ADDRESS_LINE_1);
+    await this.clearAndEnterTextInElement(this.companyAddressLine2, c.ADDRESS_LINE_1);
+    await this.clearAndEnterTextInElement(this.companyTown, c.ADDRESS_LINE_1);
+    await this.clearAndEnterTextInElement(this.companyCounty, c.ADDRESS_LINE_1);
     await this.clearAndEnterTextInElement(this.companyPostcode, c.POSTCODE);
     await this.clickContinueButton();
   }

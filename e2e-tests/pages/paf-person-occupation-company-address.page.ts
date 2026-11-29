@@ -4,12 +4,20 @@ import { ConstantsLib as c } from '../utility-helper/constants-lib';
 import type { Locator, Page } from '@playwright/test';
 
 export class pafPersonOccupationCompanyAddressPage extends basePage {
+  readonly reportPersonOccupationCompanyAddressLine1: Locator;
+  readonly reportPersonOccupationCompanyAddressLine2: Locator;
+  readonly reportPersonOccupationCompanyAddressTown: Locator;
+  readonly reportPersonOccupationCompanyAddressCounty: Locator;
   readonly reportPersonOccupationCompanyAddressPostcode: Locator;
   readonly reportPersonOccupationCompanyPhone: Locator;
   readonly reportPersonOccupationCompanyEmail: Locator;
 
   constructor(page: Page) {
     super(page);
+    this.reportPersonOccupationCompanyAddressLine1 = page.locator('#report-person-occupation-company-address-line1');
+    this.reportPersonOccupationCompanyAddressLine2 = page.locator('#report-person-occupation-company-address-line2');
+    this.reportPersonOccupationCompanyAddressTown = page.locator('#report-person-occupation-company-address-town');
+    this.reportPersonOccupationCompanyAddressCounty = page.locator('#report-person-occupation-company-address-county');
     this.reportPersonOccupationCompanyAddressPostcode = page.locator('#report-person-occupation-company-address-postcode');
     this.reportPersonOccupationCompanyPhone = page.locator('#report-person-occupation-company-phone');
     this.reportPersonOccupationCompanyEmail = page.locator('#report-person-occupation-company-email');
@@ -25,15 +33,10 @@ export class pafPersonOccupationCompanyAddressPage extends basePage {
 
   async answerEmployerCompanyContactDetails() {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.fillMany(
-      [
-        'report-person-occupation-company-address-line1',
-        'report-person-occupation-company-address-line2',
-        'report-person-occupation-company-address-town',
-        'report-person-occupation-company-address-county'
-      ],
-      c.ADDRESS_LINE_1
-    );
+    await this.clearAndEnterTextInElement(this.reportPersonOccupationCompanyAddressLine1, c.ADDRESS_LINE_1);
+    await this.clearAndEnterTextInElement(this.reportPersonOccupationCompanyAddressLine2, c.ADDRESS_LINE_1);
+    await this.clearAndEnterTextInElement(this.reportPersonOccupationCompanyAddressTown, c.ADDRESS_LINE_1);
+    await this.clearAndEnterTextInElement(this.reportPersonOccupationCompanyAddressCounty, c.ADDRESS_LINE_1);
     await this.clearAndEnterTextInElement(this.reportPersonOccupationCompanyAddressPostcode, c.POSTCODE);
     await this.clearAndEnterTextInElement(this.reportPersonOccupationCompanyPhone, c.TELEPHONE);
     await this.clickContinueButton();

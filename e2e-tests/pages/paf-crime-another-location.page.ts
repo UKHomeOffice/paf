@@ -4,12 +4,20 @@ import { ConstantsLib as c } from '../utility-helper/constants-lib';
 import type { Locator, Page } from '@playwright/test';
 
 export class pafCrimeAnotherLocationPage extends basePage {
+  readonly crimeAnotherLocationAddressLine1: Locator;
+  readonly crimeAnotherLocationAddressLine2: Locator;
+  readonly crimeAnotherLocationAddressTown: Locator;
+  readonly crimeAnotherLocationAddressCounty: Locator;
   readonly crimeAnotherLocationAddressPostcode: Locator;
   readonly crimeAnotherLocationPhone: Locator;
   readonly crimeAnotherLocationCountry: Locator;
 
   constructor(page: Page) {
     super(page);
+    this.crimeAnotherLocationAddressLine1 = page.locator('#crime-another-location-address-line1');
+    this.crimeAnotherLocationAddressLine2 = page.locator('#crime-another-location-address-line2');
+    this.crimeAnotherLocationAddressTown = page.locator('#crime-another-location-address-town');
+    this.crimeAnotherLocationAddressCounty = page.locator('#crime-another-location-address-county');
     this.crimeAnotherLocationAddressPostcode = page.locator('#crime-another-location-address-postcode');
     this.crimeAnotherLocationPhone = page.locator('#crime-another-location-phone');
     this.crimeAnotherLocationCountry = page.locator('#crime-another-location-country');
@@ -30,15 +38,10 @@ export class pafCrimeAnotherLocationPage extends basePage {
     await this.assertPageTitle(await this.expectedPageTitle());
     if (value.trim().toLowerCase() === 'yes') {
       await this.selectRadioOrCheckOptionWithText('Yes');
-      await this.fillMany(
-        [
-          'crime-another-location-address-line1',
-          'crime-another-location-address-line2',
-          'crime-another-location-address-town',
-          'crime-another-location-address-county'
-        ],
-        c.ADDRESS_LINE_1
-      );
+      await this.clearAndEnterTextInElement(this.crimeAnotherLocationAddressLine1, c.ADDRESS_LINE_1);
+      await this.clearAndEnterTextInElement(this.crimeAnotherLocationAddressLine2, c.ADDRESS_LINE_1);
+      await this.clearAndEnterTextInElement(this.crimeAnotherLocationAddressTown, c.ADDRESS_LINE_1);
+      await this.clearAndEnterTextInElement(this.crimeAnotherLocationAddressCounty, c.ADDRESS_LINE_1);
       await this.clearAndEnterTextInElement(this.crimeAnotherLocationAddressPostcode, c.POSTCODE);
       await this.clearAndEnterTextInElement(this.crimeAnotherLocationPhone, c.TELEPHONE);
       await this.clearAndEnterTextInElement(this.crimeAnotherLocationCountry, c.COUNTRY_UK);

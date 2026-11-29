@@ -4,13 +4,13 @@ import { ConstantsLib as c } from '../utility-helper/constants-lib';
 import type { Locator, Page } from '@playwright/test';
 
 export class pafAboutYouDetailsPage extends basePage {
-  readonly aboutYouFirstName: Locator;
-  readonly aboutYouFamilyName: Locator;
+  readonly firstName: Locator;
+  readonly familyName: Locator;
 
   constructor(page: Page) {
     super(page);
-    this.aboutYouFirstName = page.locator('#about-you-first-name');
-    this.aboutYouFamilyName = page.locator('#about-you-family-name');
+    this.firstName = page.locator('#about-you-first-name');
+    this.familyName = page.locator('#about-you-family-name');
   }
 
   async expectedPageTitle(): Promise<string> {
@@ -24,8 +24,8 @@ export class pafAboutYouDetailsPage extends basePage {
 
   async answerAboutYouDetails() {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.clearAndEnterTextInElement(this.aboutYouFirstName, c.FIRST_NAME);
-    await this.clearAndEnterTextInElement(this.aboutYouFamilyName, c.LAST_NAME);
+    await this.clearAndEnterTextInElement(this.firstName, c.FIRST_NAME);
+    await this.clearAndEnterTextInElement(this.familyName, c.LAST_NAME);
     await this.clickContinueButton();
   }
 }

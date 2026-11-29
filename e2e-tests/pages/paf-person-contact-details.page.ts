@@ -4,15 +4,15 @@ import { ConstantsLib as c } from '../utility-helper/constants-lib';
 import type { Locator, Page } from '@playwright/test';
 
 export class pafPersonContactDetailsPage extends basePage {
-  readonly reportPersonLocationMobile: Locator;
-  readonly reportPersonLocationPhone: Locator;
-  readonly reportPersonLocationEmail: Locator;
+  readonly mobileNumber: Locator;
+  readonly telephoneNumber: Locator;
+  readonly email: Locator;
 
   constructor(page: Page) {
     super(page);
-    this.reportPersonLocationMobile = page.locator('#report-person-location-mobile');
-    this.reportPersonLocationPhone = page.locator('#report-person-location-phone');
-    this.reportPersonLocationEmail = page.locator('#report-person-location-email');
+    this.mobileNumber = page.locator('#report-person-location-mobile');
+    this.telephoneNumber = page.locator('#report-person-location-phone');
+    this.email = page.locator('#report-person-location-email');
   }
 
   async expectedPageTitle(): Promise<string> {
@@ -25,9 +25,9 @@ export class pafPersonContactDetailsPage extends basePage {
 
   async answerPersonContactDetails() {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.clearAndEnterTextInElement(this.reportPersonLocationMobile, c.TELEPHONE);
-    await this.clearAndEnterTextInElement(this.reportPersonLocationPhone, c.TELEPHONE);
-    await this.clearAndEnterTextInElement(this.reportPersonLocationEmail, c.SAS_HOF_EMAIL);
+    await this.clearAndEnterTextInElement(this.mobileNumber, c.TELEPHONE);
+    await this.clearAndEnterTextInElement(this.telephoneNumber, c.TELEPHONE);
+    await this.clearAndEnterTextInElement(this.email, c.SAS_HOF_EMAIL);
     await this.clickContinueButton();
   }
 }

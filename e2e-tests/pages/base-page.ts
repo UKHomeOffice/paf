@@ -86,30 +86,11 @@ export class basePage {
     await locator.press('Tab');
   }
 
-  async fillIfPresent(id: string, value: string) {
-    const field = this.page.locator(`#${id}`);
-
-    if (await field.count()) {
-      await field.fill(value);
-    }
-  }
-
-  async fillMany(ids: string[], value: string) {
-    for (const id of ids) {
-      await this.fillIfPresent(id, value);
-    }
-  }
-
   async enterDateOrDob(value: string) {
     const [day, month, year] = value.split('/');
     await this.clearAndEnterTextInElement(this.dateDay, day);
     await this.clearAndEnterTextInElement(this.dateMonth, month);
     await this.clearAndEnterTextInElement(this.dateYear, year);
-  }
-
-  async completeTextPage(ids: string[], value: string) {
-    await this.fillMany(ids, value);
-    await this.clickContinueButton();
   }
 
   async getThereIsAProblemTextErrorText(): Promise<string | null> {

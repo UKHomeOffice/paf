@@ -1,7 +1,16 @@
 import { basePage } from './base-page';
 import { ConstantsLib as c } from '../utility-helper/constants-lib';
 
+import type { Locator, Page } from '@playwright/test';
+
 export class pafAboutYouDoesAnyoneElseKnowPage extends basePage {
+  readonly doesAnyoneElseKnow: Locator;
+
+  constructor(page: Page) {
+    super(page);
+    this.doesAnyoneElseKnow = page.locator('#does-anyone-else-know');
+  }
+
   async expectedPageTitle(): Promise<string> {
     const title = await this.page.title();
 
@@ -13,6 +22,7 @@ export class pafAboutYouDoesAnyoneElseKnowPage extends basePage {
 
   async answerDoesAnyoneElseKnow() {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.completeTextPage(['does-anyone-else-know'], c.TEXT);
+    await this.clearAndEnterTextInElement(this.doesAnyoneElseKnow, c.TEXT);
+    await this.clickContinueButton();
   }
 }

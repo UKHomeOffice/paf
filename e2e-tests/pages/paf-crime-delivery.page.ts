@@ -1,6 +1,17 @@
 import { basePage } from './base-page';
-
+import type { Locator, Page } from '@playwright/test';
 export class pafCrimeDeliveryPage extends basePage {
+
+   readonly freightTextArea: Locator;
+   readonly expressMailCourierTextArea: Locator;
+   readonly postTextArea: Locator;
+
+   constructor(page: Page) {
+    super(page);
+    this.freightTextArea = page.locator('#freight-more-info');
+    this.expressMailCourierTextArea = page.locator('#express-more-info');
+    this.postTextArea = page.locator('#post-more-info');
+  }
   async expectedPageTitle(): Promise<string> {
     const title = await this.page.title();
 

@@ -4,10 +4,20 @@ import { ConstantsLib as c } from '../utility-helper/constants-lib';
 import type { Locator, Page } from '@playwright/test';
 
 export class pafPersonAddressOutsideUkPage extends basePage {
+  readonly reportPersonLocationOutsideUkAddressLine1: Locator;
+  readonly reportPersonLocationOutsideUkAddressLine2: Locator;
+  readonly reportPersonLocationOutsideUkAddressTown: Locator;
+  readonly reportPersonLocationOutsideUkAddressCounty: Locator;
+  readonly reportPersonLocationOutsideUkAddressPostcode: Locator;
   readonly reportPersonLocationOutsideUkAddressCountry: Locator;
 
   constructor(page: Page) {
     super(page);
+    this.reportPersonLocationOutsideUkAddressLine1 = page.locator('#report-person-location-outside-uk-address-line1');
+    this.reportPersonLocationOutsideUkAddressLine2 = page.locator('#report-person-location-outside-uk-address-line2');
+    this.reportPersonLocationOutsideUkAddressTown = page.locator('#report-person-location-outside-uk-address-town');
+    this.reportPersonLocationOutsideUkAddressCounty = page.locator('#report-person-location-outside-uk-address-county');
+    this.reportPersonLocationOutsideUkAddressPostcode = page.locator('#report-person-location-outside-uk-address-postcode');
     this.reportPersonLocationOutsideUkAddressCountry = page.locator('#report-person-location-outside-uk-address-country');
   }
 
@@ -21,16 +31,11 @@ export class pafPersonAddressOutsideUkPage extends basePage {
 
   async answerPersonAddressOutsideUk() {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.fillMany(
-      [
-        'report-person-location-outside-uk-address-line1',
-        'report-person-location-outside-uk-address-line2',
-        'report-person-location-outside-uk-address-town',
-        'report-person-location-outside-uk-address-county',
-        'report-person-location-outside-uk-address-postcode'
-      ],
-      c.ADDRESS_LINE_1
-    );
+    await this.clearAndEnterTextInElement(this.reportPersonLocationOutsideUkAddressLine1, c.ADDRESS_LINE_1);
+    await this.clearAndEnterTextInElement(this.reportPersonLocationOutsideUkAddressLine2, c.ADDRESS_LINE_1);
+    await this.clearAndEnterTextInElement(this.reportPersonLocationOutsideUkAddressTown, c.ADDRESS_LINE_1);
+    await this.clearAndEnterTextInElement(this.reportPersonLocationOutsideUkAddressCounty, c.ADDRESS_LINE_1);
+    await this.clearAndEnterTextInElement(this.reportPersonLocationOutsideUkAddressPostcode, c.ADDRESS_LINE_1);
     await this.clearAndEnterTextInElement(this.reportPersonLocationOutsideUkAddressCountry, c.COUNTRY);
     await this.clickContinueButton();
   }

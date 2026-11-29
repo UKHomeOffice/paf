@@ -4,11 +4,19 @@ import { ConstantsLib as c } from '../utility-helper/constants-lib';
 import type { Locator, Page } from '@playwright/test';
 
 export class pafPersonAddressUkPage extends basePage {
-  readonly reportPersonLocationUkAddressPostcode: Locator;
+  readonly addressLineOne: Locator;
+  readonly addressLineTwo: Locator;
+  readonly townOrCity: Locator;
+  readonly county: Locator;
+  readonly postcode: Locator;
 
   constructor(page: Page) {
     super(page);
-    this.reportPersonLocationUkAddressPostcode = page.locator('#report-person-location-uk-address-postcode');
+    this.addressLineOne = page.locator('#report-person-location-uk-address-line1');
+    this.addressLineTwo = page.locator('#report-person-location-uk-address-line2');
+    this.townOrCity = page.locator('#report-person-location-uk-address-town');
+    this.county = page.locator('#report-person-location-uk-address-county');
+    this.postcode = page.locator('#report-person-location-uk-address-postcode');
   }
 
   async expectedPageTitle(): Promise<string> {
@@ -21,16 +29,11 @@ export class pafPersonAddressUkPage extends basePage {
 
   async answerPersonAddressUk() {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.fillMany(
-      [
-        'report-person-location-uk-address-line1',
-        'report-person-location-uk-address-line2',
-        'report-person-location-uk-address-town',
-        'report-person-location-uk-address-county'
-      ],
-      c.ADDRESS_LINE_1
-    );
-    await this.clearAndEnterTextInElement(this.reportPersonLocationUkAddressPostcode, c.POSTCODE);
+    await this.clearAndEnterTextInElement(this.addressLineOne, c.ADDRESS_LINE_1);
+    await this.clearAndEnterTextInElement(this.addressLineTwo, c.ADDRESS_LINE_1);
+    await this.clearAndEnterTextInElement(this.townOrCity, c.ADDRESS_LINE_1);
+    await this.clearAndEnterTextInElement(this.county, c.ADDRESS_LINE_1);
+    await this.clearAndEnterTextInElement(this.postcode, c.POSTCODE);
     await this.clickContinueButton();
   }
 }

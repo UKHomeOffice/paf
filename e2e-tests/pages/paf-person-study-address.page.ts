@@ -4,11 +4,19 @@ import { ConstantsLib as c } from '../utility-helper/constants-lib';
 import type { Locator, Page } from '@playwright/test';
 
 export class pafPersonStudyAddressPage extends basePage {
-  readonly reportPersonStudyAddressPostcode: Locator;
+  readonly addressLineOne: Locator;
+  readonly addressLineTwo: Locator;
+  readonly townOrCity: Locator;
+  readonly county: Locator;
+  readonly postcode: Locator;
 
   constructor(page: Page) {
     super(page);
-    this.reportPersonStudyAddressPostcode = page.locator('#report-person-study-address-postcode');
+    this.addressLineOne = page.locator('#report-person-study-address-line1');
+    this.addressLineTwo = page.locator('#report-person-study-address-line2');
+    this.townOrCity = page.locator('#report-person-study-address-town');
+    this.county = page.locator('#report-person-study-address-county');
+    this.postcode = page.locator('#report-person-study-address-postcode');
   }
 
   async expectedPageTitle(): Promise<string> {
@@ -21,16 +29,11 @@ export class pafPersonStudyAddressPage extends basePage {
 
   async answerInstitutionAddress() {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.fillMany(
-      [
-        'report-person-study-address-line1',
-        'report-person-study-address-line2',
-        'report-person-study-address-town',
-        'report-person-study-address-county'
-      ],
-      c.ADDRESS_LINE_1
-    );
-    await this.clearAndEnterTextInElement(this.reportPersonStudyAddressPostcode, c.POSTCODE);
+    await this.clearAndEnterTextInElement(this.addressLineOne, c.ADDRESS_LINE_1);
+    await this.clearAndEnterTextInElement(this.addressLineTwo, c.ADDRESS_LINE_1);
+    await this.clearAndEnterTextInElement(this.townOrCity, c.ADDRESS_LINE_1);
+    await this.clearAndEnterTextInElement(this.county, c.ADDRESS_LINE_1);
+    await this.clearAndEnterTextInElement(this.postcode, c.POSTCODE);
     await this.clickContinueButton();
   }
 }
