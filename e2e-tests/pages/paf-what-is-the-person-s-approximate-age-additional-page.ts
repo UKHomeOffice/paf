@@ -1,4 +1,4 @@
-import { pafWhatIsThePersonSApproximateAgePage } from './paf-person-age.page';
+import { pafWhatIsThePersonSApproximateAgePage } from './paf-what-is-the-person-s-approximate-age-page';
 
 export class pafWhatIsThePersonSApproximateAgeAdditionalPage extends pafWhatIsThePersonSApproximateAgePage {
   async expectedPageTitle(): Promise<string> {
