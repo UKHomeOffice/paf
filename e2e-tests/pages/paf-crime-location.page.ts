@@ -3,7 +3,7 @@ import { ConstantsLib as c } from '../utility-helper/constants-lib';
 
 import type { Locator, Page } from '@playwright/test';
 
-export class pafCrimeLocationPage extends basePage {
+export class pafDoYouKnowWhereTheCrimeTakesPlaceTookPlaceOrWillTakePlacePage extends basePage {
   readonly crimeLocationAddressLine1: Locator;
   readonly crimeLocationAddressLine2: Locator;
   readonly crimeLocationAddressTown: Locator;

@@ -1,7 +1,7 @@
 import { basePage } from './base-page';
 import { ConstantsLib as c } from '../utility-helper/constants-lib';
 
-export class pafPersonDobPage extends basePage {
+export class pafWhatIsThePersonSDateOfBirthPage extends basePage {
   async expectedPageTitle(): Promise<string> {
     const title = await this.page.title();
 

@@ -1,6 +1,6 @@
 import { basePage } from './base-page';
 
-export class pafPersonOccupationWherePage extends basePage {
+export class pafDoYouKnowWhereThePersonWorksPage extends basePage {
   async expectedPageTitle(): Promise<string> {
     const title = await this.page.title();
 

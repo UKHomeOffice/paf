@@ -1,6 +1,6 @@
 import { basePage } from './base-page';
 
-export class pafCrimeChildrenPage extends basePage {
+export class pafAreThereChildrenInvolvedAChildIsAnyoneUnder18YearsOfAgePage extends basePage {
   async expectedPageTitle(): Promise<string> {
     const title = await this.page.title();
 

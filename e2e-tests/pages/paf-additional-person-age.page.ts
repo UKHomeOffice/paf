@@ -1,6 +1,6 @@
-import { pafPersonAgePage } from './paf-person-age.page';
+import { pafWhatIsThePersonSApproximateAgePage } from './paf-person-age.page';
 
-export class pafAdditionalPersonAgePage extends pafPersonAgePage {
+export class pafWhatIsThePersonSApproximateAgeAdditionalPage extends pafWhatIsThePersonSApproximateAgePage {
   async expectedPageTitle(): Promise<string> {
     const title = await this.page.title();
 

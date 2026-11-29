@@ -1,7 +1,7 @@
 import { basePage } from './base-page';
 import { Locator, Page } from '@playwright/test';
 
-export class pafHomePage extends basePage {
+export class pafReportAnImmigrationOrCustomsCrimePublicAllegationsFormPage extends basePage {
 
   readonly startNowButton: Locator;
   readonly acceptCookiesButton: Locator;

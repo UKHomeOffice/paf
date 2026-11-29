@@ -2,7 +2,7 @@ import { Locator, Page } from 'playwright-core';
 import { basePage } from './base-page';
 import { ConstantsLib as c } from '../utility-helper/constants-lib';
 
-export class pafOrganisationCompanyAnotherCompanyPage extends basePage {
+export class pafDoYouWantToTellUsAboutAnotherCompanyBusinessOrEducationProviderThatIsInvolvedInTheSameCrimePage extends basePage {
   readonly anotherTextArea: Locator;
 
   constructor(page: Page) {

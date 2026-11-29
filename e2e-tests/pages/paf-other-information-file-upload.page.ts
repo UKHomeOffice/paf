@@ -1,7 +1,7 @@
 import { basePage } from './base-page';
 import { ConstantsLib } from '../utility-helper/constants-lib';
 
-export class pafOtherInformationFileUploadPage extends basePage {
+export class pafPleaseAttachAnyDocumentsWhichMayHelpUsInvestigateThisCrimePage extends basePage {
   async expectedPageTitle(): Promise<string> {
     const title = await this.page.title();
 

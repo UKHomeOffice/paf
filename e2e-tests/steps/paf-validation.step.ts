@@ -32,7 +32,7 @@ Then('I should see the following error summary:', async ({ pages }, expectedErro
 When('I select {string} for {string} page', async ({ pages }, option: string, pageName: string) => {
     switch (pageName) {
         case "What is the crime you are reporting?":
-            await pages.pafCrimeTypePage.selectRadioOrCheckOptionWithText(option);
+            await pages.pafWhatIsTheCrimeYouAreReportingPage.selectRadioOrCheckOptionWithText(option);
             break;
 
         default:
@@ -43,18 +43,18 @@ When('I select {string} for {string} page', async ({ pages }, option: string, pa
 When('I choose to select {string} and enter {string} characters in {string} page', async ({ pages }, option: string, charLenght: string, pageName: string) => {
     switch (pageName) {
         case "When is the crime happening?":
-            var value = pages.pafCrimeWhenCrimeHappenedPage.generateRandomAlphabetString(parseInt(charLenght));
+            var value = pages.pafWhenIsTheCrimeHappeningPage.generateRandomAlphabetString(parseInt(charLenght));
             if (option === 'Happening now') {
-                await pages.pafCrimeWhenCrimeHappenedPage.selectRadioOrCheckOptionWithText('Happening now');
-                await pages.pafCrimeWhenCrimeHappenedPage.clearAndEnterTextInElement(pages.pafCrimeWhenCrimeHappenedPage.happeningNowInfo, value);
+                await pages.pafWhenIsTheCrimeHappeningPage.selectRadioOrCheckOptionWithText('Happening now');
+                await pages.pafWhenIsTheCrimeHappeningPage.clearAndEnterTextInElement(pages.pafWhenIsTheCrimeHappeningPage.happeningNowInfo, value);
             }
             if (option === 'Ongoing') {
-                await pages.pafCrimeWhenCrimeHappenedPage.selectRadioOrCheckOptionWithText('Ongoing');
-                await pages.pafCrimeWhenCrimeHappenedPage.clearAndEnterTextInElement(pages.pafCrimeWhenCrimeHappenedPage.ongoingInfo, value);
+                await pages.pafWhenIsTheCrimeHappeningPage.selectRadioOrCheckOptionWithText('Ongoing');
+                await pages.pafWhenIsTheCrimeHappeningPage.clearAndEnterTextInElement(pages.pafWhenIsTheCrimeHappeningPage.ongoingInfo, value);
             }
             if (option === 'Already happened') {
-                await pages.pafCrimeWhenCrimeHappenedPage.selectRadioOrCheckOptionWithText('Already happened');
-                await pages.pafCrimeWhenCrimeHappenedPage.clearAndEnterTextInElement(pages.pafCrimeWhenCrimeHappenedPage.alreadyHappenedInfo, value);
+                await pages.pafWhenIsTheCrimeHappeningPage.selectRadioOrCheckOptionWithText('Already happened');
+                await pages.pafWhenIsTheCrimeHappeningPage.clearAndEnterTextInElement(pages.pafWhenIsTheCrimeHappeningPage.alreadyHappenedInfo, value);
             }
             break;
 
@@ -66,63 +66,63 @@ When('I choose to select {string} and enter {string} characters in {string} page
 
 When('I complete the {string} fields by entering {string} characters in Make, Model, Colour and Registration number fields', async ({ pages }, pageName: string, charLength: string) => {
     var charLengthvalue = pages.basePage.generateRandomAlphabetString(parseInt(charLength));
-    await pages.pafCrimeTransportVehicleDetailsPage.clearAndEnterTextInElement(pages.pafCrimeTransportVehicleDetailsPage.vehicleMake, charLengthvalue);
-    await pages.pafCrimeTransportVehicleDetailsPage.clearAndEnterTextInElement(pages.pafCrimeTransportVehicleDetailsPage.vehicleModel, charLengthvalue);
-    await pages.pafCrimeTransportVehicleDetailsPage.clearAndEnterTextInElement(pages.pafCrimeTransportVehicleDetailsPage.vehicleColour, charLengthvalue);
-    await pages.pafCrimeTransportVehicleDetailsPage.clearAndEnterTextInElement(pages.pafCrimeTransportVehicleDetailsPage.vehicleRegistration, charLengthvalue);
+    await pages.pafWhatAreTheVehicleDetailsPage.clearAndEnterTextInElement(pages.pafWhatAreTheVehicleDetailsPage.vehicleMake, charLengthvalue);
+    await pages.pafWhatAreTheVehicleDetailsPage.clearAndEnterTextInElement(pages.pafWhatAreTheVehicleDetailsPage.vehicleModel, charLengthvalue);
+    await pages.pafWhatAreTheVehicleDetailsPage.clearAndEnterTextInElement(pages.pafWhatAreTheVehicleDetailsPage.vehicleColour, charLengthvalue);
+    await pages.pafWhatAreTheVehicleDetailsPage.clearAndEnterTextInElement(pages.pafWhatAreTheVehicleDetailsPage.vehicleRegistration, charLengthvalue);
 });
 
 
 When('I complete the {string} fields by entering {string} characters in Make, Model, Colour and Registration number fields and leave Country field empty', async ({ pages }, pageName: string, charLength: string) => {
     var charLengthvalue = pages.basePage.generateRandomAlphabetString(parseInt(charLength));
-    await pages.pafCrimeTransportBoatDetailsPage.clearAndEnterTextInElement(pages.pafCrimeTransportBoatDetailsPage.name, charLengthvalue);
-    await pages.pafCrimeTransportBoatDetailsPage.clearAndEnterTextInElement(pages.pafCrimeTransportBoatDetailsPage.countryOfDeparture, '');
-    await pages.pafCrimeTransportBoatDetailsPage.clearAndEnterTextInElement(pages.pafCrimeTransportBoatDetailsPage.portOfDeparture, charLengthvalue);
-    await pages.pafCrimeTransportBoatDetailsPage.clearAndEnterTextInElement(pages.pafCrimeTransportBoatDetailsPage.portOfArrival, charLengthvalue);
-    await pages.pafCrimeTransportBoatDetailsPage.clearAndEnterTextInElement(pages.pafCrimeTransportBoatDetailsPage.timeOfDeparture, charLengthvalue);
-    await pages.pafCrimeTransportBoatDetailsPage.clearAndEnterTextInElement(pages.pafCrimeTransportBoatDetailsPage.timeOfArrival, charLengthvalue);
+    await pages.pafWhatAreTheBoatDetailsPage.clearAndEnterTextInElement(pages.pafWhatAreTheBoatDetailsPage.name, charLengthvalue);
+    await pages.pafWhatAreTheBoatDetailsPage.clearAndEnterTextInElement(pages.pafWhatAreTheBoatDetailsPage.countryOfDeparture, '');
+    await pages.pafWhatAreTheBoatDetailsPage.clearAndEnterTextInElement(pages.pafWhatAreTheBoatDetailsPage.portOfDeparture, charLengthvalue);
+    await pages.pafWhatAreTheBoatDetailsPage.clearAndEnterTextInElement(pages.pafWhatAreTheBoatDetailsPage.portOfArrival, charLengthvalue);
+    await pages.pafWhatAreTheBoatDetailsPage.clearAndEnterTextInElement(pages.pafWhatAreTheBoatDetailsPage.timeOfDeparture, charLengthvalue);
+    await pages.pafWhatAreTheBoatDetailsPage.clearAndEnterTextInElement(pages.pafWhatAreTheBoatDetailsPage.timeOfArrival, charLengthvalue);
 });
 
 When('I complete the {string} fields by entering {string} characters in Departure station, Arrival station, Time of departure and Time of arrival fields and leave Country of departure field empty', async ({ pages }, pageName: string, charLength: string) => {
     var charLengthvalue = pages.basePage.generateRandomAlphabetString(parseInt(charLength));
-    await pages.pafCrimeTransportTrainDetailsPage.clearAndEnterTextInElement(pages.pafCrimeTransportTrainDetailsPage.trainCountryDeparture, '');
-    await pages.pafCrimeTransportTrainDetailsPage.clearAndEnterTextInElement(pages.pafCrimeTransportTrainDetailsPage.stationDeparture, charLengthvalue);
-    await pages.pafCrimeTransportTrainDetailsPage.clearAndEnterTextInElement(pages.pafCrimeTransportTrainDetailsPage.stationArrival, charLengthvalue);
-    await pages.pafCrimeTransportTrainDetailsPage.clearAndEnterTextInElement(pages.pafCrimeTransportTrainDetailsPage.stationDepartureTime, charLengthvalue);
-    await pages.pafCrimeTransportTrainDetailsPage.clearAndEnterTextInElement(pages.pafCrimeTransportTrainDetailsPage.stationArrivalTime, charLengthvalue);
+    await pages.pafWhatAreTheTrainDetailsPage.clearAndEnterTextInElement(pages.pafWhatAreTheTrainDetailsPage.trainCountryDeparture, '');
+    await pages.pafWhatAreTheTrainDetailsPage.clearAndEnterTextInElement(pages.pafWhatAreTheTrainDetailsPage.stationDeparture, charLengthvalue);
+    await pages.pafWhatAreTheTrainDetailsPage.clearAndEnterTextInElement(pages.pafWhatAreTheTrainDetailsPage.stationArrival, charLengthvalue);
+    await pages.pafWhatAreTheTrainDetailsPage.clearAndEnterTextInElement(pages.pafWhatAreTheTrainDetailsPage.stationDepartureTime, charLengthvalue);
+    await pages.pafWhatAreTheTrainDetailsPage.clearAndEnterTextInElement(pages.pafWhatAreTheTrainDetailsPage.stationArrivalTime, charLengthvalue);
 });
 
 When('I complete the {string} fields by entering {string} characters in Airline company, Flight number, Airport of departure, Airport of arrival, Time of departure and Time of arrival fields and leave Country of departure field empty', async ({ pages }, pageName: string, charLength: string) => {
     var charLengthvalue = pages.basePage.generateRandomAlphabetString(parseInt(charLength));
-    await pages.pafCrimeTransportAeroplaneDetailsPage.clearAndEnterTextInElement(pages.pafCrimeTransportAeroplaneDetailsPage.airlineCompany, charLengthvalue);
-    await pages.pafCrimeTransportAeroplaneDetailsPage.clearAndEnterTextInElement(pages.pafCrimeTransportAeroplaneDetailsPage.airlineFlightNumber, charLengthvalue);
-    await pages.pafCrimeTransportAeroplaneDetailsPage.clearAndEnterTextInElement(pages.pafCrimeTransportAeroplaneDetailsPage.airlineCountryDeparture, '');
-    await pages.pafCrimeTransportAeroplaneDetailsPage.clearAndEnterTextInElement(pages.pafCrimeTransportAeroplaneDetailsPage.airportDeparture, charLengthvalue);
-    await pages.pafCrimeTransportAeroplaneDetailsPage.clearAndEnterTextInElement(pages.pafCrimeTransportAeroplaneDetailsPage.airportArrival, charLengthvalue);
-    await pages.pafCrimeTransportAeroplaneDetailsPage.clearAndEnterTextInElement(pages.pafCrimeTransportAeroplaneDetailsPage.airportDepartureTime, charLengthvalue);
-    await pages.pafCrimeTransportAeroplaneDetailsPage.clearAndEnterTextInElement(pages.pafCrimeTransportAeroplaneDetailsPage.airportArrivalTime, charLengthvalue);
+    await pages.pafWhatAreTheAeroplaneDetailsPage.clearAndEnterTextInElement(pages.pafWhatAreTheAeroplaneDetailsPage.airlineCompany, charLengthvalue);
+    await pages.pafWhatAreTheAeroplaneDetailsPage.clearAndEnterTextInElement(pages.pafWhatAreTheAeroplaneDetailsPage.airlineFlightNumber, charLengthvalue);
+    await pages.pafWhatAreTheAeroplaneDetailsPage.clearAndEnterTextInElement(pages.pafWhatAreTheAeroplaneDetailsPage.airlineCountryDeparture, '');
+    await pages.pafWhatAreTheAeroplaneDetailsPage.clearAndEnterTextInElement(pages.pafWhatAreTheAeroplaneDetailsPage.airportDeparture, charLengthvalue);
+    await pages.pafWhatAreTheAeroplaneDetailsPage.clearAndEnterTextInElement(pages.pafWhatAreTheAeroplaneDetailsPage.airportArrival, charLengthvalue);
+    await pages.pafWhatAreTheAeroplaneDetailsPage.clearAndEnterTextInElement(pages.pafWhatAreTheAeroplaneDetailsPage.airportDepartureTime, charLengthvalue);
+    await pages.pafWhatAreTheAeroplaneDetailsPage.clearAndEnterTextInElement(pages.pafWhatAreTheAeroplaneDetailsPage.airportArrivalTime, charLengthvalue);
 });
 
 When('I complete the {string} field by selecting {string} option and enter {string} characters in text area field', async ({ pages }, pageName: string, option: string, charLength: string) => {
     var charLengthvalue = pages.basePage.generateRandomAlphabetString(parseInt(charLength));
 
-    await pages.pafCrimeDeliveryPage.selectRadioOrCheckOptionWithText(option);
+    await pages.pafTellUsWhichOfTheFollowingTheCrimeInvolvesPage.selectRadioOrCheckOptionWithText(option);
     switch (pageName) {
         case 'Tell us which of the following the crime involves:':
             if (option === 'Freight or cargo') {
-                await pages.pafCrimeDeliveryPage.clearAndEnterTextInElement(pages.pafCrimeDeliveryPage.freightTextArea, charLengthvalue);
+                await pages.pafTellUsWhichOfTheFollowingTheCrimeInvolvesPage.clearAndEnterTextInElement(pages.pafTellUsWhichOfTheFollowingTheCrimeInvolvesPage.freightTextArea, charLengthvalue);
                 break;
             } else if (option === 'Express mail/courier') {
-                await pages.pafCrimeDeliveryPage.clearAndEnterTextInElement(pages.pafCrimeDeliveryPage.expressMailCourierTextArea, charLengthvalue);
+                await pages.pafTellUsWhichOfTheFollowingTheCrimeInvolvesPage.clearAndEnterTextInElement(pages.pafTellUsWhichOfTheFollowingTheCrimeInvolvesPage.expressMailCourierTextArea, charLengthvalue);
                 break;
             } else if (option === 'Post') {
-                await pages.pafCrimeDeliveryPage.clearAndEnterTextInElement(pages.pafCrimeDeliveryPage.postTextArea, charLengthvalue);
+                await pages.pafTellUsWhichOfTheFollowingTheCrimeInvolvesPage.clearAndEnterTextInElement(pages.pafTellUsWhichOfTheFollowingTheCrimeInvolvesPage.postTextArea, charLengthvalue);
                 break;
             } else {
                 throw new Error(`Unhandled option: ${option}`);
             }
         case 'Do you want to tell us about another company, business or education provider that is involved in the same crime?':
-            await pages.pafOrganisationCompanyAnotherCompanyPage.clearAndEnterTextInElement(pages.pafOrganisationCompanyAnotherCompanyPage.anotherTextArea, charLengthvalue);
+            await pages.pafDoYouWantToTellUsAboutAnotherCompanyBusinessOrEducationProviderThatIsInvolvedInTheSameCrimePage.clearAndEnterTextInElement(pages.pafDoYouWantToTellUsAboutAnotherCompanyBusinessOrEducationProviderThatIsInvolvedInTheSameCrimePage.anotherTextArea, charLengthvalue);
             break;
         default:
             throw new Error(`Unhandled page: ${pageName}`);
@@ -134,26 +134,26 @@ When('I complete the {string} field by selecting {string} option and entering {s
 
     switch (pageName) {
         case 'Do you know where the crime takes place, took place or will take place?':
-            await pages.pafCrimeLocationPage.selectRadioOrCheckOptionWithText(option);
-            await pages.pafCrimeLocationPage.clearAndEnterTextInElement(pages.pafCrimeLocationPage.crimeLocationCountry, '');
-            await pages.pafCrimeLocationPage.clearAndEnterTextInElement(pages.pafCrimeLocationPage.crimeLocationAddressLine1, charLengthvalue);
-            await pages.pafCrimeLocationPage.clearAndEnterTextInElement(pages.pafCrimeLocationPage.crimeLocationAddressLine2, charLengthvalue);
-            await pages.pafCrimeLocationPage.clearAndEnterTextInElement(pages.pafCrimeLocationPage.crimeLocationAddressTown, charLengthvalue);
-            await pages.pafCrimeLocationPage.clearAndEnterTextInElement(pages.pafCrimeLocationPage.crimeLocationAddressCounty, charLengthvalue);
-            await pages.pafCrimeLocationPage.clearAndEnterTextInElement(pages.pafCrimeLocationPage.crimeLocationAddressPostcode, charLengthvalue);
-            await pages.pafCrimeLocationPage.clearAndEnterTextInElement(pages.pafCrimeLocationPage.crimeLocationAddressPostcode, charLengthvalue);
-            await pages.pafCrimeLocationPage.clearAndEnterTextInElement(pages.pafCrimeLocationPage.crimeLocationPhone, charLengthvalue);
+            await pages.pafDoYouKnowWhereTheCrimeTakesPlaceTookPlaceOrWillTakePlacePage.selectRadioOrCheckOptionWithText(option);
+            await pages.pafDoYouKnowWhereTheCrimeTakesPlaceTookPlaceOrWillTakePlacePage.clearAndEnterTextInElement(pages.pafDoYouKnowWhereTheCrimeTakesPlaceTookPlaceOrWillTakePlacePage.crimeLocationCountry, '');
+            await pages.pafDoYouKnowWhereTheCrimeTakesPlaceTookPlaceOrWillTakePlacePage.clearAndEnterTextInElement(pages.pafDoYouKnowWhereTheCrimeTakesPlaceTookPlaceOrWillTakePlacePage.crimeLocationAddressLine1, charLengthvalue);
+            await pages.pafDoYouKnowWhereTheCrimeTakesPlaceTookPlaceOrWillTakePlacePage.clearAndEnterTextInElement(pages.pafDoYouKnowWhereTheCrimeTakesPlaceTookPlaceOrWillTakePlacePage.crimeLocationAddressLine2, charLengthvalue);
+            await pages.pafDoYouKnowWhereTheCrimeTakesPlaceTookPlaceOrWillTakePlacePage.clearAndEnterTextInElement(pages.pafDoYouKnowWhereTheCrimeTakesPlaceTookPlaceOrWillTakePlacePage.crimeLocationAddressTown, charLengthvalue);
+            await pages.pafDoYouKnowWhereTheCrimeTakesPlaceTookPlaceOrWillTakePlacePage.clearAndEnterTextInElement(pages.pafDoYouKnowWhereTheCrimeTakesPlaceTookPlaceOrWillTakePlacePage.crimeLocationAddressCounty, charLengthvalue);
+            await pages.pafDoYouKnowWhereTheCrimeTakesPlaceTookPlaceOrWillTakePlacePage.clearAndEnterTextInElement(pages.pafDoYouKnowWhereTheCrimeTakesPlaceTookPlaceOrWillTakePlacePage.crimeLocationAddressPostcode, charLengthvalue);
+            await pages.pafDoYouKnowWhereTheCrimeTakesPlaceTookPlaceOrWillTakePlacePage.clearAndEnterTextInElement(pages.pafDoYouKnowWhereTheCrimeTakesPlaceTookPlaceOrWillTakePlacePage.crimeLocationAddressPostcode, charLengthvalue);
+            await pages.pafDoYouKnowWhereTheCrimeTakesPlaceTookPlaceOrWillTakePlacePage.clearAndEnterTextInElement(pages.pafDoYouKnowWhereTheCrimeTakesPlaceTookPlaceOrWillTakePlacePage.crimeLocationPhone, charLengthvalue);
             break;
         case 'Do you want to tell us about another location where the crime is taking place?':
-            await pages.pafCrimeAnotherLocationPage.selectRadioOrCheckOptionWithText(option);
-            await pages.pafCrimeAnotherLocationPage.clearAndEnterTextInElement(pages.pafCrimeAnotherLocationPage.crimeAnotherLocationCountry, '');
-            await pages.pafCrimeAnotherLocationPage.clearAndEnterTextInElement(pages.pafCrimeAnotherLocationPage.crimeAnotherLocationAddressLine1, charLengthvalue);
-            await pages.pafCrimeAnotherLocationPage.clearAndEnterTextInElement(pages.pafCrimeAnotherLocationPage.crimeAnotherLocationAddressLine2, charLengthvalue);
-            await pages.pafCrimeAnotherLocationPage.clearAndEnterTextInElement(pages.pafCrimeAnotherLocationPage.crimeAnotherLocationAddressTown, charLengthvalue);
-            await pages.pafCrimeAnotherLocationPage.clearAndEnterTextInElement(pages.pafCrimeAnotherLocationPage.crimeAnotherLocationAddressCounty, charLengthvalue);
-            await pages.pafCrimeAnotherLocationPage.clearAndEnterTextInElement(pages.pafCrimeAnotherLocationPage.crimeAnotherLocationAddressPostcode, charLengthvalue);
-            await pages.pafCrimeAnotherLocationPage.clearAndEnterTextInElement(pages.pafCrimeAnotherLocationPage.crimeAnotherLocationAddressPostcode, charLengthvalue);
-            await pages.pafCrimeAnotherLocationPage.clearAndEnterTextInElement(pages.pafCrimeAnotherLocationPage.crimeAnotherLocationPhone, charLengthvalue);
+            await pages.pafDoYouWantToTellUsAboutAnotherLocationWhereTheCrimeIsTakingPlacePage.selectRadioOrCheckOptionWithText(option);
+            await pages.pafDoYouWantToTellUsAboutAnotherLocationWhereTheCrimeIsTakingPlacePage.clearAndEnterTextInElement(pages.pafDoYouWantToTellUsAboutAnotherLocationWhereTheCrimeIsTakingPlacePage.crimeAnotherLocationCountry, '');
+            await pages.pafDoYouWantToTellUsAboutAnotherLocationWhereTheCrimeIsTakingPlacePage.clearAndEnterTextInElement(pages.pafDoYouWantToTellUsAboutAnotherLocationWhereTheCrimeIsTakingPlacePage.crimeAnotherLocationAddressLine1, charLengthvalue);
+            await pages.pafDoYouWantToTellUsAboutAnotherLocationWhereTheCrimeIsTakingPlacePage.clearAndEnterTextInElement(pages.pafDoYouWantToTellUsAboutAnotherLocationWhereTheCrimeIsTakingPlacePage.crimeAnotherLocationAddressLine2, charLengthvalue);
+            await pages.pafDoYouWantToTellUsAboutAnotherLocationWhereTheCrimeIsTakingPlacePage.clearAndEnterTextInElement(pages.pafDoYouWantToTellUsAboutAnotherLocationWhereTheCrimeIsTakingPlacePage.crimeAnotherLocationAddressTown, charLengthvalue);
+            await pages.pafDoYouWantToTellUsAboutAnotherLocationWhereTheCrimeIsTakingPlacePage.clearAndEnterTextInElement(pages.pafDoYouWantToTellUsAboutAnotherLocationWhereTheCrimeIsTakingPlacePage.crimeAnotherLocationAddressCounty, charLengthvalue);
+            await pages.pafDoYouWantToTellUsAboutAnotherLocationWhereTheCrimeIsTakingPlacePage.clearAndEnterTextInElement(pages.pafDoYouWantToTellUsAboutAnotherLocationWhereTheCrimeIsTakingPlacePage.crimeAnotherLocationAddressPostcode, charLengthvalue);
+            await pages.pafDoYouWantToTellUsAboutAnotherLocationWhereTheCrimeIsTakingPlacePage.clearAndEnterTextInElement(pages.pafDoYouWantToTellUsAboutAnotherLocationWhereTheCrimeIsTakingPlacePage.crimeAnotherLocationAddressPostcode, charLengthvalue);
+            await pages.pafDoYouWantToTellUsAboutAnotherLocationWhereTheCrimeIsTakingPlacePage.clearAndEnterTextInElement(pages.pafDoYouWantToTellUsAboutAnotherLocationWhereTheCrimeIsTakingPlacePage.crimeAnotherLocationPhone, charLengthvalue);
             break;
 
         default:
@@ -177,7 +177,7 @@ When('I complete the {string} field by entering invaild date of birth {string} i
             await pages.pafPersonDobPage.enterDateOrDob(value);
             break;
         case "What is your date of birth?":
-            await pages.pafAboutYouDobPage.enterDateOrDob(value);
+            await pages.pafWhatIsYourDateOfBirthPage.enterDateOrDob(value);
             break;
         default:
             throw new Error(`Page doesn't match the option: ${pageName}`);
@@ -196,18 +196,18 @@ When('I complete the {string} field by entering {string} characters in Address l
     var charLengthvalue = pages.basePage.generateRandomAlphabetString(parseInt(charLengthvalue));
     switch (pageName) {
         case "What is the person's address (UK)?":
-            await pages.pafPersonAddressUkPage.clearAndEnterTextInElement(pages.pafPersonAddressUkPage.addressLineOne, charLengthvalue);
-            await pages.pafPersonAddressUkPage.clearAndEnterTextInElement(pages.pafPersonAddressUkPage.addressLineTwo, charLengthvalue);
-            await pages.pafPersonAddressUkPage.clearAndEnterTextInElement(pages.pafPersonAddressUkPage.townOrCity, charLengthvalue);
-            await pages.pafPersonAddressUkPage.clearAndEnterTextInElement(pages.pafPersonAddressUkPage.county, charLengthvalue);
-            await pages.pafPersonAddressUkPage.clearAndEnterTextInElement(pages.pafPersonAddressUkPage.postcode, charLengthvalue);
+            await pages.pafWhatIsThePersonsAddressUKPage.clearAndEnterTextInElement(pages.pafWhatIsThePersonsAddressUKPage.addressLineOne, charLengthvalue);
+            await pages.pafWhatIsThePersonsAddressUKPage.clearAndEnterTextInElement(pages.pafWhatIsThePersonsAddressUKPage.addressLineTwo, charLengthvalue);
+            await pages.pafWhatIsThePersonsAddressUKPage.clearAndEnterTextInElement(pages.pafWhatIsThePersonsAddressUKPage.townOrCity, charLengthvalue);
+            await pages.pafWhatIsThePersonsAddressUKPage.clearAndEnterTextInElement(pages.pafWhatIsThePersonsAddressUKPage.county, charLengthvalue);
+            await pages.pafWhatIsThePersonsAddressUKPage.clearAndEnterTextInElement(pages.pafWhatIsThePersonsAddressUKPage.postcode, charLengthvalue);
             break;
         case "What is the institution's address (if known)?":
-            await pages.pafPersonStudyAddressPage.clearAndEnterTextInElement(pages.pafPersonStudyAddressPage.addressLineOne, charLengthvalue);
-            await pages.pafPersonStudyAddressPage.clearAndEnterTextInElement(pages.pafPersonStudyAddressPage.addressLineTwo, charLengthvalue);
-            await pages.pafPersonStudyAddressPage.clearAndEnterTextInElement(pages.pafPersonStudyAddressPage.townOrCity, charLengthvalue);
-            await pages.pafPersonStudyAddressPage.clearAndEnterTextInElement(pages.pafPersonStudyAddressPage.county, charLengthvalue);
-            await pages.pafPersonStudyAddressPage.clearAndEnterTextInElement(pages.pafPersonStudyAddressPage.postcode, charLengthvalue);
+            await pages.pafWhatIsTheInstitutionsAddressIfKnownPage.clearAndEnterTextInElement(pages.pafWhatIsTheInstitutionsAddressIfKnownPage.addressLineOne, charLengthvalue);
+            await pages.pafWhatIsTheInstitutionsAddressIfKnownPage.clearAndEnterTextInElement(pages.pafWhatIsTheInstitutionsAddressIfKnownPage.addressLineTwo, charLengthvalue);
+            await pages.pafWhatIsTheInstitutionsAddressIfKnownPage.clearAndEnterTextInElement(pages.pafWhatIsTheInstitutionsAddressIfKnownPage.townOrCity, charLengthvalue);
+            await pages.pafWhatIsTheInstitutionsAddressIfKnownPage.clearAndEnterTextInElement(pages.pafWhatIsTheInstitutionsAddressIfKnownPage.county, charLengthvalue);
+            await pages.pafWhatIsTheInstitutionsAddressIfKnownPage.clearAndEnterTextInElement(pages.pafWhatIsTheInstitutionsAddressIfKnownPage.postcode, charLengthvalue);
             break;
         default:
             throw new Error(`Page doesn't match the option: ${pageName}`);
@@ -229,14 +229,14 @@ When('I complete the {string} field by entering {string} non numeric characters 
     var charLengthvalue = pages.basePage.generateRandomAlphabetString(parseInt(charLengthvalue));
     switch (pageName) {
         case "What is the institution's contact details (if known)?":
-            await pages.pafPersonStudyContactPage.clearAndEnterTextInElement(pages.pafPersonStudyContactPage.telephone, charLengthvalue);
-            await pages.pafPersonStudyContactPage.clearAndEnterTextInElement(pages.pafPersonStudyContactPage.email, email);
-            await pages.pafPersonStudyContactPage.clearAndEnterTextInElement(pages.pafPersonStudyContactPage.website, website);
+            await pages.pafWhatIsTheInstitutionsContactDetailsIfKnownPage.clearAndEnterTextInElement(pages.pafWhatIsTheInstitutionsContactDetailsIfKnownPage.telephone, charLengthvalue);
+            await pages.pafWhatIsTheInstitutionsContactDetailsIfKnownPage.clearAndEnterTextInElement(pages.pafWhatIsTheInstitutionsContactDetailsIfKnownPage.email, email);
+            await pages.pafWhatIsTheInstitutionsContactDetailsIfKnownPage.clearAndEnterTextInElement(pages.pafWhatIsTheInstitutionsContactDetailsIfKnownPage.website, website);
             break;
         case "Enter the company, business or education provider's contact details (if known)":
-            await pages.pafOrganisationCompanyContactPage.clearAndEnterTextInElement(pages.pafOrganisationCompanyContactPage.companyPhone, charLengthvalue);
-            await pages.pafOrganisationCompanyContactPage.clearAndEnterTextInElement(pages.pafOrganisationCompanyContactPage.companyEmail, email);
-            await pages.pafOrganisationCompanyContactPage.clearAndEnterTextInElement(pages.pafOrganisationCompanyContactPage.companyWebsite, website);
+            await pages.pafEnterTheCompanyBusinessOrEducationProvidersContactDetailsIfKnownPage.clearAndEnterTextInElement(pages.pafEnterTheCompanyBusinessOrEducationProvidersContactDetailsIfKnownPage.companyPhone, charLengthvalue);
+            await pages.pafEnterTheCompanyBusinessOrEducationProvidersContactDetailsIfKnownPage.clearAndEnterTextInElement(pages.pafEnterTheCompanyBusinessOrEducationProvidersContactDetailsIfKnownPage.companyEmail, email);
+            await pages.pafEnterTheCompanyBusinessOrEducationProvidersContactDetailsIfKnownPage.clearAndEnterTextInElement(pages.pafEnterTheCompanyBusinessOrEducationProvidersContactDetailsIfKnownPage.companyWebsite, website);
             break;
         default:
             throw new Error(`Page doesn't match the option: ${pageName}`);
@@ -247,7 +247,7 @@ When('I complete the {string} field by entering {string} non numeric characters 
 When('I complete the {string} field by entering {string} characters in Who owns or manages the institution? field', async ({ pages }, pageName: string, charLengthvalue: string) => {
     var charLengthvalue = pages.basePage.generateRandomAlphabetString(parseInt(charLengthvalue));
 
-    await pages.pafPersonStudyInstitutionOwnerPage.clearAndEnterTextInElement(pages.pafPersonStudyInstitutionOwnerPage.whoOwnsOrManages, charLengthvalue);
+    await pages.pafInstitutionOwnerPage.clearAndEnterTextInElement(pages.pafInstitutionOwnerPage.whoOwnsOrManages, charLengthvalue);
 });
 
 
@@ -255,18 +255,18 @@ When('I complete the {string} fields by entering {string} characters in Make, Mo
     var charLengthvalue1 = pages.basePage.generateRandomAlphabetString(parseInt(charLengthvalue1));
     var charLengthvalue2 = pages.basePage.generateRandomAlphabetString(parseInt(charLengthvalue2));
 
-    await pages.pafPersonTransportVehicleDetailsPage.clearAndEnterTextInElement(pages.pafPersonTransportVehicleDetailsPage.make, charLengthvalue1);
-    await pages.pafPersonTransportVehicleDetailsPage.clearAndEnterTextInElement(pages.pafPersonTransportVehicleDetailsPage.model, charLengthvalue1);
-    await pages.pafPersonTransportVehicleDetailsPage.clearAndEnterTextInElement(pages.pafPersonTransportVehicleDetailsPage.colour, charLengthvalue1);
-    await pages.pafPersonTransportVehicleDetailsPage.clearAndEnterTextInElement(pages.pafPersonTransportVehicleDetailsPage.registrationNumber, charLengthvalue1);
-    await pages.pafPersonTransportVehicleDetailsPage.clearAndEnterTextInElement(pages.pafPersonTransportVehicleDetailsPage.anythingElse, charLengthvalue2);
+    await pages.pafWhatAreTheVehiclesDetailsPage.clearAndEnterTextInElement(pages.pafWhatAreTheVehiclesDetailsPage.make, charLengthvalue1);
+    await pages.pafWhatAreTheVehiclesDetailsPage.clearAndEnterTextInElement(pages.pafWhatAreTheVehiclesDetailsPage.model, charLengthvalue1);
+    await pages.pafWhatAreTheVehiclesDetailsPage.clearAndEnterTextInElement(pages.pafWhatAreTheVehiclesDetailsPage.colour, charLengthvalue1);
+    await pages.pafWhatAreTheVehiclesDetailsPage.clearAndEnterTextInElement(pages.pafWhatAreTheVehiclesDetailsPage.registrationNumber, charLengthvalue1);
+    await pages.pafWhatAreTheVehiclesDetailsPage.clearAndEnterTextInElement(pages.pafWhatAreTheVehiclesDetailsPage.anythingElse, charLengthvalue2);
 });
 
 When('I complete the {string} field by entering {string} characters in text area field', async ({ pages }, pageName: string, charLengthvalue: string) => {
     var charLengthvalue = pages.basePage.generateRandomAlphabetString(parseInt(charLengthvalue));
     switch (pageName) {
         case "Please tell us anything else about the company, business or education provider that you think we should know":
-            await pages.pafOrganisationCompanyOtherInfoPage.clearAndEnterTextInElement(pages.pafOrganisationCompanyOtherInfoPage.companyOtherInfo, charLengthvalue);
+            await pages.pafPleaseTellUsAnythingElseAboutTheCompanyBusinessOrEducationProviderThatYouThinkWeShouldKnowPage.clearAndEnterTextInElement(pages.pafPleaseTellUsAnythingElseAboutTheCompanyBusinessOrEducationProviderThatYouThinkWeShouldKnowPage.companyOtherInfo, charLengthvalue);
             break;
         case "Other information":
             await pages.pafOtherInformationPage.clearAndEnterTextInElement(pages.pafOtherInformationPage.otherInformationTextArea, charLengthvalue);
@@ -278,12 +278,12 @@ When('I complete the {string} field by entering {string} characters in text area
 
 When('I complete the {string} fields by entering {string} characters in First name and Family name in field', async ({ pages }, pageName: string, charLengthvalue: string) => {
     var charLengthvalue = pages.basePage.generateRandomAlphabetString(parseInt(charLengthvalue));
-    await pages.pafAboutYouDetailsPage.clearAndEnterTextInElement(pages.pafAboutYouDetailsPage.firstName, charLengthvalue);
-    await pages.pafAboutYouDetailsPage.clearAndEnterTextInElement(pages.pafAboutYouDetailsPage.familyName, charLengthvalue);
+    await pages.pafPleaseProvideYourDetailsPage.clearAndEnterTextInElement(pages.pafPleaseProvideYourDetailsPage.firstName, charLengthvalue);
+    await pages.pafPleaseProvideYourDetailsPage.clearAndEnterTextInElement(pages.pafPleaseProvideYourDetailsPage.familyName, charLengthvalue);
 });
 
 When('I complete the {string} field by selecting {string} option and entering {string} non numeric characters in Contact number field', async ({ pages }, pageName: string, option: string, charLengthvalue: string) => {
     var charLengthvalue = pages.basePage.generateRandomAlphabetString(parseInt(charLengthvalue));
-    await pages.pafAboutYouAreYouOver18Page.selectRadioOrCheckOptionWithText(option);
-    await pages.pafAboutYouAreYouOver18Page.clearAndEnterTextInElement(pages.pafAboutYouAreYouOver18Page.contactNumber, charLengthvalue);
+    await pages.pafAreYouOver18Page.selectRadioOrCheckOptionWithText(option);
+    await pages.pafAreYouOver18Page.clearAndEnterTextInElement(pages.pafAreYouOver18Page.contactNumber, charLengthvalue);
 });

@@ -1,6 +1,6 @@
 import { basePage } from './base-page';
 import type { Locator, Page } from '@playwright/test';
-export class pafCrimeDeliveryPage extends basePage {
+export class pafTellUsWhichOfTheFollowingTheCrimeInvolvesPage extends basePage {
 
    readonly freightTextArea: Locator;
    readonly expressMailCourierTextArea: Locator;

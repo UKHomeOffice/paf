@@ -1,7 +1,7 @@
 import { basePage } from './base-page';
 import { ConstantsLib as c } from '../utility-helper/constants-lib';
 
-export class pafPersonTravellingToTheUkPage extends basePage {
+export class pafTravellingToTheUKPage extends basePage {
 
   readonly personCountryTravellingFromBox = this.page.locator('#report-person-location-travel-to-uk-country');
   readonly personTravellingHowBox = this.page.locator('#report-person-location-travel-to-uk-how');
