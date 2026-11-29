@@ -1,5 +1,5 @@
 import { basePage } from './base-page';
-import { ConstantsLib as c } from '../utility-helper/constants-lib';
+
 
 import type { Locator, Page } from '@playwright/test';
 
@@ -19,9 +19,9 @@ export class pafPleaseTellUsAnythingElseAboutThePersonYouAreReportingThatYouThin
       : "Please tell us anything else about the person you are reporting that you think we should know – GOV.UK";
   }
 
-  async answerAdditionalPersonInformation() {
+  async answerAdditionalPersonInformation(testText: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.clearAndEnterTextInElement(this.reportPersonAnythingElse, c.TEXT);
+    await this.clearAndEnterTextInElement(this.reportPersonAnythingElse, testText);
     await this.clickContinueButton();
   }
 }

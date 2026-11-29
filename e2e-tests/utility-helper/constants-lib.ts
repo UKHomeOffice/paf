@@ -1,8 +1,9 @@
 import * as path from 'path';
 
 export class ConstantsLib {
-    static readonly PAF_SERVICE_NAME = 'PAF';
-    static readonly TEXT = 'Text';
+    static readonly YES = 'Yes';
+    static readonly NO = 'No';
+    static readonly TEXT_VALUE = 'Hof test data';
     static readonly FIRST_NAME = 'Firstname';
     static readonly LAST_NAME = 'Lastname';
     static readonly NICKNAME = 'Nickname';
@@ -34,13 +35,10 @@ export class ConstantsLib {
     static readonly TIME_MINUTE = '45';
 }
 
-
 function requiredEnv(name: string): string {
     const value = process.env[name];
-
     if (!value) {
         throw new Error(`${name} is not configured`);
     }
-
     return value;
 }

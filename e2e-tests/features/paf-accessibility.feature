@@ -1,4 +1,6 @@
-@PafRegressionTest @PafAccessibilityTest
+# @PafRegressionCI
+@PafRegressionTest 
+@PafAccessibilityTest
 Feature: PAF - Accessibility
   # Scans every page in the journey, including validation error states, against WCAG 2 A and AA.
   # Violations are recorded as soft assertions so all pages are checked in a single run.

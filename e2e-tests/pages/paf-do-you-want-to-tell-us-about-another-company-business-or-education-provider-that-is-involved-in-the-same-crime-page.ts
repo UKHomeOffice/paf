@@ -1,6 +1,6 @@
 import { Locator, Page } from 'playwright-core';
 import { basePage } from './base-page';
-import { ConstantsLib as c } from '../utility-helper/constants-lib';
+
 
 export class pafDoYouWantToTellUsAboutAnotherCompanyBusinessOrEducationProviderThatIsInvolvedInTheSameCrimePage extends basePage {
   readonly anotherTextArea: Locator;
@@ -18,10 +18,10 @@ export class pafDoYouWantToTellUsAboutAnotherCompanyBusinessOrEducationProviderT
       : "Do you want to tell us about another company, business or education provider that is involved in the same crime? – GOV.UK";
   }
 
-  async answerAnotherOrganisationInvolved(value: string) {
+  async answerAnotherOrganisationInvolved(value: string, testText: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.selectRadioOrCheckOptionWithText(value);
-    await this.clearAndEnterTextInElement(this.anotherTextArea, c.TEXT);
+    await this.clearAndEnterTextInElement(this.anotherTextArea, testText);
     await this.clickContinueButton();
   }
 }

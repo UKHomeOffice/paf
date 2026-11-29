@@ -1,5 +1,5 @@
 import { basePage } from './base-page';
-import { ConstantsLib as c } from '../utility-helper/constants-lib';
+
 
 import type { Locator, Page } from '@playwright/test';
 
@@ -21,9 +21,9 @@ export class pafInstitutionOwnerPage extends basePage {
       : "Institution Owner – GOV.UK";
   }
 
-  async answerInstitutionOwnerKnowledge(value: string) {
+  async answerInstitutionOwnerKnowledge(value: string, testText: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.clearAndEnterTextInElement(this.whoOwnsOrManages, c.TEXT);
+    await this.clearAndEnterTextInElement(this.whoOwnsOrManages, testText);
     await this.selectRadioOrCheckOptionWithText(value);
     await this.clickContinueButton();
   }

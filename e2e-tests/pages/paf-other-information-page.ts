@@ -1,5 +1,5 @@
 import { basePage } from './base-page';
-import { ConstantsLib as c } from '../utility-helper/constants-lib';
+
 import { Locator, Page } from 'playwright-core';
 
 export class pafOtherInformationPage extends basePage {
@@ -18,9 +18,9 @@ export class pafOtherInformationPage extends basePage {
       : "Other information – GOV.UK";
   }
 
-  async answerOtherInformation() {
+  async answerOtherInformation(testText: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.clearAndEnterTextInElement(this.otherInformationTextArea, c.TEXT);
+    await this.clearAndEnterTextInElement(this.otherInformationTextArea, testText);
     await this.clickContinueButton();
   }
 }

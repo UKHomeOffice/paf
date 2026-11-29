@@ -1,5 +1,5 @@
 import { basePage } from './base-page';
-import { ConstantsLib as c } from '../utility-helper/constants-lib';
+
 
 import type { Locator, Page } from '@playwright/test';
 
@@ -32,19 +32,19 @@ export class pafDoYouWantToTellUsAboutAnotherLocationWhereTheCrimeIsTakingPlaceP
   }
   readonly pageHeading = this.headerText;
 
-  async answerAnotherCrimeLocation(value: string) {
+  async answerAnotherCrimeLocation(value: string, testAddressLine1: string, testAddressLine2: string, testAddressTown: string, testAddressCounty: string, testPostcode: string, testTelephone: string, testCountryUk: string) {
     if (value.trim().toLowerCase() === 'n/a') return;
 
     await this.assertPageTitle(await this.expectedPageTitle());
     if (value.trim().toLowerCase() === 'yes') {
       await this.selectRadioOrCheckOptionWithText('Yes');
-      await this.clearAndEnterTextInElement(this.crimeAnotherLocationAddressLine1, c.ADDRESS_LINE_1);
-      await this.clearAndEnterTextInElement(this.crimeAnotherLocationAddressLine2, c.ADDRESS_LINE_1);
-      await this.clearAndEnterTextInElement(this.crimeAnotherLocationAddressTown, c.ADDRESS_LINE_1);
-      await this.clearAndEnterTextInElement(this.crimeAnotherLocationAddressCounty, c.ADDRESS_LINE_1);
-      await this.clearAndEnterTextInElement(this.crimeAnotherLocationAddressPostcode, c.POSTCODE);
-      await this.clearAndEnterTextInElement(this.crimeAnotherLocationPhone, c.TELEPHONE);
-      await this.clearAndEnterTextInElement(this.crimeAnotherLocationCountry, c.COUNTRY_UK);
+      await this.clearAndEnterTextInElement(this.crimeAnotherLocationAddressLine1, testAddressLine1);
+      await this.clearAndEnterTextInElement(this.crimeAnotherLocationAddressLine2, testAddressLine2);
+      await this.clearAndEnterTextInElement(this.crimeAnotherLocationAddressTown, testAddressTown);
+      await this.clearAndEnterTextInElement(this.crimeAnotherLocationAddressCounty, testAddressCounty);
+      await this.clearAndEnterTextInElement(this.crimeAnotherLocationAddressPostcode, testPostcode);
+      await this.clearAndEnterTextInElement(this.crimeAnotherLocationPhone, testTelephone);
+      await this.clearAndEnterTextInElement(this.crimeAnotherLocationCountry, testCountryUk);
       await this.clickContinueButton();
     } else {
       await this.crimeAnotherLocationNoAnswer();

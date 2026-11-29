@@ -1,5 +1,5 @@
 import { basePage } from './base-page';
-import { ConstantsLib as c } from '../utility-helper/constants-lib';
+
 
 import type { Locator, Page } from '@playwright/test';
 
@@ -30,14 +30,14 @@ export class pafWhatAreTheTrainDetailsPage extends basePage {
   }
   readonly pageHeading = this.headerText;
 
-  async answerTrainDetails() {
+  async answerTrainDetails(testTrainCompany: string, testCountry: string, testText: string, testDepartureTime: string, testArrivalTime: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.clearAndEnterTextInElement(this.trainCompany, c.TRAIN_COMPANY);
-    await this.clearAndEnterTextInElement(this.trainCountryDeparture, c.COUNTRY);
-    await this.clearAndEnterTextInElement(this.stationDeparture, c.TEXT);
-    await this.clearAndEnterTextInElement(this.stationArrival, c.TEXT);
-    await this.clearAndEnterTextInElement(this.stationDepartureTime, c.DEPARTURE_TIME);
-    await this.clearAndEnterTextInElement(this.stationArrivalTime, c.ARRIVAL_TIME);
+    await this.clearAndEnterTextInElement(this.trainCompany, testTrainCompany);
+    await this.clearAndEnterTextInElement(this.trainCountryDeparture, testCountry);
+    await this.clearAndEnterTextInElement(this.stationDeparture, testText);
+    await this.clearAndEnterTextInElement(this.stationArrival, testText);
+    await this.clearAndEnterTextInElement(this.stationDepartureTime, testDepartureTime);
+    await this.clearAndEnterTextInElement(this.stationArrivalTime, testArrivalTime);
     await this.clickContinueButton();
   }
 }

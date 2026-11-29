@@ -1,5 +1,5 @@
 import { basePage } from './base-page';
-import { ConstantsLib as c } from '../utility-helper/constants-lib';
+
 
 export class pafTravellingToTheUKPage extends basePage {
 
@@ -15,12 +15,12 @@ export class pafTravellingToTheUKPage extends basePage {
       : "Travelling to the UK – GOV.UK";
   }
 
-  async answerPersonTravellingFrom() {
+  async answerPersonTravellingFrom(testCountry: string, testTravelDetails: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.personCountryTravellingFromBox.fill(c.COUNTRY);
+    await this.personCountryTravellingFromBox.fill(testCountry);
     await this.page.keyboard.press('Tab');
-    await this.personTravellingHowBox.fill(c.TRAVEL_DETAILS);
-    await this.personWhereInUkWillArriveBox.fill(c.TRAVEL_DETAILS);
+    await this.personTravellingHowBox.fill(testTravelDetails);
+    await this.personWhereInUkWillArriveBox.fill(testTravelDetails);
     await this.clickContinueButton();
   }
 

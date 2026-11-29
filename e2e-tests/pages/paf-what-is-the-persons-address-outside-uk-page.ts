@@ -1,5 +1,5 @@
 import { basePage } from './base-page';
-import { ConstantsLib as c } from '../utility-helper/constants-lib';
+
 
 import type { Locator, Page } from '@playwright/test';
 
@@ -29,14 +29,14 @@ export class pafWhatIsThePersonsAddressOutsideUKPage extends basePage {
       : "What is the person's address (Outside UK)? – GOV.UK";
   }
 
-  async answerPersonAddressOutsideUk() {
+  async answerPersonAddressOutsideUk(testAddressLine1: string, testAddressLine2: string, testAddressTown: string, testAddressCounty: string, testPostcode: string, testCountry: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.clearAndEnterTextInElement(this.reportPersonLocationOutsideUkAddressLine1, c.ADDRESS_LINE_1);
-    await this.clearAndEnterTextInElement(this.reportPersonLocationOutsideUkAddressLine2, c.ADDRESS_LINE_1);
-    await this.clearAndEnterTextInElement(this.reportPersonLocationOutsideUkAddressTown, c.ADDRESS_LINE_1);
-    await this.clearAndEnterTextInElement(this.reportPersonLocationOutsideUkAddressCounty, c.ADDRESS_LINE_1);
-    await this.clearAndEnterTextInElement(this.reportPersonLocationOutsideUkAddressPostcode, c.ADDRESS_LINE_1);
-    await this.clearAndEnterTextInElement(this.reportPersonLocationOutsideUkAddressCountry, c.COUNTRY);
+    await this.clearAndEnterTextInElement(this.reportPersonLocationOutsideUkAddressLine1, testAddressLine1);
+    await this.clearAndEnterTextInElement(this.reportPersonLocationOutsideUkAddressLine2, testAddressLine2);
+    await this.clearAndEnterTextInElement(this.reportPersonLocationOutsideUkAddressTown, testAddressTown);
+    await this.clearAndEnterTextInElement(this.reportPersonLocationOutsideUkAddressCounty, testAddressCounty);
+    await this.clearAndEnterTextInElement(this.reportPersonLocationOutsideUkAddressPostcode, testPostcode);
+    await this.clearAndEnterTextInElement(this.reportPersonLocationOutsideUkAddressCountry, testCountry);
     await this.clickContinueButton();
   }
 }

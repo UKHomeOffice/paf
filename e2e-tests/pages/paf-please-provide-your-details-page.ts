@@ -1,5 +1,5 @@
 import { basePage } from './base-page';
-import { ConstantsLib as c } from '../utility-helper/constants-lib';
+
 
 import type { Locator, Page } from '@playwright/test';
 
@@ -22,10 +22,10 @@ export class pafPleaseProvideYourDetailsPage extends basePage {
   }
   readonly pageHeading = this.headerText;
 
-  async answerAboutYouDetails() {
+  async answerAboutYouDetails(testFirstName: string, testLastName: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.clearAndEnterTextInElement(this.firstName, c.FIRST_NAME);
-    await this.clearAndEnterTextInElement(this.familyName, c.LAST_NAME);
+    await this.clearAndEnterTextInElement(this.firstName, testFirstName);
+    await this.clearAndEnterTextInElement(this.familyName, testLastName);
     await this.clickContinueButton();
   }
 }

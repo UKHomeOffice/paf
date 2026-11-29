@@ -1,5 +1,5 @@
 import { basePage } from './base-page';
-import { ConstantsLib as c } from '../utility-helper/constants-lib';
+
 
 import type { Locator, Page } from '@playwright/test';
 
@@ -20,9 +20,9 @@ export class pafIfYouHaveAnyMoreInformationAboutWhenItIsHappeningPleaseTellUsHer
   }
   readonly pageHeading = this.headerText;
 
-  async answerAdditionalCrimeTimeInformation() {
+  async answerAdditionalCrimeTimeInformation(testText: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.clearAndEnterTextInElement(this.whenWillCrimeHappenMoreInfo, c.TEXT);
+    await this.clearAndEnterTextInElement(this.whenWillCrimeHappenMoreInfo, testText);
     await this.clickContinueButton();
   }
 }

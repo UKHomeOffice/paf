@@ -1,5 +1,5 @@
 import { basePage } from './base-page';
-import { ConstantsLib as c } from '../utility-helper/constants-lib';
+
 
 import type { Locator, Page } from '@playwright/test';
 
@@ -24,11 +24,11 @@ export class pafWhatAreThePersonFormsOfIdentificationAdditionalPage extends base
   }
   readonly pageHeading = this.headerText;
 
-  async answerAdditionalPersonIdentification() {
+  async answerAdditionalPersonIdentification(testText: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.clearAndEnterTextInElement(this.personAddPassport, c.TEXT);
-    await this.clearAndEnterTextInElement(this.personAddId, c.TEXT);
-    await this.clearAndEnterTextInElement(this.personAddNi, c.TEXT);
+    await this.clearAndEnterTextInElement(this.personAddPassport, testText);
+    await this.clearAndEnterTextInElement(this.personAddId, testText);
+    await this.clearAndEnterTextInElement(this.personAddNi, testText);
     await this.clickContinueButton();
     await this.clickContinueButton();
   }

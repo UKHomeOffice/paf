@@ -1,5 +1,5 @@
 import { basePage } from './base-page';
-import { ConstantsLib as c } from '../utility-helper/constants-lib';
+
 
 import type { Locator, Page } from '@playwright/test';
 
@@ -23,11 +23,11 @@ export class pafWhatIsTheInstitutionsContactDetailsIfKnownPage extends basePage 
       : "What is the institution's contact details (if known)? – GOV.UK";
   }
 
-  async answerInstitutionContactDetails() {
+  async answerInstitutionContactDetails(testTelephone: string, testSasHofEmail: string, testUrl: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.clearAndEnterTextInElement(this.telephone, c.TELEPHONE);
-    await this.clearAndEnterTextInElement(this.email, c.SAS_HOF_EMAIL);
-    await this.clearAndEnterTextInElement(this.website, c.URL);
+    await this.clearAndEnterTextInElement(this.telephone, testTelephone);
+    await this.clearAndEnterTextInElement(this.email, testSasHofEmail);
+    await this.clearAndEnterTextInElement(this.website, testUrl);
     await this.clickContinueButton();
   }
 }

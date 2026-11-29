@@ -1,5 +1,5 @@
 import { basePage } from './base-page';
-import { ConstantsLib as c } from '../utility-helper/constants-lib';
+
 
 import type { Locator, Page } from '@playwright/test';
 
@@ -24,11 +24,11 @@ export class pafEnterTheCompanyBusinessOrEducationProvidersContactDetailsIfKnown
   }
   readonly pageHeading = this.headerText;
 
-  async answerOrganisationContactDetails() {
+  async answerOrganisationContactDetails(testTelephone: string, testSasHofEmail: string, testWebsite: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.clearAndEnterTextInElement(this.companyPhone, c.TELEPHONE);
-    await this.clearAndEnterTextInElement(this.companyEmail, c.SAS_HOF_EMAIL);
-    await this.clearAndEnterTextInElement(this.companyWebsite, c.WEBSITE);
+    await this.clearAndEnterTextInElement(this.companyPhone, testTelephone);
+    await this.clearAndEnterTextInElement(this.companyEmail, testSasHofEmail);
+    await this.clearAndEnterTextInElement(this.companyWebsite, testWebsite);
     await this.clickContinueButton();
   }
 }

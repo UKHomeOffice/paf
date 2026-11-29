@@ -1,4 +1,5 @@
-@PafRegressionCI @PafRegression
+@PafRegressionCI 
+@PafRegression
 Feature: PAF validation
 
   Scenario: Validate required answers and the future crime date

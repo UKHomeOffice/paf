@@ -1,5 +1,5 @@
 import { basePage } from './base-page';
-import { ConstantsLib as c } from '../utility-helper/constants-lib';
+
 
 import type { Locator, Page } from '@playwright/test';
 
@@ -33,17 +33,17 @@ export class pafDoYouKnowWhereTheCrimeTakesPlaceTookPlaceOrWillTakePlacePage ext
   }
   readonly pageHeading = this.headerText;
 
-  async answerCrimeLocation(value: string) {
+  async answerCrimeLocation(value: string, testCountryUk: string, testAddressLine1: string, testAddressLine2: string, testAddressTown: string, testAddressCounty: string, testPostcode: string, testTelephone: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     if (value.trim().toLowerCase() === 'yes') {
       await this.selectRadioOrCheckOptionWithText('Yes');
-      await this.clearAndEnterTextInElement(this.crimeLocationCountry, c.COUNTRY_UK);
-      await this.clearAndEnterTextInElement(this.crimeLocationAddressLine1, c.ADDRESS_LINE_1);
-      await this.clearAndEnterTextInElement(this.crimeLocationAddressLine2, c.ADDRESS_LINE_1);
-      await this.clearAndEnterTextInElement(this.crimeLocationAddressTown, c.ADDRESS_LINE_1);
-      await this.clearAndEnterTextInElement(this.crimeLocationAddressCounty, c.ADDRESS_LINE_1);
-      await this.clearAndEnterTextInElement(this.crimeLocationAddressPostcode, c.POSTCODE);
-      await this.clearAndEnterTextInElement(this.crimeLocationPhone, c.TELEPHONE);
+      await this.clearAndEnterTextInElement(this.crimeLocationCountry, testCountryUk);
+      await this.clearAndEnterTextInElement(this.crimeLocationAddressLine1, testAddressLine1);
+      await this.clearAndEnterTextInElement(this.crimeLocationAddressLine2, testAddressLine2);
+      await this.clearAndEnterTextInElement(this.crimeLocationAddressTown, testAddressTown);
+      await this.clearAndEnterTextInElement(this.crimeLocationAddressCounty, testAddressCounty);
+      await this.clearAndEnterTextInElement(this.crimeLocationAddressPostcode, testPostcode);
+      await this.clearAndEnterTextInElement(this.crimeLocationPhone, testTelephone);
     } else {
       await this.selectRadioOrCheckOptionWithText('No');
     }

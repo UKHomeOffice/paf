@@ -1,6 +1,6 @@
 import { basePage } from './base-page';
 import type { Locator, Page } from '@playwright/test';
-import { ConstantsLib as c } from '../utility-helper/constants-lib';
+
 
 
 export class pafAreYouOver18Page extends basePage {
@@ -21,12 +21,12 @@ export class pafAreYouOver18Page extends basePage {
       : "Are you over 18? – GOV.UK";
   }
 
-  async answerAboutYouOver18(value: string) {
+  async answerAboutYouOver18(value: string, testTelephone: string, testText: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     if (value.trim().toLowerCase() === 'yes') {
       await this.selectRadioOrCheckOptionWithText('Yes');
-      await this.clearAndEnterTextInElement(this.contactNumber, c.TELEPHONE);
-      await this.clearAndEnterTextInElement(this.whenToContact, c.TEXT);
+      await this.clearAndEnterTextInElement(this.contactNumber, testTelephone);
+      await this.clearAndEnterTextInElement(this.whenToContact, testText);
     } else {
       await this.selectRadioOrCheckOptionWithText('No');
     }

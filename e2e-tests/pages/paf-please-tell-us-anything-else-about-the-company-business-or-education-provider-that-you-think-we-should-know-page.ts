@@ -1,5 +1,5 @@
 import { basePage } from './base-page';
-import { ConstantsLib as c } from '../utility-helper/constants-lib';
+
 
 import type { Locator, Page } from '@playwright/test';
 
@@ -19,9 +19,9 @@ export class pafPleaseTellUsAnythingElseAboutTheCompanyBusinessOrEducationProvid
       : "Please tell us anything else about the company, business or education provider that you think we should know – GOV.UK";
   }
 
-  async answerAdditionalOrganisationInformation() {
+  async answerAdditionalOrganisationInformation(testText: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.clearAndEnterTextInElement(this.companyOtherInfo, c.TEXT);
+    await this.clearAndEnterTextInElement(this.companyOtherInfo, testText);
     await this.clickContinueButton();
   }
 }

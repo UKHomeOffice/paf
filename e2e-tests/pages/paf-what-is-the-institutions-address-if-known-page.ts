@@ -1,5 +1,5 @@
 import { basePage } from './base-page';
-import { ConstantsLib as c } from '../utility-helper/constants-lib';
+
 
 import type { Locator, Page } from '@playwright/test';
 
@@ -27,13 +27,13 @@ export class pafWhatIsTheInstitutionsAddressIfKnownPage extends basePage {
       : "What is the institution's address (if known)? – GOV.UK";
   }
 
-  async answerInstitutionAddress() {
+  async answerInstitutionAddress(testAddressLine1: string, testAddressLine2: string, testAddressTown: string, testAddressCounty: string, testPostcode: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.clearAndEnterTextInElement(this.addressLineOne, c.ADDRESS_LINE_1);
-    await this.clearAndEnterTextInElement(this.addressLineTwo, c.ADDRESS_LINE_1);
-    await this.clearAndEnterTextInElement(this.townOrCity, c.ADDRESS_LINE_1);
-    await this.clearAndEnterTextInElement(this.county, c.ADDRESS_LINE_1);
-    await this.clearAndEnterTextInElement(this.postcode, c.POSTCODE);
+    await this.clearAndEnterTextInElement(this.addressLineOne, testAddressLine1);
+    await this.clearAndEnterTextInElement(this.addressLineTwo, testAddressLine2);
+    await this.clearAndEnterTextInElement(this.townOrCity, testAddressTown);
+    await this.clearAndEnterTextInElement(this.county, testAddressCounty);
+    await this.clearAndEnterTextInElement(this.postcode, testPostcode);
     await this.clickContinueButton();
   }
 }

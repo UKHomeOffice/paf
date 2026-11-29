@@ -1,5 +1,5 @@
 import { basePage } from './base-page';
-import { ConstantsLib as c } from '../utility-helper/constants-lib';
+
 
 import type { Locator, Page } from '@playwright/test';
 
@@ -19,9 +19,9 @@ export class pafWhatDaysDoesThePersonStudyPage extends basePage {
       : "What days does the person study? – GOV.UK";
   }
 
-  async answerStudyDays() {
+  async answerStudyDays(testText: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.clearAndEnterTextInElement(this.reportPersonStudyDays, c.TEXT);
+    await this.clearAndEnterTextInElement(this.reportPersonStudyDays, testText);
     await this.clickContinueButton();
   }
 }

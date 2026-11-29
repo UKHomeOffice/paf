@@ -1,5 +1,5 @@
 import { basePage } from './base-page';
-import { ConstantsLib as c } from '../utility-helper/constants-lib';
+
 
 import type { Locator, Page } from '@playwright/test';
 
@@ -19,9 +19,9 @@ export class pafWhatIsThePersonNationalityPage extends basePage {
       : "What is the person's nationality? – GOV.UK";
   }
 
-  async answerPersonNationality() {
+  async answerPersonNationality(testNationality: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.clearAndEnterTextInElement(this.reportPersonNationality, c.NATIONALITY);
+    await this.clearAndEnterTextInElement(this.reportPersonNationality, testNationality);
     await this.clickContinueButton();
   }
 }

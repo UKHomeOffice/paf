@@ -1,5 +1,5 @@
 import { basePage } from './base-page';
-import { ConstantsLib as c } from '../utility-helper/constants-lib';
+
 
 import type { Locator, Page } from '@playwright/test';
 
@@ -19,9 +19,9 @@ export class pafWhatIsTheNameOfTheCompanyThePersonWorksAtPage extends basePage {
       : "What is the name of the company the person works at? – GOV.UK";
   }
 
-  async answerEmployerCompanyName() {
+  async answerEmployerCompanyName(testText: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.clearAndEnterTextInElement(this.reportPersonOccupationCompanyName, c.TEXT);
+    await this.clearAndEnterTextInElement(this.reportPersonOccupationCompanyName, testText);
     await this.clickContinueButton();
   }
 }

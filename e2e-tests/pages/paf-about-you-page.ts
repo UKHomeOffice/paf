@@ -1,5 +1,5 @@
 import { basePage } from './base-page';
-import { ConstantsLib as c } from '../utility-helper/constants-lib';
+
 
 export class pafAboutYouPage extends basePage {
   async expectedPageTitle(): Promise<string> {
@@ -12,9 +12,9 @@ export class pafAboutYouPage extends basePage {
   readonly pageHeading = this.headerText;
   readonly howDidYouFindOutAboutTheCrime = this.page.locator('#how-did-you-find-out-about-the-crime');
 
-  async answerHowDidYouFindOutAboutTheCrime() {
+  async answerHowDidYouFindOutAboutTheCrime(testText: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.howDidYouFindOutAboutTheCrime.fill(c.TEXT);
+    await this.howDidYouFindOutAboutTheCrime.fill(testText);
     await this.clickContinueButton();
   }
 }

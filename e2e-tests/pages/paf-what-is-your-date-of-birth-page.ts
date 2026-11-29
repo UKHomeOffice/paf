@@ -1,5 +1,5 @@
 import { basePage } from './base-page';
-import { ConstantsLib as c } from '../utility-helper/constants-lib';
+
 
 export class pafWhatIsYourDateOfBirthPage extends basePage {
   async expectedPageTitle(): Promise<string> {
@@ -11,9 +11,9 @@ export class pafWhatIsYourDateOfBirthPage extends basePage {
   }
   readonly pageHeading = this.headerText;
 
-  async answerAboutYouDateOfBirth() {
+  async answerAboutYouDateOfBirth(testDob: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.enterDateOrDob(c.DOB);
+    await this.enterDateOrDob(testDob);
     await this.clickContinueButton();
   }
 }

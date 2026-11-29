@@ -1,5 +1,5 @@
 import { basePage } from './base-page';
-import { ConstantsLib as c } from '../utility-helper/constants-lib';
+
 
 import type { Locator, Page } from '@playwright/test';
 
@@ -20,9 +20,9 @@ export class pafDoesAnyoneElseKnowAboutTheCrimePage extends basePage {
   }
   readonly pageHeading = this.headerText;
 
-  async answerDoesAnyoneElseKnow() {
+  async answerDoesAnyoneElseKnow(testText: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.clearAndEnterTextInElement(this.doesAnyoneElseKnow, c.TEXT);
+    await this.clearAndEnterTextInElement(this.doesAnyoneElseKnow, testText);
     await this.clickContinueButton();
   }
 }

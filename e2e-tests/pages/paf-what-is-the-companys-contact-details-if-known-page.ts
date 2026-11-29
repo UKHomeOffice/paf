@@ -1,5 +1,5 @@
 import { basePage } from './base-page';
-import { ConstantsLib as c } from '../utility-helper/constants-lib';
+
 
 import type { Locator, Page } from '@playwright/test';
 
@@ -31,14 +31,14 @@ export class pafWhatIsTheCompanysContactDetailsIfKnownPage extends basePage {
       : "What is the company's contact details (if known)? – GOV.UK";
   }
 
-  async answerEmployerCompanyContactDetails() {
+  async answerEmployerCompanyContactDetails(testAddressLine1: string, testAddressLine2: string, testAddressTown: string, testAddressCounty: string, testPostcode: string, testTelephone: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.clearAndEnterTextInElement(this.reportPersonOccupationCompanyAddressLine1, c.ADDRESS_LINE_1);
-    await this.clearAndEnterTextInElement(this.reportPersonOccupationCompanyAddressLine2, c.ADDRESS_LINE_1);
-    await this.clearAndEnterTextInElement(this.reportPersonOccupationCompanyAddressTown, c.ADDRESS_LINE_1);
-    await this.clearAndEnterTextInElement(this.reportPersonOccupationCompanyAddressCounty, c.ADDRESS_LINE_1);
-    await this.clearAndEnterTextInElement(this.reportPersonOccupationCompanyAddressPostcode, c.POSTCODE);
-    await this.clearAndEnterTextInElement(this.reportPersonOccupationCompanyPhone, c.TELEPHONE);
+    await this.clearAndEnterTextInElement(this.reportPersonOccupationCompanyAddressLine1, testAddressLine1);
+    await this.clearAndEnterTextInElement(this.reportPersonOccupationCompanyAddressLine2, testAddressLine2);
+    await this.clearAndEnterTextInElement(this.reportPersonOccupationCompanyAddressTown, testAddressTown);
+    await this.clearAndEnterTextInElement(this.reportPersonOccupationCompanyAddressCounty, testAddressCounty);
+    await this.clearAndEnterTextInElement(this.reportPersonOccupationCompanyAddressPostcode, testPostcode);
+    await this.clearAndEnterTextInElement(this.reportPersonOccupationCompanyPhone, testTelephone);
     await this.clickContinueButton();
   }
 }

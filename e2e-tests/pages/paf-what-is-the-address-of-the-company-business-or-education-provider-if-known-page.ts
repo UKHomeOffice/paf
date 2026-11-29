@@ -1,5 +1,5 @@
 import { basePage } from './base-page';
-import { ConstantsLib as c } from '../utility-helper/constants-lib';
+
 
 import type { Locator, Page } from '@playwright/test';
 
@@ -28,13 +28,13 @@ export class pafWhatIsTheAddressOfTheCompanyBusinessOrEducationProviderIfKnownPa
   }
   readonly pageHeading = this.headerText;
 
-  async answerOrganisationAddress() {
+  async answerOrganisationAddress(testAddressLine1: string, testAddressLine2: string, testAddressTown: string, testAddressCounty: string, testPostcode: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.clearAndEnterTextInElement(this.companyAddressLine1, c.ADDRESS_LINE_1);
-    await this.clearAndEnterTextInElement(this.companyAddressLine2, c.ADDRESS_LINE_1);
-    await this.clearAndEnterTextInElement(this.companyTown, c.ADDRESS_LINE_1);
-    await this.clearAndEnterTextInElement(this.companyCounty, c.ADDRESS_LINE_1);
-    await this.clearAndEnterTextInElement(this.companyPostcode, c.POSTCODE);
+    await this.clearAndEnterTextInElement(this.companyAddressLine1, testAddressLine1);
+    await this.clearAndEnterTextInElement(this.companyAddressLine2, testAddressLine2);
+    await this.clearAndEnterTextInElement(this.companyTown, testAddressTown);
+    await this.clearAndEnterTextInElement(this.companyCounty, testAddressCounty);
+    await this.clearAndEnterTextInElement(this.companyPostcode, testPostcode);
     await this.clickContinueButton();
   }
 }

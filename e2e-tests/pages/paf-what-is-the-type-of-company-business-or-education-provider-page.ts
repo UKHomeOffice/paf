@@ -1,5 +1,5 @@
 import { basePage } from './base-page';
-import { ConstantsLib as c } from '../utility-helper/constants-lib';
+
 
 import type { Locator, Page } from '@playwright/test';
 
@@ -20,9 +20,9 @@ export class pafWhatIsTheTypeOfCompanyBusinessOrEducationProviderPage extends ba
   }
   readonly pageHeading = this.headerText;
 
-  async answerOrganisationType() {
+  async answerOrganisationType(testOrganisationType: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.clearAndEnterTextInElement(this.companyTypes, c.ORGANISATION_TYPE);
+    await this.clearAndEnterTextInElement(this.companyTypes, testOrganisationType);
     await this.clickContinueButton();
   }
 }

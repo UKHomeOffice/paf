@@ -1,5 +1,5 @@
 import { basePage } from './base-page';
-import { ConstantsLib as c } from '../utility-helper/constants-lib';
+
 
 import type { Locator, Page } from '@playwright/test';
 
@@ -20,11 +20,11 @@ export class pafDoYouWantToReportAnotherCrimeByTheSamePersonOrBusinessPage exten
   }
   readonly pageHeading = this.headerText;
 
-  async answerAnotherCrime(value: string) {
+  async answerAnotherCrime(value: string, testText: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     if (value.trim().toLowerCase() === 'yes') {
       await this.selectRadioOrCheckOptionWithText('Yes');
-      await this.clearAndEnterTextInElement(this.otherInfoAnotherCrimeDescription, c.TEXT);
+      await this.clearAndEnterTextInElement(this.otherInfoAnotherCrimeDescription, testText);
     } else {
       await this.selectRadioOrCheckOptionWithText('No');
     }

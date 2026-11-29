@@ -20,6 +20,7 @@
     "test:unit": "NODE_ENV=test nyc _mocha \"test/_unit/**/*.spec.js\"",
     "bddgen": "bddgen",
     "test:e2e": "yarn allure:clear && bddgen && playwright test",
+    "test:e2e-ci": "yarn allure:clear && bddgen && playwright test --grep PafRegressionCI",
     "build": "hof-build",
     "allure:clear": "node -e \"require('node:fs').rmSync('allure-results', { recursive: true, force: true })\"",
     "allure:generate": "allure generate allure-results --clean --single-file -o allure-report",

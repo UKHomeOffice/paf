@@ -1,5 +1,5 @@
 import { basePage } from './base-page';
-import { ConstantsLib as c } from '../utility-helper/constants-lib';
+
 
 import type { Locator, Page } from '@playwright/test';
 
@@ -27,13 +27,13 @@ export class pafWhatAreTheVehiclesDetailsPage extends basePage {
       : "What are the vehicle's details? – GOV.UK";
   }
 
-  async answerPersonVehicleDetails() {
+  async answerPersonVehicleDetails(testText: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.clearAndEnterTextInElement(this.make, c.TEXT);
-    await this.clearAndEnterTextInElement(this.model, c.TEXT);
-    await this.clearAndEnterTextInElement(this.colour, c.TEXT);
-    await this.clearAndEnterTextInElement(this.registrationNumber, c.TEXT);
-    await this.clearAndEnterTextInElement(this.anythingElse, c.TEXT);
+    await this.clearAndEnterTextInElement(this.make, testText);
+    await this.clearAndEnterTextInElement(this.model, testText);
+    await this.clearAndEnterTextInElement(this.colour, testText);
+    await this.clearAndEnterTextInElement(this.registrationNumber, testText);
+    await this.clearAndEnterTextInElement(this.anythingElse, testText);
     await this.clickContinueButton();
   }
 }

@@ -1,5 +1,5 @@
 import { basePage } from './base-page';
-import { ConstantsLib as c } from '../utility-helper/constants-lib';
+
 
 import type { Locator, Page } from '@playwright/test';
 
@@ -19,9 +19,9 @@ export class pafWhatTypeOfJobOrOccupationDoesThePersonHavePage extends basePage 
       : "What type of job or occupation does the person have? – GOV.UK";
   }
 
-  async answerOccupationType() {
+  async answerOccupationType(testOccupation: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.clearAndEnterTextInElement(this.reportPersonOccupationType, c.OCCUPATION);
+    await this.clearAndEnterTextInElement(this.reportPersonOccupationType, testOccupation);
     await this.clickContinueButton();
   }
 }

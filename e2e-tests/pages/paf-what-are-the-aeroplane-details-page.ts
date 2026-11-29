@@ -1,5 +1,5 @@
 import { basePage } from './base-page';
-import { ConstantsLib as c } from '../utility-helper/constants-lib';
+
 
 import type { Locator, Page } from '@playwright/test';
 
@@ -32,15 +32,15 @@ export class pafWhatAreTheAeroplaneDetailsPage extends basePage {
   }
   readonly pageHeading = this.headerText;
 
-  async answerAeroplaneDetails() {
+  async answerAeroplaneDetails(testAirline: string, testFlightNumber: string, testCountry: string, testText: string, testDepartureTime: string, testArrivalTime: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.clearAndEnterTextInElement(this.airlineCompany, c.AIRLINE);
-    await this.clearAndEnterTextInElement(this.airlineFlightNumber, c.FLIGHT_NUMBER);
-    await this.clearAndEnterTextInElement(this.airlineCountryDeparture, c.COUNTRY);
-    await this.clearAndEnterTextInElement(this.airportDeparture, c.TEXT);
-    await this.clearAndEnterTextInElement(this.airportArrival, c.TEXT);
-    await this.clearAndEnterTextInElement(this.airportDepartureTime, c.DEPARTURE_TIME);
-    await this.clearAndEnterTextInElement(this.airportArrivalTime, c.ARRIVAL_TIME);
+    await this.clearAndEnterTextInElement(this.airlineCompany, testAirline);
+    await this.clearAndEnterTextInElement(this.airlineFlightNumber, testFlightNumber);
+    await this.clearAndEnterTextInElement(this.airlineCountryDeparture, testCountry);
+    await this.clearAndEnterTextInElement(this.airportDeparture, testText);
+    await this.clearAndEnterTextInElement(this.airportArrival, testText);
+    await this.clearAndEnterTextInElement(this.airportDepartureTime, testDepartureTime);
+    await this.clearAndEnterTextInElement(this.airportArrivalTime, testArrivalTime);
     await this.clickContinueButton();
   }
 }

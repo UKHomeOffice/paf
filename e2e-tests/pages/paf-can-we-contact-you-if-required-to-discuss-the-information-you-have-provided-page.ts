@@ -1,5 +1,4 @@
 import { basePage } from './base-page';
-import { ConstantsLib as c } from '../utility-helper/constants-lib';
 
 import type { Locator, Page } from '@playwright/test';
 
@@ -22,9 +21,9 @@ export class pafCanWeContactYouIfRequiredToDiscussTheInformationYouHaveProvidedP
   }
   readonly pageHeading = this.headerText;
 
-  async answerAboutYouContactDetails() {
+  async answerAboutYouContactDetails(value: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.selectRadioOrCheckOptionWithText('Yes');
+    await this.selectRadioOrCheckOptionWithText(value);
     await this.clickContinueButton();
   }
 }

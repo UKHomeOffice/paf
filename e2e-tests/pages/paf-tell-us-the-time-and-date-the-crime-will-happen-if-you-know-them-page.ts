@@ -1,5 +1,5 @@
 import { basePage } from './base-page';
-import { ConstantsLib as c } from '../utility-helper/constants-lib';
+
 
 import type { Locator, Page } from '@playwright/test';
 
@@ -22,11 +22,11 @@ export class pafTellUsTheTimeAndDateTheCrimeWillHappenIfYouKnowThemPage extends 
   }
   readonly pageHeading = this.headerText;
 
-  async answerCrimeDateTime() {
+  async answerCrimeDateTime(testFutureDate: string, testTimeHour: string, testTimeMinute: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.enterDateOrDob(c.FUTURE_DATE);
-    await this.clearAndEnterTextInElement(this.timeCrimeWillHappenHour, c.TIME_HOUR);
-    await this.clearAndEnterTextInElement(this.timeCrimeWillHappenMinute, c.TIME_MINUTE);
+    await this.enterDateOrDob(testFutureDate);
+    await this.clearAndEnterTextInElement(this.timeCrimeWillHappenHour, testTimeHour);
+    await this.clearAndEnterTextInElement(this.timeCrimeWillHappenMinute, testTimeMinute);
     await this.clickContinueButton();
   }
 }

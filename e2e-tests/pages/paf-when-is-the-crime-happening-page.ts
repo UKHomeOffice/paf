@@ -1,5 +1,5 @@
 import { basePage } from './base-page';
-import { ConstantsLib as c } from '../utility-helper/constants-lib';
+
 import type { Locator, Page } from '@playwright/test';
 
 export class pafWhenIsTheCrimeHappeningPage extends basePage {
@@ -24,21 +24,21 @@ export class pafWhenIsTheCrimeHappeningPage extends basePage {
       : "When is the crime happening? – GOV.UK";
   }
 
-  async answerWhenCrimeHappens(value: string) {
+  async answerWhenCrimeHappens(value: string, testText: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
 
     switch (value) {
       case 'Happening now':
         await this.selectRadioOrCheckOptionWithText('Happening now');
-        await this.clearAndEnterTextInElement(this.happeningNowInfo, c.TEXT);
+        await this.clearAndEnterTextInElement(this.happeningNowInfo, testText);
         break;
       case 'Ongoing':
         await this.selectRadioOrCheckOptionWithText('Ongoing');
-        await this.clearAndEnterTextInElement(this.ongoingInfo, c.TEXT);
+        await this.clearAndEnterTextInElement(this.ongoingInfo, testText);
         break;
       case 'Already happened':
         await this.selectRadioOrCheckOptionWithText('Already happened');
-        await this.clearAndEnterTextInElement(this.alreadyHappenedInfo, c.TEXT);
+        await this.clearAndEnterTextInElement(this.alreadyHappenedInfo, testText);
         break;
       case 'Not yet happened':
         await this.selectRadioOrCheckOptionWithText('Not yet happened');
