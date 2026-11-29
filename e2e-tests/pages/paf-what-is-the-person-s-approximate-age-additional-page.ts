@@ -12,6 +12,7 @@ export class pafWhatIsThePersonSApproximateAgeAdditionalPage extends pafWhatIsTh
 
   async answerAdditionalPersonAge(value: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.selectAndContinue(value);
+    await this.selectRadioOrCheckOptionWithText(value);
+    await this.clickContinueButton();
   }
 }

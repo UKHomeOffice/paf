@@ -12,6 +12,7 @@ export class pafCanWeActOnThisInformationWithoutPuttingYouOrOthersAtRiskPage ext
 
   async answerCanActWithoutRisk(value: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.answerYesNoUnknown(value);
+    await this.selectRadioOrCheckOptionWithText(value);
+    await this.clickContinueButton();
   }
 }

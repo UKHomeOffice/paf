@@ -51,6 +51,7 @@ export class pafDoYouWantToTellUsAboutAnotherLocationWhereTheCrimeIsTakingPlaceP
     }
   }
   async crimeAnotherLocationNoAnswer() {
-    await this.selectAndContinue('No');
+    await this.selectRadioOrCheckOptionWithText('No');
+    await this.clickContinueButton();
   }
 }

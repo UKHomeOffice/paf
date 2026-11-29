@@ -31,21 +31,24 @@ export class pafWhenIsTheCrimeHappeningPage extends basePage {
       case 'Happening now':
         await this.selectRadioOrCheckOptionWithText('Happening now');
         await this.clearAndEnterTextInElement(this.happeningNowInfo, c.TEXT);
-        return this.clickContinueButton();
+        break;
       case 'Ongoing':
         await this.selectRadioOrCheckOptionWithText('Ongoing');
         await this.clearAndEnterTextInElement(this.ongoingInfo, c.TEXT);
-        return this.clickContinueButton();
+        break;
       case 'Already happened':
         await this.selectRadioOrCheckOptionWithText('Already happened');
         await this.clearAndEnterTextInElement(this.alreadyHappenedInfo, c.TEXT);
-        return this.clickContinueButton();
+        break;
       case 'Not yet happened':
-        return await this.selectAndContinue('Not yet happened');
+        await this.selectRadioOrCheckOptionWithText('Not yet happened');
+        break;
       case "I don't know":
-        return await this.selectAndContinue("I don't know");
+        await this.selectRadioOrCheckOptionWithText("I don't know");
+        break;
       default:
         throw new Error(`Invalid when crime happened: ${value}`);
     }
+    await this.clickContinueButton();
   }
 }

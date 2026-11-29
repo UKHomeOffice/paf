@@ -32,7 +32,8 @@ export class pafPleaseAttachAnyDocumentsWhichMayHelpUsInvestigateThisCrimePage e
     for (let uploadIndex = 1; uploadIndex <= totalUploads; uploadIndex += 1) {
       await this.page.locator('#other-info-file-upload').setInputFiles(filePath);
       await this.clickContinueButton();
-      await this.selectAndContinue(uploadIndex === totalUploads ? 'No' : 'Yes');
+      await this.selectRadioOrCheckOptionWithText(uploadIndex === totalUploads ? 'No' : 'Yes');
+      await this.clickContinueButton();
     }
   }
 }

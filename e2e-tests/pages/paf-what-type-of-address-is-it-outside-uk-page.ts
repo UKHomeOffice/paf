@@ -11,6 +11,7 @@ export class pafWhatTypeOfAddressIsItOutsideUkPage extends basePage {
 
   async answerPersonAddressTypeOutsideUk(value: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.selectAndContinue(value.toLowerCase() === 'relative' ? "Relative's address" : value);
+    await this.selectRadioOrCheckOptionWithText(value.toLowerCase() === 'relative' ? "Relative's address" : value);
+    await this.clickContinueButton();
   }
 }

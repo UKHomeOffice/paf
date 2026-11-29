@@ -12,6 +12,7 @@ export class pafAreThereChildrenInvolvedAChildIsAnyoneUnder18YearsOfAgePage exte
 
   async answerChildrenInvolved(childrenInvolved: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.answerYesNoUnknown(childrenInvolved);
+    await this.selectRadioOrCheckOptionWithText(childrenInvolved);
+    await this.clickContinueButton();
   }
 }

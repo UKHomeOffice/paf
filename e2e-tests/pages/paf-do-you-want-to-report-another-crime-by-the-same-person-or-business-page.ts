@@ -25,10 +25,10 @@ export class pafDoYouWantToReportAnotherCrimeByTheSamePersonOrBusinessPage exten
     if (value.trim().toLowerCase() === 'yes') {
       await this.selectRadioOrCheckOptionWithText('Yes');
       await this.clearAndEnterTextInElement(this.otherInfoAnotherCrimeDescription, c.TEXT);
-      await this.clickContinueButton();
     } else {
-      await this.answerYesNoUnknown('No');
+      await this.selectRadioOrCheckOptionWithText('No');
     }
+    await this.clickContinueButton();
   }
 
 }

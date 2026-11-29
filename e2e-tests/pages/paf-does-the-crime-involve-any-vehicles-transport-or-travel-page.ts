@@ -76,10 +76,12 @@ export class pafDoesTheCrimeInvolveAnyVehiclesTransportOrTravelPage extends base
   }
 
   async crimeTransportIdontKnowAnswer() {
-    await this.selectAndContinue("I don't know");
+        await this.selectRadioOrCheckOptionWithText("I don't know");
+    await this.clickContinueButton();
   }
   
   async crimeTransportNoAnswer() {
-    await this.selectAndContinue('No');
+    await this.selectRadioOrCheckOptionWithText('No');
+    await this.clickContinueButton();
   }
 }

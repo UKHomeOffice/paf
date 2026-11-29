@@ -24,6 +24,7 @@ export class pafInstitutionOwnerPage extends basePage {
   async answerInstitutionOwnerKnowledge(value: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.clearAndEnterTextInElement(this.whoOwnsOrManages, c.TEXT);
-    await this.answerYesNoUnknown(value);
+    await this.selectRadioOrCheckOptionWithText(value);
+    await this.clickContinueButton();
   }
 }

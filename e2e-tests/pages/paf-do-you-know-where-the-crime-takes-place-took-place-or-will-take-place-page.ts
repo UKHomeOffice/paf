@@ -44,11 +44,9 @@ export class pafDoYouKnowWhereTheCrimeTakesPlaceTookPlaceOrWillTakePlacePage ext
       await this.clearAndEnterTextInElement(this.crimeLocationAddressCounty, c.ADDRESS_LINE_1);
       await this.clearAndEnterTextInElement(this.crimeLocationAddressPostcode, c.POSTCODE);
       await this.clearAndEnterTextInElement(this.crimeLocationPhone, c.TELEPHONE);
-      await this.clickContinueButton();
     } else {
-          await this.selectAndContinue('No');
-
+      await this.selectRadioOrCheckOptionWithText('No');
     }
+    await this.clickContinueButton();
   }
-
 }

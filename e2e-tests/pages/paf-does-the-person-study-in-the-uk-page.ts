@@ -11,6 +11,7 @@ export class pafDoesThePersonStudyInTheUKPage extends basePage {
 
   async answerStudyInUk(value: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.answerYesNoUnknown(value);
+    await this.selectRadioOrCheckOptionWithText(value);
+    await this.clickContinueButton();
   }
 }

@@ -65,20 +65,7 @@ export class basePage {
       await roleOption.first().click();
       return;
     }
-
     await this.page.getByLabel(optionText, { exact: true }).click();
-  }
-
-  async selectAndContinue(label: string) {
-    await this.selectRadioOrCheckOptionWithText(label);
-    await this.clickContinueButton();
-  }
-
-  async answerYesNoUnknown(value: string) {
-    const normalizedValue = value.trim().toLowerCase();
-    const label = normalizedValue === 'yes' ? 'Yes' : normalizedValue === 'no' ? 'No' : "I don't know";
-
-    await this.selectAndContinue(label);
   }
 
   async clearAndEnterTextInElement(locator: Locator, text: string) {

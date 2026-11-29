@@ -11,6 +11,7 @@ export class pafWhatIsThePersonGenderAdditionalPage extends basePage {
 
   async answerAdditionalPersonGender(value: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.selectAndContinue(value);
+    await this.selectRadioOrCheckOptionWithText(value);
+    await this.clickContinueButton();
   }
 }

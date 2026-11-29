@@ -11,6 +11,7 @@ export class pafDoesThePersonStudyPage extends basePage {
 
   async answerStudyStatus(value: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.answerYesNoUnknown(value);
+    await this.selectRadioOrCheckOptionWithText(value);
+    await this.clickContinueButton();
   }
 }

@@ -11,6 +11,7 @@ export class pafWhatTypeOfAddressIsItPage extends basePage {
 
   async answerPersonAddressType(value: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.selectAndContinue(value.toLowerCase() === 'relative' ? "Relative's address" : value);
+    await this.selectRadioOrCheckOptionWithText(value.toLowerCase() === 'relative' ? "Relative's address" : value);
+    await this.clickContinueButton();
   }
 }

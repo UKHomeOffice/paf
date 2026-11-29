@@ -11,6 +11,7 @@ export class pafDoesThePersonOwnACarOrOtherVehiclePage extends basePage {
 
   async answerPersonOwnsVehicle(value: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.answerYesNoUnknown(value);
+    await this.selectRadioOrCheckOptionWithText(value);
+    await this.clickContinueButton();
   }
 }

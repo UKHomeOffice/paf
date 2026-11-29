@@ -16,8 +16,8 @@ export class pafPersonWhatIsTheVehicleTypePage extends basePage {
     if (parentLabel) {
       await this.selectRadioOrCheckOptionWithText(parentLabel);
     }
-
-    await this.selectAndContinue(vehicleType);
+    await this.selectRadioOrCheckOptionWithText(vehicleType);
+    await this.clickContinueButton();
   }
 
   private vehicleParentLabel(vehicleType: string) {

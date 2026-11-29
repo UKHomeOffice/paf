@@ -12,6 +12,7 @@ export class pafWhatIsTheBoatTypePage extends basePage {
 
   async answerBoatType(boatType: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.selectAndContinue(boatType.replace(' (Boat)', ''));
+    await this.selectRadioOrCheckOptionWithText(boatType.replace(' (Boat)', ''));
+    await this.clickContinueButton();
   }
 }

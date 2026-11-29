@@ -23,6 +23,7 @@ export class pafTellUsWhichOfTheFollowingTheCrimeInvolvesPage extends basePage {
 
   async answerDeliveryInvolvement(value: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
-    await this.selectAndContinue(value);
+    await this.selectRadioOrCheckOptionWithText(value);
+    await this.clickContinueButton();
   }
 }
