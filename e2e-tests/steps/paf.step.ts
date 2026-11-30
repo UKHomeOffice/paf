@@ -9,11 +9,12 @@ Given('I visit the Public Allegations Form page', async ({ pages }) => {
     await pages.pafReportAnImmigrationOrCustomsCrimePublicAllegationsFormPage.openPaf();
 });
 
-
-/// ******************************************************** Start ********************************************************
 When('I select continue', async ({ pages, page }) => {
     await pages.basePage.clickContinueButton();
 });
+
+/// ********************************************************    Start of Accessibility ********************************************************
+
 
 Then('the {string} page should have no accessibility violations', async ({ pages }, arg: string) => {
     await pages.basePage.assertAccessibility();
@@ -565,7 +566,7 @@ When('I fill out my answers for the Public Allegations Form journey pertaining t
     await pages.pafDeclarationPage.submitApplication();
 });
 
-Then('I am able to submit my answers to the Public Allegations Form', async ({ pages }) => {
-
-    await pages.pafDeclarationPage.assertApplicationSuccessful();
+Then('I am navigated to {string} page', async ({ pages }, expectedPageHeaderText: string) => {
+  const actualPageHeaderTextLocator = pages.pafDeclarationPage.headerText;
+  await expect(actualPageHeaderTextLocator).toHaveText(expectedPageHeaderText);
 });
