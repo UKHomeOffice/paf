@@ -21,8 +21,9 @@ describe('server multipart middleware', () => {
         env,
         upload: { maxFileSizeInBytes: 2048 }
       },
+      './apps/paf/models/file-upload-config': { maxFileSizeInBytes: 2048 },
       busboy,
-      bl: callback => callback
+      bl: { default: function BufferList(callback) { return callback; } }
     });
 
     return { app, busboy };
@@ -86,7 +87,7 @@ describe('server multipart middleware', () => {
       truncated: false,
       size: Buffer.byteLength(data, 'binary')
     });
-    expect(next).to.have.been.calledOnceWithExactly();
+    expect(next).to.have.been.calledOnceWithExactly(undefined);
   });
 
   it('stores uploads as arrays when multi-file mode is enabled', () => {

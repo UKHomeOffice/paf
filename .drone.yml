@@ -58,7 +58,8 @@ sonar_scanner: &sonar_scanner
   pull: always
   image: quay.io/ukhomeofficedigital/sonar-scanner:latest
   commands:
-    - sonar-scanner -Dproject.settings=./sonar-project.properties
+    - test -s coverage/lcov.info || (echo "Missing or empty coverage/lcov.info" && exit 1)
+    - sonar-scanner -Dproject.settings=./sonar-project.properties -Dsonar.qualitygate.wait=true
 
 github_app_token_step: &github_app_token_step
   <<: *node_image
