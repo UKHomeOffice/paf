@@ -59,7 +59,8 @@ sonar_scanner: &sonar_scanner
   pull: always
   image: quay.io/ukhomeofficedigital/sonar-scanner:latest
   commands:
-    - sonar-scanner -Dproject.settings=./sonar-project.properties
+    - test -s coverage/lcov.info || (echo "Missing or empty coverage/lcov.info" && exit 1)
+    - sonar-scanner -Dproject.settings=./sonar-project.properties -Dsonar.qualitygate.wait=true
 
 github_app_token_step: &github_app_token_step
   <<: *node_image
@@ -157,6 +158,8 @@ steps:
       branch:
         <<: *include_default_and_feature_branches
       event: [push, pull_request]
+    depends_on:
+      - unit_tests
 
   # - name: ui_integration_tests_deploy
   #   <<: *ui_integration_tests
@@ -282,7 +285,7 @@ steps:
         path: /root/.dockersock
     commands:
       - npm install -g n
-      - n 24.22.2
+      - n 24.22.3
       - hash -r
       - node --version
       - yarn install --frozen-lockfile
@@ -575,7 +578,7 @@ steps:
     commands:
       - rm -f /root/.dockersock/nightly-playwright-run-output.txt /root/.dockersock/nightly-playwright-report.json /root/.dockersock/nightly-playwright-summary.txt /root/.dockersock/nightly-playwright-summary.json /root/.dockersock/nightly-playwright-exit-code.txt /root/.dockersock/nightly-allure-report-url.txt
       - npm install -g n
-      - n 24.22.2
+      - n 24.22.3
       - hash -r
       - node --version
       - yarn install --frozen-lockfile
