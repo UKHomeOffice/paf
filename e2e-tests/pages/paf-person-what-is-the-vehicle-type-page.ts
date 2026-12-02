@@ -9,7 +9,7 @@ export class pafPersonWhatIsTheVehicleTypePage extends basePage {
       : "What is the vehicle type? – GOV.UK";
   }
 
-  async answerPersonVehicleType(vehicleType: string) {
+  async completePersonWhatIsTheVehicleTypePage(vehicleType: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     const parentLabel = this.vehicleParentLabel(vehicleType);
 

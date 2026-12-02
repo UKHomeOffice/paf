@@ -117,6 +117,8 @@ Feature: PAF - Accessibility
     When I choose to complete "What is the person's gender?" page
     Then the "What are the person's forms of identification?" page should have no accessibility violations
     When I choose to complete "What are the person's forms of identification?" page
+    Then the "Additional People" page should have no accessibility violations
+    When I choose to complete "Additional People" page
     Then the "The Organisation" page should have no accessibility violations
     When I choose to complete "The Organisation" page
     Then the "What is the company, business or education provider (if known)?" page should have no accessibility violations

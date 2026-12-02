@@ -22,7 +22,7 @@ export class pafPleaseProvideYourDetailsPage extends basePage {
   }
   readonly pageHeading = this.headerText;
 
-  async answerAboutYouDetails(testFirstName: string, testLastName: string) {
+  async completePleaseProvideYourDetailsPage(testFirstName: string, testLastName: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.clearAndEnterTextInElement(this.firstName, testFirstName);
     await this.clearAndEnterTextInElement(this.familyName, testLastName);

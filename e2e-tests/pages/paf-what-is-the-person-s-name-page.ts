@@ -23,7 +23,7 @@ export class pafWhatIsThePersonSNamePage extends basePage {
       : "What is the person's name? – GOV.UK";
   }
 
-  async answerPersonName(testFirstName: string, testLastName: string, testNickname: string) {
+  async completeWhatIsThePersonSNamePage(testFirstName: string, testLastName: string, testNickname: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.clearAndEnterTextInElement(this.firstName, testFirstName);
     await this.clearAndEnterTextInElement(this.familyName, testLastName);

@@ -11,7 +11,7 @@ export class pafWhatIsThePersonSDateOfBirthAdditionalPage extends basePage {
   }
   readonly pageHeading = this.headerText;
 
-  async answerAdditionalPersonDateOfBirth(testDob: string) {
+  async completeWhatIsThePersonSDateOfBirthAdditionalPage(testDob: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.enterDateOrDob(testDob);
     await this.clickContinueButton();

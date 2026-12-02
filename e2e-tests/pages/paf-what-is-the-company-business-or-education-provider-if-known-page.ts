@@ -19,7 +19,7 @@ export class pafWhatIsTheCompanyBusinessOrEducationProviderIfKnownPage extends b
       : "What is the company, business or education provider (if known)? – GOV.UK";
   }
 
-  async answerOrganisationName(testCompanyName: string) {
+  async completeWhatIsTheCompanyBusinessOrEducationProviderIfKnownPage(testCompanyName: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.clearAndEnterTextInElement(this.organisationCompanyName, testCompanyName);
     await this.clickContinueButton();

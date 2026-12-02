@@ -10,7 +10,7 @@ export class pafCanWeActOnThisInformationWithoutPuttingYouOrOthersAtRiskPage ext
   }
   readonly pageHeading = this.headerText;
 
-  async answerCanActWithoutRisk(value: string) {
+  async completeCanWeActOnThisInformationWithoutPuttingYouOrOthersAtRiskPage(value: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.selectRadioOrCheckOptionWithText(value);
     await this.clickContinueButton();

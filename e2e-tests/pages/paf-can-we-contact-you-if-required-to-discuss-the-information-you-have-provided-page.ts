@@ -21,7 +21,7 @@ export class pafCanWeContactYouIfRequiredToDiscussTheInformationYouHaveProvidedP
   }
   readonly pageHeading = this.headerText;
 
-  async answerAboutYouContactDetails(value: string) {
+  async completeCanWeContactYouIfRequiredToDiscussTheInformationYouHaveProvidedPage(value: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.selectRadioOrCheckOptionWithText(value);
     await this.clickContinueButton();

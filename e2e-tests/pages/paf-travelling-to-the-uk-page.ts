@@ -15,7 +15,7 @@ export class pafTravellingToTheUKPage extends basePage {
       : "Travelling to the UK – GOV.UK";
   }
 
-  async answerPersonTravellingFrom(testCountry: string, testTravelDetails: string) {
+  async completeTravellingToTheUKPage(testCountry: string, testTravelDetails: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.personCountryTravellingFromBox.fill(testCountry);
     await this.page.keyboard.press('Tab');

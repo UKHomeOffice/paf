@@ -20,7 +20,7 @@ export class pafDoesAnyoneElseKnowAboutTheCrimePage extends basePage {
   }
   readonly pageHeading = this.headerText;
 
-  async answerDoesAnyoneElseKnow(testText: string) {
+  async completeDoesAnyoneElseKnowAboutTheCrimePage(testText: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.clearAndEnterTextInElement(this.doesAnyoneElseKnow, testText);
     await this.clickContinueButton();

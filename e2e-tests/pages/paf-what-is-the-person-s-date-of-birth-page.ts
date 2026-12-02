@@ -10,7 +10,7 @@ export class pafWhatIsThePersonSDateOfBirthPage extends basePage {
       : "What is the person's date of birth? – GOV.UK";
   }
 
-  async answerPersonDateOfBirth(testDob: string) {
+  async completeWhatIsThePersonSDateOfBirthPage(testDob: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.enterDateOrDob(testDob);
     await this.clickContinueButton();

@@ -9,7 +9,7 @@ export class pafWhatTypeOfAddressIsItOutsideUkPage extends basePage {
       : "What type of address is it? – GOV.UK";
   }
 
-  async answerPersonAddressTypeOutsideUk(value: string) {
+  async completeWhatTypeOfAddressIsItOutsideUkPage(value: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.selectRadioOrCheckOptionWithText(value.toLowerCase() === 'relative' ? "Relative's address" : value);
     await this.clickContinueButton();

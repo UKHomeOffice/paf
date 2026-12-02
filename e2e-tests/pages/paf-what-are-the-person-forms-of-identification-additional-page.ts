@@ -24,12 +24,11 @@ export class pafWhatAreThePersonFormsOfIdentificationAdditionalPage extends base
   }
   readonly pageHeading = this.headerText;
 
-  async answerAdditionalPersonIdentification(testText: string) {
+  async completeWhatAreThePersonFormsOfIdentificationAdditionalPage(testText: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.clearAndEnterTextInElement(this.personAddPassport, testText);
     await this.clearAndEnterTextInElement(this.personAddId, testText);
     await this.clearAndEnterTextInElement(this.personAddNi, testText);
-    await this.clickContinueButton();
     await this.clickContinueButton();
   }
 }

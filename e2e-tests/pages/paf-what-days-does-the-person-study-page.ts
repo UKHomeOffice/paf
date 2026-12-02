@@ -19,7 +19,7 @@ export class pafWhatDaysDoesThePersonStudyPage extends basePage {
       : "What days does the person study? – GOV.UK";
   }
 
-  async answerStudyDays(testText: string) {
+  async completeWhatDaysDoesThePersonStudyPage(testText: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.clearAndEnterTextInElement(this.reportPersonStudyDays, testText);
     await this.clickContinueButton();

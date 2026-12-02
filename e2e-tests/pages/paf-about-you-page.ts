@@ -12,7 +12,7 @@ export class pafAboutYouPage extends basePage {
   readonly pageHeading = this.headerText;
   readonly howDidYouFindOutAboutTheCrime = this.page.locator('#how-did-you-find-out-about-the-crime');
 
-  async answerHowDidYouFindOutAboutTheCrime(testText: string) {
+  async completeAboutYouPage(testText: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.howDidYouFindOutAboutTheCrime.fill(testText);
     await this.clickContinueButton();

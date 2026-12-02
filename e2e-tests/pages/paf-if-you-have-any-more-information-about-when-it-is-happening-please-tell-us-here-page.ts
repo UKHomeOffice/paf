@@ -20,7 +20,7 @@ export class pafIfYouHaveAnyMoreInformationAboutWhenItIsHappeningPleaseTellUsHer
   }
   readonly pageHeading = this.headerText;
 
-  async answerAdditionalCrimeTimeInformation(testText: string) {
+  async completeIfYouHaveAnyMoreInformationAboutWhenItIsHappeningPleaseTellUsHerePage(testText: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.clearAndEnterTextInElement(this.whenWillCrimeHappenMoreInfo, testText);
     await this.clickContinueButton();

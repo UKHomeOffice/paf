@@ -10,7 +10,7 @@ export class pafTheOrganisationPage extends basePage {
   }
   readonly pageHeading = this.headerText;
 
-  async answerReportOrganisation(value: string) {
+  async completeTheOrganisationPage(value: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.selectRadioOrCheckOptionWithText(value);
     await this.clickContinueButton();

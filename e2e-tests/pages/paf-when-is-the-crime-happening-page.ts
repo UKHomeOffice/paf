@@ -24,7 +24,7 @@ export class pafWhenIsTheCrimeHappeningPage extends basePage {
       : "When is the crime happening? – GOV.UK";
   }
 
-  async answerWhenCrimeHappens(value: string, testText: string) {
+  async completeWhenIsTheCrimeHappeningPage(value: string, testText: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
 
     switch (value) {

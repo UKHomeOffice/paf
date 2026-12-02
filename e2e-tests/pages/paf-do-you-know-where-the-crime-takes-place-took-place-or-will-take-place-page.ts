@@ -33,7 +33,7 @@ export class pafDoYouKnowWhereTheCrimeTakesPlaceTookPlaceOrWillTakePlacePage ext
   }
   readonly pageHeading = this.headerText;
 
-  async answerCrimeLocation(value: string, testCountryUk: string, testAddressLine1: string, testAddressLine2: string, testAddressTown: string, testAddressCounty: string, testPostcode: string, testTelephone: string) {
+  async completeDoYouKnowWhereTheCrimeTakesPlaceTookPlaceOrWillTakePlacePage(value: string, testCountryUk: string, testAddressLine1: string, testAddressLine2: string, testAddressTown: string, testAddressCounty: string, testPostcode: string, testTelephone: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     if (value.trim().toLowerCase() === 'yes') {
       await this.selectRadioOrCheckOptionWithText('Yes');

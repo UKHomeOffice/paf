@@ -15,292 +15,295 @@ When('I select continue', async ({ pages, page }) => {
 
 
 When('I fill out my answers for the Public Allegations Form journey pertaining to {string}', async ({ pages }, testScenarios: string) => {
-    await pages.pafReportAnImmigrationOrCustomsCrimePublicAllegationsFormPage.start();
+    await pages.pafReportAnImmigrationOrCustomsCrimePublicAllegationsFormPage.completepafReportAnImmigrationOrCustomsCrimePublicAllegationsFormPage();
     switch (testScenarios) {
         case 'Immigration crime - Select all checkboxes (with person details and organisation)':
-            await pages.pafWhatIsTheCrimeYouAreReportingPage.answerCrimeType('Immigration all');
-            await pages.pafAreThereChildrenInvolvedAChildIsAnyoneUnder18YearsOfAgePage.answerChildrenInvolved(c.YES);
-            await pages.pafWhenIsTheCrimeHappeningPage.answerWhenCrimeHappens('Already happened', c.TEXT_VALUE);
-            await pages.pafDoesTheCrimeInvolveAnyVehiclesTransportOrTravelPage.answerTransportInvolvement('All');
-            await pages.pafCrimeTransportVehicleTypePage.answerVehicleType('Coach');
-            await pages.pafWhatAreTheVehicleDetailsPage.answerVehicleDetails(c.TEXT_VALUE);
-            await pages.pafWhatIsTheBoatTypePage.answerBoatType('Containership');
-            await pages.pafWhatAreTheBoatDetailsPage.answerBoatDetails(c.TEXT_VALUE, c.COUNTRY, c.DEPARTURE_TIME, c.ARRIVAL_TIME);
-            await pages.pafWhatAreTheTrainDetailsPage.answerTrainDetails(c.TRAIN_COMPANY, c.COUNTRY, c.TEXT_VALUE, c.DEPARTURE_TIME, c.ARRIVAL_TIME);
-            await pages.pafWhatAreTheAeroplaneDetailsPage.answerAeroplaneDetails(c.AIRLINE, c.FLIGHT_NUMBER, c.COUNTRY, c.TEXT_VALUE, c.DEPARTURE_TIME, c.ARRIVAL_TIME);
-            await pages.pafTellUsWhichOfTheFollowingTheCrimeInvolvesPage.answerDeliveryInvolvement('Freight or cargo');
-            await pages.pafDoYouKnowWhereTheCrimeTakesPlaceTookPlaceOrWillTakePlacePage.answerCrimeLocation(c.YES, c.COUNTRY_UK, c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE, c.TELEPHONE);
-            await pages.pafDoYouWantToTellUsAboutAnotherLocationWhereTheCrimeIsTakingPlacePage.answerAnotherCrimeLocation(c.YES, c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE, c.TELEPHONE, c.COUNTRY_UK);
-            await pages.pafThePersonPage.answerReportIndividual(c.YES);
-            await pages.pafPersonNamePage.answerPersonName(c.FIRST_NAME, c.LAST_NAME, c.NICKNAME);
-            await pages.pafPersonDobPage.answerPersonDateOfBirth(c.DOB);
-            await pages.pafPersonAgePage.answerPersonAge('35-44');
-            await pages.pafPersonNationalityPage.answerPersonNationality(c.NATIONALITY);
-            await pages.pafWhatIsThePersonsPlaceOfBirthPage.answerPersonPlaceOfBirth(c.COUNTRY);
-            await pages.pafPersonGenderPage.answerPersonGender('Female');
-            await pages.pafPersonIdPage.answerPersonIdentification(c.TEXT_VALUE);
-            await pages.pafWhereIsThePersonNowPage.answerPersonCurrentLocation('In the UK');
-            await pages.pafWhatIsThePersonsAddressUKPage.answerPersonAddressUk(c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE);
-            await pages.pafPersonWhatTypeOfAddressIsItPage.answerPersonAddressType('Home address');
-            await pages.pafPersonContactDetailsPage.answerPersonContactDetails(c.TELEPHONE, c.SAS_HOF_EMAIL);
-            await pages.pafDoYouKnowIfThePersonHasAJobPage.answerJobStatus(c.YES);
-            await pages.pafWhatTypeOfJobOrOccupationDoesThePersonHavePage.answerOccupationType(c.OCCUPATION);
-            await pages.pafWhatHoursOfTheDayDoesThePersonWorkPage.answerWorkHours(c.TEXT_VALUE);
-            await pages.pafWhatDaysDoesThePersonWorkPage.answerWorkDays(c.TEXT_VALUE);
-            await pages.pafDoYouKnowWhereThePersonWorksPage.answerWorkLocationKnown(c.YES);
-            await pages.pafWhatIsTheNameOfTheCompanyThePersonWorksAtPage.answerEmployerCompanyName(c.TEXT_VALUE);
-            await pages.pafWhatIsTheCompanysContactDetailsIfKnownPage.answerEmployerCompanyContactDetails(c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE, c.TELEPHONE);
-            await pages.pafPersonOccupationCompanyOwnerPage.answerCompanyOwnerKnowledge(c.YES);
-            await pages.pafDoesThePersonStudyPage.answerStudyStatus(c.YES);
-            await pages.pafDoYouKnowTheCourseOrTheSubjectOfStudyPage.answerStudySubject(c.TEXT_VALUE);
-            await pages.pafDoesThePersonStudyInTheUKPage.answerStudyInUk(c.YES);
-            await pages.pafWhatHoursOfTheDayDoesThePersonStudyPage.answerStudyHours(c.TEXT_VALUE);
-            await pages.pafWhatDaysDoesThePersonStudyPage.answerStudyDays(c.TEXT_VALUE);
-            await pages.pafDoYouKnowWhereInTheUKThePersonStudiesPage.answerStudyLocationKnown(c.YES);
-            await pages.pafWhatIsTheNameOfCollegeOrUniversityPage.answerInstitutionName(c.TEXT_VALUE);
-            await pages.pafWhatIsTheInstitutionsAddressIfKnownPage.answerInstitutionAddress(c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE);
-            await pages.pafWhatIsTheInstitutionsContactDetailsIfKnownPage.answerInstitutionContactDetails(c.TELEPHONE, c.SAS_HOF_EMAIL, c.URL);
-            await pages.pafInstitutionOwnerPage.answerInstitutionOwnerKnowledge(c.YES, c.TEXT_VALUE);
-            await pages.pafDoesThePersonOwnACarOrOtherVehiclePage.answerPersonOwnsVehicle(c.YES);
-            await pages.pafPersonTransportVehicleTypePage.answerPersonVehicleType('Motorbike');
-            await pages.pafWhatAreTheVehiclesDetailsPage.answerPersonVehicleDetails(c.TEXT_VALUE);
-            await pages.pafPleaseTellUsAnythingElseAboutThePersonYouAreReportingThatYouThinkWeShouldKnowPage.answerAdditionalPersonInformation(c.TEXT_VALUE);
-            await pages.pafDoYouWantToTellUsAboutAnotherPersonWhoIsInvolvedInTheSameCrimePage.answerAnotherPersonInvolved(c.YES);
-            await pages.pafAdditionalPersonNamePage.answerAdditionalPersonName(c.FIRST_NAME, c.LAST_NAME, c.NICKNAME);
-            await pages.pafAdditionalPersonDobPage.answerAdditionalPersonDateOfBirth(c.DOB);
-            await pages.pafAdditionalPersonAgePage.answerAdditionalPersonAge('45-54');
-            await pages.pafAdditionalPersonNationalityPage.answerAdditionalPersonNationality(c.NATIONALITY);
-            await pages.pafAdditionalPersonGenderPage.answerAdditionalPersonGender('Female');
-            await pages.pafAdditionalPersonIdPage.answerAdditionalPersonIdentification(c.TEXT_VALUE);
-            await pages.pafTheOrganisationPage.answerReportOrganisation(c.YES);
-            await pages.pafWhatIsTheCompanyBusinessOrEducationProviderIfKnownPage.answerOrganisationName(c.COMPANY_NAME);
-            await pages.pafWhatIsTheAddressOfTheCompanyBusinessOrEducationProviderIfKnownPage.answerOrganisationAddress(c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE);
-            await pages.pafEnterTheCompanyBusinessOrEducationProvidersContactDetailsIfKnownPage.answerOrganisationContactDetails(c.TELEPHONE, c.SAS_HOF_EMAIL, c.WEBSITE);
-            await pages.pafWhatIsTheTypeOfCompanyBusinessOrEducationProviderPage.answerOrganisationType(c.ORGANISATION_TYPE);
-            await pages.pafOrganisationCompanyOwnerPage.answerOrganisationOwnerKnowledge(c.YES);
-            await pages.pafPleaseTellUsAnythingElseAboutTheCompanyBusinessOrEducationProviderThatYouThinkWeShouldKnowPage.answerAdditionalOrganisationInformation(c.TEXT_VALUE);
-            await pages.pafDoYouWantToTellUsAboutAnotherCompanyBusinessOrEducationProviderThatIsInvolvedInTheSameCrimePage.answerAnotherOrganisationInvolved(c.YES, c.TEXT_VALUE);
-            await pages.pafOtherInformationPage.answerOtherInformation(c.TEXT_VALUE);
-            await pages.pafDoYouWantToReportAnotherCrimeByTheSamePersonOrBusinessPage.answerAnotherCrime(c.YES, c.TEXT_VALUE);
-            await pages.pafPleaseAttachAnyDocumentsWhichMayHelpUsInvestigateThisCrimePage.answerAttachments('3');
-            await pages.pafAboutYouPage.answerHowDidYouFindOutAboutTheCrime(c.TEXT_VALUE);
-            await pages.pafDoesAnyoneElseKnowAboutTheCrimePage.answerDoesAnyoneElseKnow(c.TEXT_VALUE);
-            await pages.pafHaveYouReportedTheCrimeBeforePage.answerHaveYouReportedBefore(c.TEXT_VALUE);
-            await pages.pafHowDoYouKnowThisPersonThesePeoplePage.answerHowDoYouKnowThePerson(c.TEXT_VALUE);
-            await pages.pafCanWeActOnThisInformationWithoutPuttingYouOrOthersAtRiskPage.answerCanActWithoutRisk(c.YES);
-            await pages.pafPleaseProvideYourDetailsPage.answerAboutYouDetails(c.FIRST_NAME, c.LAST_NAME);
-            await pages.pafWhatIsYourDateOfBirthPage.answerAboutYouDateOfBirth(c.DOB);
-            await pages.pafWhatIsYourNationalityPage.answerAboutYouNationality(c.NATIONALITY);
-            await pages.pafWhatIsYourGenderPage.answerAboutYouGender('Male');
-            await pages.pafCanWeContactYouIfRequiredToDiscussTheInformationYouHaveProvidedPage.answerAboutYouContactDetails(c.YES);
-            await pages.pafAreYouOver18Page.answerAboutYouOver18(c.YES, c.TELEPHONE, c.TEXT_VALUE);
+            await pages.pafWhatIsTheCrimeYouAreReportingPage.completeWhatIsTheCrimeYouAreReportingPage('Immigration all');
+            await pages.pafAreThereChildrenInvolvedAChildIsAnyoneUnder18YearsOfAgePage.completeAreThereChildrenInvolvedAChildIsAnyoneUnder18YearsOfAgePage(c.YES);
+            await pages.pafWhenIsTheCrimeHappeningPage.completeWhenIsTheCrimeHappeningPage('Already happened', c.TEXT_VALUE);
+            await pages.pafDoesTheCrimeInvolveAnyVehiclesTransportOrTravelPage.completeDoesTheCrimeInvolveAnyVehiclesTransportOrTravelPage('All');
+            await pages.pafCrimeTransportVehicleTypePage.completeCrimeWhatIsTheVehicleTypePage('Coach');
+            await pages.pafWhatAreTheVehicleDetailsPage.completeWhatAreTheVehicleDetailsPage(c.TEXT_VALUE);
+            await pages.pafWhatIsTheBoatTypePage.completeWhatIsTheBoatTypePage('Containership');
+            await pages.pafWhatAreTheBoatDetailsPage.completeWhatAreTheBoatDetailsPage(c.TEXT_VALUE, c.COUNTRY, c.DEPARTURE_TIME, c.ARRIVAL_TIME);
+            await pages.pafWhatAreTheTrainDetailsPage.completeWhatAreTheTrainDetailsPage(c.TRAIN_COMPANY, c.COUNTRY, c.TEXT_VALUE, c.DEPARTURE_TIME, c.ARRIVAL_TIME);
+            await pages.pafWhatAreTheAeroplaneDetailsPage.completeWhatAreTheAeroplaneDetailsPage(c.AIRLINE, c.FLIGHT_NUMBER, c.COUNTRY, c.TEXT_VALUE, c.DEPARTURE_TIME, c.ARRIVAL_TIME);
+            await pages.pafTellUsWhichOfTheFollowingTheCrimeInvolvesPage.completeTellUsWhichOfTheFollowingTheCrimeInvolvesPage('Freight or cargo', c.TEXT_VALUE);
+            await pages.pafDoYouKnowWhereTheCrimeTakesPlaceTookPlaceOrWillTakePlacePage.completeDoYouKnowWhereTheCrimeTakesPlaceTookPlaceOrWillTakePlacePage(c.YES, c.COUNTRY_UK, c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE, c.TELEPHONE);
+            await pages.pafDoYouWantToTellUsAboutAnotherLocationWhereTheCrimeIsTakingPlacePage.completeDoYouWantToTellUsAboutAnotherLocationWhereTheCrimeIsTakingPlacePage(c.YES, c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE, c.TELEPHONE, c.COUNTRY_UK);
+            await pages.pafThePersonPage.completeThePersonPage(c.YES);
+            await pages.pafPersonNamePage.completeWhatIsThePersonSNamePage(c.FIRST_NAME, c.LAST_NAME, c.NICKNAME);
+            await pages.pafPersonDobPage.completeWhatIsThePersonSDateOfBirthPage(c.DOB);
+            await pages.pafPersonAgePage.completeWhatIsThePersonSApproximateAgePage('35-44');
+            await pages.pafPersonNationalityPage.completeWhatIsThePersonNationalityPage(c.NATIONALITY);
+            await pages.pafWhatIsThePersonsPlaceOfBirthPage.completeWhatIsThePersonsPlaceOfBirthPage(c.COUNTRY);
+            await pages.pafPersonGenderPage.completeWhatIsThePersonGenderPage('Female');
+            await pages.pafPersonIdPage.completeWhatAreThePersonFormsOfIdentificationPage(c.TEXT_VALUE);
+            await pages.pafWhereIsThePersonNowPage.completeWhereIsThePersonNowPage('In the UK');
+            await pages.pafWhatIsThePersonsAddressUKPage.completeWhatIsThePersonsAddressUKPage(c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE);
+            await pages.pafPersonWhatTypeOfAddressIsItPage.completeWhatTypeOfAddressIsItPage('Home address');
+            await pages.pafPersonContactDetailsPage.completeWhatIsThePersonContactDetailsIfKnownPage(c.TELEPHONE, c.SAS_HOF_EMAIL);
+            await pages.pafDoYouKnowIfThePersonHasAJobPage.completeDoYouKnowIfThePersonHasAJobPage(c.YES);
+            await pages.pafWhatTypeOfJobOrOccupationDoesThePersonHavePage.completeWhatTypeOfJobOrOccupationDoesThePersonHavePage(c.OCCUPATION);
+            await pages.pafWhatHoursOfTheDayDoesThePersonWorkPage.completeWhatHoursOfTheDayDoesThePersonWorkPage(c.HOURS_WORK);
+            await pages.pafWhatDaysDoesThePersonWorkPage.completeWhatDaysDoesThePersonWorkPage(c.DAY_WORK);
+            await pages.pafDoYouKnowWhereThePersonWorksPage.completeDoYouKnowWhereThePersonWorksPage(c.YES);
+            await pages.pafWhatIsTheNameOfTheCompanyThePersonWorksAtPage.completeWhatIsTheNameOfTheCompanyThePersonWorksAtPage(c.TEXT_VALUE);
+            await pages.pafWhatIsTheCompanysContactDetailsIfKnownPage.completeWhatIsTheCompanysContactDetailsIfKnownPage(c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE, c.TELEPHONE);
+            await pages.pafPersonOccupationCompanyOwnerPage.completeCompanyOwnerPersonPage(c.YES);
+            await pages.pafDoesThePersonStudyPage.completeDoesThePersonStudyPage(c.YES);
+            await pages.pafDoYouKnowTheCourseOrTheSubjectOfStudyPage.completeDoYouKnowTheCourseOrTheSubjectOfStudyPage(c.TEXT_VALUE);
+            await pages.pafDoesThePersonStudyInTheUKPage.completeDoesThePersonStudyInTheUKPage(c.YES);
+            await pages.pafWhatHoursOfTheDayDoesThePersonStudyPage.completeWhatHoursOfTheDayDoesThePersonStudyPage(c.HOURS_WORK);
+            await pages.pafWhatDaysDoesThePersonStudyPage.completeWhatDaysDoesThePersonStudyPage(c.DAY_WORK);
+            await pages.pafDoYouKnowWhereInTheUKThePersonStudiesPage.completeDoYouKnowWhereInTheUKThePersonStudiesPage(c.YES);
+            await pages.pafWhatIsTheNameOfCollegeOrUniversityPage.completeWhatIsTheNameOfCollegeOrUniversityPage(c.TEXT_VALUE);
+            await pages.pafWhatIsTheInstitutionsAddressIfKnownPage.completeWhatIsTheInstitutionsAddressIfKnownPage(c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE);
+            await pages.pafWhatIsTheInstitutionsContactDetailsIfKnownPage.completeWhatIsTheInstitutionsContactDetailsIfKnownPage(c.TELEPHONE, c.SAS_HOF_EMAIL, c.URL);
+            await pages.pafInstitutionOwnerPage.completeInstitutionOwnerPage(c.YES, c.TEXT_VALUE);
+            await pages.pafDoesThePersonOwnACarOrOtherVehiclePage.completeDoesThePersonOwnACarOrOtherVehiclePage(c.YES);
+            await pages.pafPersonTransportVehicleTypePage.completePersonWhatIsTheVehicleTypePage('Motorbike');
+            await pages.pafWhatAreTheVehiclesDetailsPage.completeWhatAreTheVehiclesDetailsPage(c.TEXT_VALUE);
+            await pages.pafPleaseTellUsAnythingElseAboutThePersonYouAreReportingThatYouThinkWeShouldKnowPage.completePleaseTellUsAnythingElseAboutThePersonYouAreReportingThatYouThinkWeShouldKnowPage(c.TEXT_VALUE);
+            await pages.pafDoYouWantToTellUsAboutAnotherPersonWhoIsInvolvedInTheSameCrimePage.completeDoYouWantToTellUsAboutAnotherPersonWhoIsInvolvedInTheSameCrimePage(c.YES);
+            await pages.pafAdditionalPersonNamePage.completeWhatIsThePersonSNameAdditionalPage(c.FIRST_NAME, c.LAST_NAME, c.NICKNAME);
+            await pages.pafAdditionalPersonDobPage.completeWhatIsThePersonSDateOfBirthAdditionalPage(c.DOB);
+            await pages.pafAdditionalPersonAgePage.completeWhatIsThePersonSApproximateAgeAdditionalPage('45-54');
+            await pages.pafAdditionalPersonNationalityPage.completeWhatIsThePersonNationalityAdditionalPage(c.NATIONALITY);
+            await pages.pafAdditionalPersonGenderPage.completeWhatIsThePersonGenderAdditionalPage('Female');
+            await pages.pafAdditionalPersonIdPage.completeWhatAreThePersonFormsOfIdentificationAdditionalPage(c.TEXT_VALUE);
+            await pages.pafAdditionalPeoplePage.completeAdditionalPeoplePage();
+            await pages.pafTheOrganisationPage.completeTheOrganisationPage(c.YES);
+            await pages.pafWhatIsTheCompanyBusinessOrEducationProviderIfKnownPage.completeWhatIsTheCompanyBusinessOrEducationProviderIfKnownPage(c.COMPANY_NAME);
+            await pages.pafWhatIsTheAddressOfTheCompanyBusinessOrEducationProviderIfKnownPage.completeWhatIsTheAddressOfTheCompanyBusinessOrEducationProviderIfKnownPage(c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE);
+            await pages.pafEnterTheCompanyBusinessOrEducationProvidersContactDetailsIfKnownPage.completeEnterTheCompanyBusinessOrEducationProvidersContactDetailsIfKnownPage(c.TELEPHONE, c.SAS_HOF_EMAIL, c.WEBSITE);
+            await pages.pafWhatIsTheTypeOfCompanyBusinessOrEducationProviderPage.completeWhatIsTheTypeOfCompanyBusinessOrEducationProviderPage(c.ORGANISATION_TYPE);
+            await pages.pafOrganisationCompanyOwnerPage.completeCompanyOwnerOrganisationPage(c.YES);
+            await pages.pafPleaseTellUsAnythingElseAboutTheCompanyBusinessOrEducationProviderThatYouThinkWeShouldKnowPage.completePleaseTellUsAnythingElseAboutTheCompanyBusinessOrEducationProviderThatYouThinkWeShouldKnowPage(c.TEXT_VALUE);
+            await pages.pafDoYouWantToTellUsAboutAnotherCompanyBusinessOrEducationProviderThatIsInvolvedInTheSameCrimePage.completeDoYouWantToTellUsAboutAnotherCompanyBusinessOrEducationProviderThatIsInvolvedInTheSameCrimePage(c.YES, c.TEXT_VALUE);
+            await pages.pafOtherInformationPage.completeOtherInformationPage(c.TEXT_VALUE);
+            await pages.pafDoYouWantToReportAnotherCrimeByTheSamePersonOrBusinessPage.completeDoYouWantToReportAnotherCrimeByTheSamePersonOrBusinessPage(c.YES, c.TEXT_VALUE);
+            await pages.pafPleaseAttachAnyDocumentsWhichMayHelpUsInvestigateThisCrimePage.completePleaseAttachAnyDocumentsWhichMayHelpUsInvestigateThisCrimePage('3');
+            await pages.pafAboutYouPage.completeAboutYouPage(c.TEXT_VALUE);
+            await pages.pafDoesAnyoneElseKnowAboutTheCrimePage.completeDoesAnyoneElseKnowAboutTheCrimePage(c.TEXT_VALUE);
+            await pages.pafHaveYouReportedTheCrimeBeforePage.completeHaveYouReportedTheCrimeBeforePage(c.TEXT_VALUE);
+            await pages.pafHowDoYouKnowThisPersonThesePeoplePage.completeHowDoYouKnowThisPersonThesePeoplePage(c.TEXT_VALUE);
+            await pages.pafCanWeActOnThisInformationWithoutPuttingYouOrOthersAtRiskPage.completeCanWeActOnThisInformationWithoutPuttingYouOrOthersAtRiskPage(c.YES);
+            await pages.pafPleaseProvideYourDetailsPage.completePleaseProvideYourDetailsPage(c.FIRST_NAME, c.LAST_NAME);
+            await pages.pafWhatIsYourDateOfBirthPage.completeWhatIsYourDateOfBirthPage(c.DOB);
+            await pages.pafWhatIsYourNationalityPage.completeWhatIsYourNationalityPage(c.NATIONALITY);
+            await pages.pafWhatIsYourGenderPage.completeWhatIsYourGenderPage('Male');
+            await pages.pafCanWeContactYouIfRequiredToDiscussTheInformationYouHaveProvidedPage.completeCanWeContactYouIfRequiredToDiscussTheInformationYouHaveProvidedPage(c.YES);
+            await pages.pafAreYouOver18Page.completeAreYouOver18Page(c.YES, c.TELEPHONE, c.TEXT_VALUE);
             break;
         case 'Smuggling - Select all checkboxes (travelling person)':
-            await pages.pafWhatIsTheCrimeYouAreReportingPage.answerCrimeType('Smuggling all');
-            await pages.pafAreThereChildrenInvolvedAChildIsAnyoneUnder18YearsOfAgePage.answerChildrenInvolved(c.YES);
-            await pages.pafWhenIsTheCrimeHappeningPage.answerWhenCrimeHappens('Happening now', c.TEXT_VALUE);
-            await pages.pafDoesTheCrimeInvolveAnyVehiclesTransportOrTravelPage.answerTransportInvolvement('Vehicle, Train');
-            await pages.pafCrimeTransportVehicleTypePage.answerVehicleType('Unaccompanied trailer');
-            await pages.pafWhatAreTheVehicleDetailsPage.answerVehicleDetails(c.TEXT_VALUE);
-            await pages.pafWhatAreTheTrainDetailsPage.answerTrainDetails(c.TRAIN_COMPANY, c.COUNTRY, c.TEXT_VALUE, c.DEPARTURE_TIME, c.ARRIVAL_TIME);
-            await pages.pafTellUsWhichOfTheFollowingTheCrimeInvolvesPage.answerDeliveryInvolvement('Post');
-            await pages.pafDoYouKnowWhereTheCrimeTakesPlaceTookPlaceOrWillTakePlacePage.answerCrimeLocation(c.YES, c.COUNTRY_UK, c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE, c.TELEPHONE);
-            await pages.pafDoYouWantToTellUsAboutAnotherLocationWhereTheCrimeIsTakingPlacePage.answerAnotherCrimeLocation(c.NO, c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE, c.TELEPHONE, c.COUNTRY_UK);
-            await pages.pafThePersonPage.answerReportIndividual(c.YES);
-            await pages.pafPersonNamePage.answerPersonName(c.FIRST_NAME, c.LAST_NAME, c.NICKNAME);
-            await pages.pafPersonDobPage.answerPersonDateOfBirth(c.DOB);
-            await pages.pafPersonAgePage.answerPersonAge('0-17');
-            await pages.pafPersonNationalityPage.answerPersonNationality(c.NATIONALITY);
-            await pages.pafWhatIsThePersonsPlaceOfBirthPage.answerPersonPlaceOfBirth(c.COUNTRY);
-            await pages.pafPersonGenderPage.answerPersonGender('Female');
-            await pages.pafPersonIdPage.answerPersonIdentification(c.TEXT_VALUE);
-            await pages.pafWhereIsThePersonNowPage.answerPersonCurrentLocation('Travelling to the UK');
-            await pages.pafTravellingToTheUKPage.answerPersonTravellingFrom(c.COUNTRY, c.TRAVEL_DETAILS);
-            await pages.pafDoYouKnowIfThePersonHasAJobPage.answerJobStatus(c.YES);
-            await pages.pafWhatTypeOfJobOrOccupationDoesThePersonHavePage.answerOccupationType(c.OCCUPATION);
-            await pages.pafWhatHoursOfTheDayDoesThePersonWorkPage.answerWorkHours(c.TEXT_VALUE);
-            await pages.pafWhatDaysDoesThePersonWorkPage.answerWorkDays(c.TEXT_VALUE);
-            await pages.pafDoYouKnowWhereThePersonWorksPage.answerWorkLocationKnown(c.YES);
-            await pages.pafWhatIsTheNameOfTheCompanyThePersonWorksAtPage.answerEmployerCompanyName(c.TEXT_VALUE);
-            await pages.pafWhatIsTheCompanysContactDetailsIfKnownPage.answerEmployerCompanyContactDetails(c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE, c.TELEPHONE);
-            await pages.pafPersonOccupationCompanyOwnerPage.answerCompanyOwnerKnowledge(c.YES);
-            await pages.pafDoesThePersonStudyPage.answerStudyStatus(c.YES);
-            await pages.pafDoYouKnowTheCourseOrTheSubjectOfStudyPage.answerStudySubject(c.TEXT_VALUE);
-            await pages.pafDoesThePersonStudyInTheUKPage.answerStudyInUk(c.YES);
-            await pages.pafWhatHoursOfTheDayDoesThePersonStudyPage.answerStudyHours(c.TEXT_VALUE);
-            await pages.pafWhatDaysDoesThePersonStudyPage.answerStudyDays(c.TEXT_VALUE);
-            await pages.pafDoYouKnowWhereInTheUKThePersonStudiesPage.answerStudyLocationKnown(c.YES);
-            await pages.pafWhatIsTheNameOfCollegeOrUniversityPage.answerInstitutionName(c.TEXT_VALUE);
-            await pages.pafWhatIsTheInstitutionsAddressIfKnownPage.answerInstitutionAddress(c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE);
-            await pages.pafWhatIsTheInstitutionsContactDetailsIfKnownPage.answerInstitutionContactDetails(c.TELEPHONE, c.SAS_HOF_EMAIL, c.URL);
-            await pages.pafInstitutionOwnerPage.answerInstitutionOwnerKnowledge(c.YES, c.TEXT_VALUE);
-            await pages.pafDoesThePersonOwnACarOrOtherVehiclePage.answerPersonOwnsVehicle(c.YES);
-            await pages.pafPersonTransportVehicleTypePage.answerPersonVehicleType('Motorbike');
-            await pages.pafWhatAreTheVehiclesDetailsPage.answerPersonVehicleDetails(c.TEXT_VALUE);
-            await pages.pafPleaseTellUsAnythingElseAboutThePersonYouAreReportingThatYouThinkWeShouldKnowPage.answerAdditionalPersonInformation(c.TEXT_VALUE);
-            await pages.pafDoYouWantToTellUsAboutAnotherPersonWhoIsInvolvedInTheSameCrimePage.answerAnotherPersonInvolved(c.YES);
-            await pages.pafAdditionalPersonNamePage.answerAdditionalPersonName(c.FIRST_NAME, c.LAST_NAME, c.NICKNAME);
-            await pages.pafAdditionalPersonDobPage.answerAdditionalPersonDateOfBirth(c.DOB);
-            await pages.pafAdditionalPersonAgePage.answerAdditionalPersonAge('45-54');
-            await pages.pafAdditionalPersonNationalityPage.answerAdditionalPersonNationality(c.NATIONALITY);
-            await pages.pafAdditionalPersonGenderPage.answerAdditionalPersonGender('Male');
-            await pages.pafAdditionalPersonIdPage.answerAdditionalPersonIdentification(c.TEXT_VALUE);
-            await pages.pafTheOrganisationPage.answerReportOrganisation(c.YES);
-            await pages.pafWhatIsTheCompanyBusinessOrEducationProviderIfKnownPage.answerOrganisationName(c.COMPANY_NAME);
-            await pages.pafWhatIsTheAddressOfTheCompanyBusinessOrEducationProviderIfKnownPage.answerOrganisationAddress(c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE);
-            await pages.pafEnterTheCompanyBusinessOrEducationProvidersContactDetailsIfKnownPage.answerOrganisationContactDetails(c.TELEPHONE, c.SAS_HOF_EMAIL, c.WEBSITE);
-            await pages.pafWhatIsTheTypeOfCompanyBusinessOrEducationProviderPage.answerOrganisationType(c.ORGANISATION_TYPE);
-            await pages.pafOrganisationCompanyOwnerPage.answerOrganisationOwnerKnowledge(c.YES);
-            await pages.pafPleaseTellUsAnythingElseAboutTheCompanyBusinessOrEducationProviderThatYouThinkWeShouldKnowPage.answerAdditionalOrganisationInformation(c.TEXT_VALUE);
-            await pages.pafDoYouWantToTellUsAboutAnotherCompanyBusinessOrEducationProviderThatIsInvolvedInTheSameCrimePage.answerAnotherOrganisationInvolved(c.YES, c.TEXT_VALUE);
-            await pages.pafOtherInformationPage.answerOtherInformation(c.TEXT_VALUE);
-            await pages.pafDoYouWantToReportAnotherCrimeByTheSamePersonOrBusinessPage.answerAnotherCrime(c.YES, c.TEXT_VALUE);
-            await pages.pafPleaseAttachAnyDocumentsWhichMayHelpUsInvestigateThisCrimePage.answerAttachments('2');
-            await pages.pafAboutYouPage.answerHowDidYouFindOutAboutTheCrime(c.TEXT_VALUE);
-            await pages.pafDoesAnyoneElseKnowAboutTheCrimePage.answerDoesAnyoneElseKnow(c.TEXT_VALUE);
-            await pages.pafHaveYouReportedTheCrimeBeforePage.answerHaveYouReportedBefore(c.TEXT_VALUE);
-            await pages.pafHowDoYouKnowThisPersonThesePeoplePage.answerHowDoYouKnowThePerson(c.TEXT_VALUE);
-            await pages.pafCanWeActOnThisInformationWithoutPuttingYouOrOthersAtRiskPage.answerCanActWithoutRisk(c.YES);
-            await pages.pafPleaseProvideYourDetailsPage.answerAboutYouDetails(c.FIRST_NAME, c.LAST_NAME);
-            await pages.pafWhatIsYourDateOfBirthPage.answerAboutYouDateOfBirth(c.DOB);
-            await pages.pafWhatIsYourNationalityPage.answerAboutYouNationality(c.NATIONALITY);
-            await pages.pafWhatIsYourGenderPage.answerAboutYouGender('Other');
-            await pages.pafCanWeContactYouIfRequiredToDiscussTheInformationYouHaveProvidedPage.answerAboutYouContactDetails(c.YES);
-            await pages.pafAreYouOver18Page.answerAboutYouOver18(c.YES, c.TELEPHONE, c.TEXT_VALUE);
+            await pages.pafWhatIsTheCrimeYouAreReportingPage.completeWhatIsTheCrimeYouAreReportingPage('Smuggling all');
+            await pages.pafAreThereChildrenInvolvedAChildIsAnyoneUnder18YearsOfAgePage.completeAreThereChildrenInvolvedAChildIsAnyoneUnder18YearsOfAgePage(c.YES);
+            await pages.pafWhenIsTheCrimeHappeningPage.completeWhenIsTheCrimeHappeningPage('Happening now', c.TEXT_VALUE);
+            await pages.pafDoesTheCrimeInvolveAnyVehiclesTransportOrTravelPage.completeDoesTheCrimeInvolveAnyVehiclesTransportOrTravelPage('Vehicle, Train');
+            await pages.pafCrimeTransportVehicleTypePage.completeCrimeWhatIsTheVehicleTypePage('Unaccompanied trailer');
+            await pages.pafWhatAreTheVehicleDetailsPage.completeWhatAreTheVehicleDetailsPage(c.TEXT_VALUE);
+            await pages.pafWhatAreTheTrainDetailsPage.completeWhatAreTheTrainDetailsPage(c.TRAIN_COMPANY, c.COUNTRY, c.TEXT_VALUE, c.DEPARTURE_TIME, c.ARRIVAL_TIME);
+            await pages.pafTellUsWhichOfTheFollowingTheCrimeInvolvesPage.completeTellUsWhichOfTheFollowingTheCrimeInvolvesPage('Post', c.TEXT_VALUE);
+            await pages.pafDoYouKnowWhereTheCrimeTakesPlaceTookPlaceOrWillTakePlacePage.completeDoYouKnowWhereTheCrimeTakesPlaceTookPlaceOrWillTakePlacePage(c.YES, c.COUNTRY_UK, c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE, c.TELEPHONE);
+            await pages.pafDoYouWantToTellUsAboutAnotherLocationWhereTheCrimeIsTakingPlacePage.completeDoYouWantToTellUsAboutAnotherLocationWhereTheCrimeIsTakingPlacePage(c.NO, c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE, c.TELEPHONE, c.COUNTRY_UK);
+            await pages.pafThePersonPage.completeThePersonPage(c.YES);
+            await pages.pafPersonNamePage.completeWhatIsThePersonSNamePage(c.FIRST_NAME, c.LAST_NAME, c.NICKNAME);
+            await pages.pafPersonDobPage.completeWhatIsThePersonSDateOfBirthPage(c.DOB);
+            await pages.pafPersonAgePage.completeWhatIsThePersonSApproximateAgePage('0-17');
+            await pages.pafPersonNationalityPage.completeWhatIsThePersonNationalityPage(c.NATIONALITY);
+            await pages.pafWhatIsThePersonsPlaceOfBirthPage.completeWhatIsThePersonsPlaceOfBirthPage(c.COUNTRY);
+            await pages.pafPersonGenderPage.completeWhatIsThePersonGenderPage('Female');
+            await pages.pafPersonIdPage.completeWhatAreThePersonFormsOfIdentificationPage(c.TEXT_VALUE);
+            await pages.pafWhereIsThePersonNowPage.completeWhereIsThePersonNowPage('Travelling to the UK');
+            await pages.pafTravellingToTheUKPage.completeTravellingToTheUKPage(c.COUNTRY, c.TRAVEL_DETAILS);
+            await pages.pafDoYouKnowIfThePersonHasAJobPage.completeDoYouKnowIfThePersonHasAJobPage(c.YES);
+            await pages.pafWhatTypeOfJobOrOccupationDoesThePersonHavePage.completeWhatTypeOfJobOrOccupationDoesThePersonHavePage(c.OCCUPATION);
+            await pages.pafWhatHoursOfTheDayDoesThePersonWorkPage.completeWhatHoursOfTheDayDoesThePersonWorkPage(c.HOURS_WORK);
+            await pages.pafWhatDaysDoesThePersonWorkPage.completeWhatDaysDoesThePersonWorkPage(c.DAY_WORK);
+            await pages.pafDoYouKnowWhereThePersonWorksPage.completeDoYouKnowWhereThePersonWorksPage(c.YES);
+            await pages.pafWhatIsTheNameOfTheCompanyThePersonWorksAtPage.completeWhatIsTheNameOfTheCompanyThePersonWorksAtPage(c.TEXT_VALUE);
+            await pages.pafWhatIsTheCompanysContactDetailsIfKnownPage.completeWhatIsTheCompanysContactDetailsIfKnownPage(c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE, c.TELEPHONE);
+            await pages.pafPersonOccupationCompanyOwnerPage.completeCompanyOwnerPersonPage(c.YES);
+            await pages.pafDoesThePersonStudyPage.completeDoesThePersonStudyPage(c.YES);
+            await pages.pafDoYouKnowTheCourseOrTheSubjectOfStudyPage.completeDoYouKnowTheCourseOrTheSubjectOfStudyPage(c.TEXT_VALUE);
+            await pages.pafDoesThePersonStudyInTheUKPage.completeDoesThePersonStudyInTheUKPage(c.YES);
+            await pages.pafWhatHoursOfTheDayDoesThePersonStudyPage.completeWhatHoursOfTheDayDoesThePersonStudyPage(c.HOURS_WORK);
+            await pages.pafWhatDaysDoesThePersonStudyPage.completeWhatDaysDoesThePersonStudyPage(c.DAY_WORK);
+            await pages.pafDoYouKnowWhereInTheUKThePersonStudiesPage.completeDoYouKnowWhereInTheUKThePersonStudiesPage(c.YES);
+            await pages.pafWhatIsTheNameOfCollegeOrUniversityPage.completeWhatIsTheNameOfCollegeOrUniversityPage(c.TEXT_VALUE);
+            await pages.pafWhatIsTheInstitutionsAddressIfKnownPage.completeWhatIsTheInstitutionsAddressIfKnownPage(c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE);
+            await pages.pafWhatIsTheInstitutionsContactDetailsIfKnownPage.completeWhatIsTheInstitutionsContactDetailsIfKnownPage(c.TELEPHONE, c.SAS_HOF_EMAIL, c.URL);
+            await pages.pafInstitutionOwnerPage.completeInstitutionOwnerPage(c.YES, c.TEXT_VALUE);
+            await pages.pafDoesThePersonOwnACarOrOtherVehiclePage.completeDoesThePersonOwnACarOrOtherVehiclePage(c.YES);
+            await pages.pafPersonTransportVehicleTypePage.completePersonWhatIsTheVehicleTypePage('Motorbike');
+            await pages.pafWhatAreTheVehiclesDetailsPage.completeWhatAreTheVehiclesDetailsPage(c.TEXT_VALUE);
+            await pages.pafPleaseTellUsAnythingElseAboutThePersonYouAreReportingThatYouThinkWeShouldKnowPage.completePleaseTellUsAnythingElseAboutThePersonYouAreReportingThatYouThinkWeShouldKnowPage(c.TEXT_VALUE);
+            await pages.pafDoYouWantToTellUsAboutAnotherPersonWhoIsInvolvedInTheSameCrimePage.completeDoYouWantToTellUsAboutAnotherPersonWhoIsInvolvedInTheSameCrimePage(c.YES);
+            await pages.pafAdditionalPersonNamePage.completeWhatIsThePersonSNameAdditionalPage(c.FIRST_NAME, c.LAST_NAME, c.NICKNAME);
+            await pages.pafAdditionalPersonDobPage.completeWhatIsThePersonSDateOfBirthAdditionalPage(c.DOB);
+            await pages.pafAdditionalPersonAgePage.completeWhatIsThePersonSApproximateAgeAdditionalPage('45-54');
+            await pages.pafAdditionalPersonNationalityPage.completeWhatIsThePersonNationalityAdditionalPage(c.NATIONALITY);
+            await pages.pafAdditionalPersonGenderPage.completeWhatIsThePersonGenderAdditionalPage('Male');
+            await pages.pafAdditionalPersonIdPage.completeWhatAreThePersonFormsOfIdentificationAdditionalPage(c.TEXT_VALUE);
+            await pages.pafAdditionalPeoplePage.completeAdditionalPeoplePage();
+            await pages.pafTheOrganisationPage.completeTheOrganisationPage(c.YES);
+            await pages.pafWhatIsTheCompanyBusinessOrEducationProviderIfKnownPage.completeWhatIsTheCompanyBusinessOrEducationProviderIfKnownPage(c.COMPANY_NAME);
+            await pages.pafWhatIsTheAddressOfTheCompanyBusinessOrEducationProviderIfKnownPage.completeWhatIsTheAddressOfTheCompanyBusinessOrEducationProviderIfKnownPage(c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE);
+            await pages.pafEnterTheCompanyBusinessOrEducationProvidersContactDetailsIfKnownPage.completeEnterTheCompanyBusinessOrEducationProvidersContactDetailsIfKnownPage(c.TELEPHONE, c.SAS_HOF_EMAIL, c.WEBSITE);
+            await pages.pafWhatIsTheTypeOfCompanyBusinessOrEducationProviderPage.completeWhatIsTheTypeOfCompanyBusinessOrEducationProviderPage(c.ORGANISATION_TYPE);
+            await pages.pafOrganisationCompanyOwnerPage.completeCompanyOwnerOrganisationPage(c.YES);
+            await pages.pafPleaseTellUsAnythingElseAboutTheCompanyBusinessOrEducationProviderThatYouThinkWeShouldKnowPage.completePleaseTellUsAnythingElseAboutTheCompanyBusinessOrEducationProviderThatYouThinkWeShouldKnowPage(c.TEXT_VALUE);
+            await pages.pafDoYouWantToTellUsAboutAnotherCompanyBusinessOrEducationProviderThatIsInvolvedInTheSameCrimePage.completeDoYouWantToTellUsAboutAnotherCompanyBusinessOrEducationProviderThatIsInvolvedInTheSameCrimePage(c.YES, c.TEXT_VALUE);
+            await pages.pafOtherInformationPage.completeOtherInformationPage(c.TEXT_VALUE);
+            await pages.pafDoYouWantToReportAnotherCrimeByTheSamePersonOrBusinessPage.completeDoYouWantToReportAnotherCrimeByTheSamePersonOrBusinessPage(c.YES, c.TEXT_VALUE);
+            await pages.pafPleaseAttachAnyDocumentsWhichMayHelpUsInvestigateThisCrimePage.completePleaseAttachAnyDocumentsWhichMayHelpUsInvestigateThisCrimePage('2');
+            await pages.pafAboutYouPage.completeAboutYouPage(c.TEXT_VALUE);
+            await pages.pafDoesAnyoneElseKnowAboutTheCrimePage.completeDoesAnyoneElseKnowAboutTheCrimePage(c.TEXT_VALUE);
+            await pages.pafHaveYouReportedTheCrimeBeforePage.completeHaveYouReportedTheCrimeBeforePage(c.TEXT_VALUE);
+            await pages.pafHowDoYouKnowThisPersonThesePeoplePage.completeHowDoYouKnowThisPersonThesePeoplePage(c.TEXT_VALUE);
+            await pages.pafCanWeActOnThisInformationWithoutPuttingYouOrOthersAtRiskPage.completeCanWeActOnThisInformationWithoutPuttingYouOrOthersAtRiskPage(c.YES);
+            await pages.pafPleaseProvideYourDetailsPage.completePleaseProvideYourDetailsPage(c.FIRST_NAME, c.LAST_NAME);
+            await pages.pafWhatIsYourDateOfBirthPage.completeWhatIsYourDateOfBirthPage(c.DOB);
+            await pages.pafWhatIsYourNationalityPage.completeWhatIsYourNationalityPage(c.NATIONALITY);
+            await pages.pafWhatIsYourGenderPage.completeWhatIsYourGenderPage('Other');
+            await pages.pafCanWeContactYouIfRequiredToDiscussTheInformationYouHaveProvidedPage.completeCanWeContactYouIfRequiredToDiscussTheInformationYouHaveProvidedPage(c.YES);
+            await pages.pafAreYouOver18Page.completeAreYouOver18Page(c.YES, c.TELEPHONE, c.TEXT_VALUE);
             break;
         case 'Immigration crime - Select all checkboxes (no person or organisation)':
-            await pages.pafWhatIsTheCrimeYouAreReportingPage.answerCrimeType('Immigration all');
-            await pages.pafAreThereChildrenInvolvedAChildIsAnyoneUnder18YearsOfAgePage.answerChildrenInvolved(c.NO);
-            await pages.pafWhenIsTheCrimeHappeningPage.answerWhenCrimeHappens('Ongoing', c.TEXT_VALUE);
-            await pages.pafDoesTheCrimeInvolveAnyVehiclesTransportOrTravelPage.answerTransportInvolvement('Aeroplane');
-            await pages.pafWhatAreTheAeroplaneDetailsPage.answerAeroplaneDetails(c.AIRLINE, c.FLIGHT_NUMBER, c.COUNTRY, c.TEXT_VALUE, c.DEPARTURE_TIME, c.ARRIVAL_TIME);
-            await pages.pafTellUsWhichOfTheFollowingTheCrimeInvolvesPage.answerDeliveryInvolvement('Express mail/courier');
-            await pages.pafDoYouKnowWhereTheCrimeTakesPlaceTookPlaceOrWillTakePlacePage.answerCrimeLocation(c.NO, c.COUNTRY_UK, c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY,c.POSTCODE, c.TELEPHONE);
-            await pages.pafDoYouWantToTellUsAboutAnotherLocationWhereTheCrimeIsTakingPlacePage.answerAnotherCrimeLocation('N/A', c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE, c.TELEPHONE, c.COUNTRY_UK);
-            await pages.pafThePersonPage.answerReportIndividual(c.NO);
-            await pages.pafTheOrganisationPage.answerReportOrganisation(c.NO);
-            await pages.pafOtherInformationPage.answerOtherInformation(c.TEXT_VALUE);
-            await pages.pafDoYouWantToReportAnotherCrimeByTheSamePersonOrBusinessPage.answerAnotherCrime(c.NO, c.TEXT_VALUE);
-            await pages.pafPleaseAttachAnyDocumentsWhichMayHelpUsInvestigateThisCrimePage.answerAttachments('1');
-            await pages.pafAboutYouPage.answerHowDidYouFindOutAboutTheCrime(c.TEXT_VALUE);
-            await pages.pafDoesAnyoneElseKnowAboutTheCrimePage.answerDoesAnyoneElseKnow(c.TEXT_VALUE);
-            await pages.pafHaveYouReportedTheCrimeBeforePage.answerHaveYouReportedBefore(c.TEXT_VALUE);
-            await pages.pafHowDoYouKnowThisPersonThesePeoplePage.answerHowDoYouKnowThePerson(c.TEXT_VALUE);
-            await pages.pafCanWeActOnThisInformationWithoutPuttingYouOrOthersAtRiskPage.answerCanActWithoutRisk(c.NO);
-            await pages.pafPleaseProvideYourDetailsPage.answerAboutYouDetails(c.FIRST_NAME, c.LAST_NAME);
-            await pages.pafWhatIsYourDateOfBirthPage.answerAboutYouDateOfBirth(c.DOB);
-            await pages.pafWhatIsYourNationalityPage.answerAboutYouNationality(c.NATIONALITY);
-            await pages.pafWhatIsYourGenderPage.answerAboutYouGender('Female');
-            await pages.pafCanWeContactYouIfRequiredToDiscussTheInformationYouHaveProvidedPage.answerAboutYouContactDetails(c.YES);
-            await pages.pafAreYouOver18Page.answerAboutYouOver18(c.NO, c.TELEPHONE, c.TEXT_VALUE);
+            await pages.pafWhatIsTheCrimeYouAreReportingPage.completeWhatIsTheCrimeYouAreReportingPage('Immigration all');
+            await pages.pafAreThereChildrenInvolvedAChildIsAnyoneUnder18YearsOfAgePage.completeAreThereChildrenInvolvedAChildIsAnyoneUnder18YearsOfAgePage(c.NO);
+            await pages.pafWhenIsTheCrimeHappeningPage.completeWhenIsTheCrimeHappeningPage('Ongoing', c.TEXT_VALUE);
+            await pages.pafDoesTheCrimeInvolveAnyVehiclesTransportOrTravelPage.completeDoesTheCrimeInvolveAnyVehiclesTransportOrTravelPage('Aeroplane');
+            await pages.pafWhatAreTheAeroplaneDetailsPage.completeWhatAreTheAeroplaneDetailsPage(c.AIRLINE, c.FLIGHT_NUMBER, c.COUNTRY, c.TEXT_VALUE, c.DEPARTURE_TIME, c.ARRIVAL_TIME);
+            await pages.pafTellUsWhichOfTheFollowingTheCrimeInvolvesPage.completeTellUsWhichOfTheFollowingTheCrimeInvolvesPage('Express mail/courier', c.TEXT_VALUE);
+            await pages.pafDoYouKnowWhereTheCrimeTakesPlaceTookPlaceOrWillTakePlacePage.completeDoYouKnowWhereTheCrimeTakesPlaceTookPlaceOrWillTakePlacePage(c.NO, c.COUNTRY_UK, c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE, c.TELEPHONE);
+            await pages.pafDoYouWantToTellUsAboutAnotherLocationWhereTheCrimeIsTakingPlacePage.completeDoYouWantToTellUsAboutAnotherLocationWhereTheCrimeIsTakingPlacePage('N/A', c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE, c.TELEPHONE, c.COUNTRY_UK);
+            await pages.pafThePersonPage.completeThePersonPage(c.NO);
+            await pages.pafTheOrganisationPage.completeTheOrganisationPage(c.NO);
+            await pages.pafOtherInformationPage.completeOtherInformationPage(c.TEXT_VALUE);
+            await pages.pafDoYouWantToReportAnotherCrimeByTheSamePersonOrBusinessPage.completeDoYouWantToReportAnotherCrimeByTheSamePersonOrBusinessPage(c.NO, c.TEXT_VALUE);
+            await pages.pafPleaseAttachAnyDocumentsWhichMayHelpUsInvestigateThisCrimePage.completePleaseAttachAnyDocumentsWhichMayHelpUsInvestigateThisCrimePage('1');
+            await pages.pafAboutYouPage.completeAboutYouPage(c.TEXT_VALUE);
+            await pages.pafDoesAnyoneElseKnowAboutTheCrimePage.completeDoesAnyoneElseKnowAboutTheCrimePage(c.TEXT_VALUE);
+            await pages.pafHaveYouReportedTheCrimeBeforePage.completeHaveYouReportedTheCrimeBeforePage(c.TEXT_VALUE);
+            await pages.pafHowDoYouKnowThisPersonThesePeoplePage.completeHowDoYouKnowThisPersonThesePeoplePage(c.TEXT_VALUE);
+            await pages.pafCanWeActOnThisInformationWithoutPuttingYouOrOthersAtRiskPage.completeCanWeActOnThisInformationWithoutPuttingYouOrOthersAtRiskPage(c.NO);
+            await pages.pafPleaseProvideYourDetailsPage.completePleaseProvideYourDetailsPage(c.FIRST_NAME, c.LAST_NAME);
+            await pages.pafWhatIsYourDateOfBirthPage.completeWhatIsYourDateOfBirthPage(c.DOB);
+            await pages.pafWhatIsYourNationalityPage.completeWhatIsYourNationalityPage(c.NATIONALITY);
+            await pages.pafWhatIsYourGenderPage.completeWhatIsYourGenderPage('Female');
+            await pages.pafCanWeContactYouIfRequiredToDiscussTheInformationYouHaveProvidedPage.completeCanWeContactYouIfRequiredToDiscussTheInformationYouHaveProvidedPage(c.YES);
+            await pages.pafAreYouOver18Page.completeAreYouOver18Page(c.NO, c.TELEPHONE, c.TEXT_VALUE);
             break;
         case 'Smuggling - Select all checkboxes (future crime, no person or organisation)':
-            await pages.pafWhatIsTheCrimeYouAreReportingPage.answerCrimeType('Smuggling all');
-            await pages.pafAreThereChildrenInvolvedAChildIsAnyoneUnder18YearsOfAgePage.answerChildrenInvolved(c.NO);
-            await pages.pafWhenIsTheCrimeHappeningPage.answerWhenCrimeHappens('Not yet happened', c.TEXT_VALUE);
-            await pages.pafWhenWillTheCrimeHappenPage.answerWhenCrimeWillHappen('In the next 24 hours');
-            await pages.pafDoesTheCrimeInvolveAnyVehiclesTransportOrTravelPage.answerTransportInvolvement('Boat, Train, Vehicle');
-            await pages.pafCrimeTransportVehicleTypePage.answerVehicleType('HGV tanker');
-            await pages.pafWhatAreTheVehicleDetailsPage.answerVehicleDetails(c.TEXT_VALUE);
-            await pages.pafWhatIsTheBoatTypePage.answerBoatType('Dinghy');
-            await pages.pafWhatAreTheBoatDetailsPage.answerBoatDetails(c.TEXT_VALUE, c.COUNTRY, c.DEPARTURE_TIME, c.ARRIVAL_TIME);
-            await pages.pafWhatAreTheTrainDetailsPage.answerTrainDetails(c.TRAIN_COMPANY, c.COUNTRY, c.TEXT_VALUE, c.DEPARTURE_TIME, c.ARRIVAL_TIME);
-            await pages.pafTellUsWhichOfTheFollowingTheCrimeInvolvesPage.answerDeliveryInvolvement('None of these');
-            await pages.pafDoYouKnowWhereTheCrimeTakesPlaceTookPlaceOrWillTakePlacePage.answerCrimeLocation(c.NO, c.COUNTRY_UK, c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY,c.POSTCODE, c.TELEPHONE);
-            await pages.pafDoYouWantToTellUsAboutAnotherLocationWhereTheCrimeIsTakingPlacePage.answerAnotherCrimeLocation('N/A',c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE, c.TELEPHONE, c.COUNTRY_UK);
-            await pages.pafThePersonPage.answerReportIndividual(c.NO);
-            await pages.pafTheOrganisationPage.answerReportOrganisation(c.NO);
-            await pages.pafOtherInformationPage.answerOtherInformation(c.TEXT_VALUE);
-            await pages.pafDoYouWantToReportAnotherCrimeByTheSamePersonOrBusinessPage.answerAnotherCrime(c.NO, c.TEXT_VALUE);
-            await pages.pafPleaseAttachAnyDocumentsWhichMayHelpUsInvestigateThisCrimePage.answerAttachments('1');
-            await pages.pafAboutYouPage.answerHowDidYouFindOutAboutTheCrime(c.TEXT_VALUE);
-            await pages.pafDoesAnyoneElseKnowAboutTheCrimePage.answerDoesAnyoneElseKnow(c.TEXT_VALUE);
-            await pages.pafHaveYouReportedTheCrimeBeforePage.answerHaveYouReportedBefore(c.TEXT_VALUE);
-            await pages.pafHowDoYouKnowThisPersonThesePeoplePage.answerHowDoYouKnowThePerson(c.TEXT_VALUE);
-            await pages.pafCanWeActOnThisInformationWithoutPuttingYouOrOthersAtRiskPage.answerCanActWithoutRisk(c.NO);
-            await pages.pafPleaseProvideYourDetailsPage.answerAboutYouDetails(c.FIRST_NAME, c.LAST_NAME);
-            await pages.pafWhatIsYourDateOfBirthPage.answerAboutYouDateOfBirth(c.DOB);
-            await pages.pafWhatIsYourNationalityPage.answerAboutYouNationality(c.NATIONALITY);
-            await pages.pafWhatIsYourGenderPage.answerAboutYouGender('Prefer not to say');
-            await pages.pafCanWeContactYouIfRequiredToDiscussTheInformationYouHaveProvidedPage.answerAboutYouContactDetails(c.YES);
-            await pages.pafAreYouOver18Page.answerAboutYouOver18(c.NO, c.TELEPHONE, c.TEXT_VALUE);
+            await pages.pafWhatIsTheCrimeYouAreReportingPage.completeWhatIsTheCrimeYouAreReportingPage('Smuggling all');
+            await pages.pafAreThereChildrenInvolvedAChildIsAnyoneUnder18YearsOfAgePage.completeAreThereChildrenInvolvedAChildIsAnyoneUnder18YearsOfAgePage(c.NO);
+            await pages.pafWhenIsTheCrimeHappeningPage.completeWhenIsTheCrimeHappeningPage('Not yet happened', c.TEXT_VALUE);
+            await pages.pafWhenWillTheCrimeHappenPage.completeWhenWillTheCrimeHappenPage('In the next 24 hours');
+            await pages.pafDoesTheCrimeInvolveAnyVehiclesTransportOrTravelPage.completeDoesTheCrimeInvolveAnyVehiclesTransportOrTravelPage('Boat, Train, Vehicle');
+            await pages.pafCrimeTransportVehicleTypePage.completeCrimeWhatIsTheVehicleTypePage('HGV tanker');
+            await pages.pafWhatAreTheVehicleDetailsPage.completeWhatAreTheVehicleDetailsPage(c.TEXT_VALUE);
+            await pages.pafWhatIsTheBoatTypePage.completeWhatIsTheBoatTypePage('Dinghy');
+            await pages.pafWhatAreTheBoatDetailsPage.completeWhatAreTheBoatDetailsPage(c.TEXT_VALUE, c.COUNTRY, c.DEPARTURE_TIME, c.ARRIVAL_TIME);
+            await pages.pafWhatAreTheTrainDetailsPage.completeWhatAreTheTrainDetailsPage(c.TRAIN_COMPANY, c.COUNTRY, c.TEXT_VALUE, c.DEPARTURE_TIME, c.ARRIVAL_TIME);
+            await pages.pafTellUsWhichOfTheFollowingTheCrimeInvolvesPage.completeTellUsWhichOfTheFollowingTheCrimeInvolvesPage('None of these', '');
+            await pages.pafDoYouKnowWhereTheCrimeTakesPlaceTookPlaceOrWillTakePlacePage.completeDoYouKnowWhereTheCrimeTakesPlaceTookPlaceOrWillTakePlacePage(c.NO, c.COUNTRY_UK, c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE, c.TELEPHONE);
+            await pages.pafDoYouWantToTellUsAboutAnotherLocationWhereTheCrimeIsTakingPlacePage.completeDoYouWantToTellUsAboutAnotherLocationWhereTheCrimeIsTakingPlacePage('N/A', c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE, c.TELEPHONE, c.COUNTRY_UK);
+            await pages.pafThePersonPage.completeThePersonPage(c.NO);
+            await pages.pafTheOrganisationPage.completeTheOrganisationPage(c.NO);
+            await pages.pafOtherInformationPage.completeOtherInformationPage(c.TEXT_VALUE);
+            await pages.pafDoYouWantToReportAnotherCrimeByTheSamePersonOrBusinessPage.completeDoYouWantToReportAnotherCrimeByTheSamePersonOrBusinessPage(c.NO, c.TEXT_VALUE);
+            await pages.pafPleaseAttachAnyDocumentsWhichMayHelpUsInvestigateThisCrimePage.completePleaseAttachAnyDocumentsWhichMayHelpUsInvestigateThisCrimePage('1');
+            await pages.pafAboutYouPage.completeAboutYouPage(c.TEXT_VALUE);
+            await pages.pafDoesAnyoneElseKnowAboutTheCrimePage.completeDoesAnyoneElseKnowAboutTheCrimePage(c.TEXT_VALUE);
+            await pages.pafHaveYouReportedTheCrimeBeforePage.completeHaveYouReportedTheCrimeBeforePage(c.TEXT_VALUE);
+            await pages.pafHowDoYouKnowThisPersonThesePeoplePage.completeHowDoYouKnowThisPersonThesePeoplePage(c.TEXT_VALUE);
+            await pages.pafCanWeActOnThisInformationWithoutPuttingYouOrOthersAtRiskPage.completeCanWeActOnThisInformationWithoutPuttingYouOrOthersAtRiskPage(c.NO);
+            await pages.pafPleaseProvideYourDetailsPage.completePleaseProvideYourDetailsPage(c.FIRST_NAME, c.LAST_NAME);
+            await pages.pafWhatIsYourDateOfBirthPage.completeWhatIsYourDateOfBirthPage(c.DOB);
+            await pages.pafWhatIsYourNationalityPage.completeWhatIsYourNationalityPage(c.NATIONALITY);
+            await pages.pafWhatIsYourGenderPage.completeWhatIsYourGenderPage('Prefer not to say');
+            await pages.pafCanWeContactYouIfRequiredToDiscussTheInformationYouHaveProvidedPage.completeCanWeContactYouIfRequiredToDiscussTheInformationYouHaveProvidedPage(c.YES);
+            await pages.pafAreYouOver18Page.completeAreYouOver18Page(c.NO, c.TELEPHONE, c.TEXT_VALUE);
             break;
         case 'Immigration crime - Illegal workers, lied on application & other immigration crimes':
-            await pages.pafWhatIsTheCrimeYouAreReportingPage.answerCrimeType('Immigration Crime - Illegal workers, Lied on application, Other immigration crimes');
-            await pages.pafAreThereChildrenInvolvedAChildIsAnyoneUnder18YearsOfAgePage.answerChildrenInvolved("I don't know");
-            await pages.pafWhenIsTheCrimeHappeningPage.answerWhenCrimeHappens('Not yet happened', c.TEXT_VALUE);
-            await pages.pafWhenWillTheCrimeHappenPage.answerWhenCrimeWillHappen('Date more than 24 hours in the future');
-            await pages.pafTellUsTheTimeAndDateTheCrimeWillHappenIfYouKnowThemPage.answerCrimeDateTime(c.FUTURE_DATE, c.TIME_HOUR, c.TIME_MINUTE);
-            await pages.pafIfYouHaveAnyMoreInformationAboutWhenItIsHappeningPleaseTellUsHerePage.answerAdditionalCrimeTimeInformation(c.TEXT_VALUE);
-            await pages.pafDoesTheCrimeInvolveAnyVehiclesTransportOrTravelPage.answerTransportInvolvement('Vehicle');
-            await pages.pafCrimeTransportVehicleTypePage.answerVehicleType('Van (other)');
-            await pages.pafWhatAreTheVehicleDetailsPage.answerVehicleDetails(c.TEXT_VALUE);
-            await pages.pafTellUsWhichOfTheFollowingTheCrimeInvolvesPage.answerDeliveryInvolvement('Freight or cargo');
-            await pages.pafDoYouKnowWhereTheCrimeTakesPlaceTookPlaceOrWillTakePlacePage.answerCrimeLocation(c.YES, c.COUNTRY_UK, c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE, c.TELEPHONE);
-            await pages.pafDoYouWantToTellUsAboutAnotherLocationWhereTheCrimeIsTakingPlacePage.answerAnotherCrimeLocation(c.YES, c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE, c.TELEPHONE, c.COUNTRY_UK);
-            await pages.pafThePersonPage.answerReportIndividual(c.YES);
-            await pages.pafPersonNamePage.answerPersonName(c.FIRST_NAME, c.LAST_NAME, c.NICKNAME);
-            await pages.pafPersonDobPage.answerPersonDateOfBirth(c.DOB);
-            await pages.pafPersonAgePage.answerPersonAge('25-34');
-            await pages.pafPersonNationalityPage.answerPersonNationality(c.NATIONALITY);
-            await pages.pafWhatIsThePersonsPlaceOfBirthPage.answerPersonPlaceOfBirth(c.COUNTRY);
-            await pages.pafPersonGenderPage.answerPersonGender('Other');
-            await pages.pafPersonIdPage.answerPersonIdentification(c.TEXT_VALUE);
-            await pages.pafWhereIsThePersonNowPage.answerPersonCurrentLocation('Outside the UK');
-            await pages.pafWhatIsThePersonsAddressOutsideUKPage.answerPersonAddressOutsideUk(c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE, c.COUNTRY);
-            await pages.pafPersonWhatTypeOfAddressIsItOutsideUkPage.answerPersonAddressTypeOutsideUk('Relative');
-            await pages.pafPersonContactDetailsOutsideUkPage.answerPersonContactDetailsOutsideUk(c.TELEPHONE, c.SAS_HOF_EMAIL);
-            await pages.pafDoYouKnowIfThePersonHasAJobPage.answerJobStatus(c.YES);
-            await pages.pafWhatTypeOfJobOrOccupationDoesThePersonHavePage.answerOccupationType(c.OCCUPATION);
-            await pages.pafWhatHoursOfTheDayDoesThePersonWorkPage.answerWorkHours(c.TEXT_VALUE);
-            await pages.pafWhatDaysDoesThePersonWorkPage.answerWorkDays(c.TEXT_VALUE);
-            await pages.pafDoYouKnowWhereThePersonWorksPage.answerWorkLocationKnown(c.YES);
-            await pages.pafWhatIsTheNameOfTheCompanyThePersonWorksAtPage.answerEmployerCompanyName(c.TEXT_VALUE);
-            await pages.pafWhatIsTheCompanysContactDetailsIfKnownPage.answerEmployerCompanyContactDetails(c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE, c.TELEPHONE);
-            await pages.pafPersonOccupationCompanyOwnerPage.answerCompanyOwnerKnowledge(c.YES);
-            await pages.pafDoesThePersonStudyPage.answerStudyStatus(c.YES);
-            await pages.pafDoYouKnowTheCourseOrTheSubjectOfStudyPage.answerStudySubject(c.TEXT_VALUE);
-            await pages.pafDoesThePersonStudyInTheUKPage.answerStudyInUk(c.YES);
-            await pages.pafWhatHoursOfTheDayDoesThePersonStudyPage.answerStudyHours(c.TEXT_VALUE);
-            await pages.pafWhatDaysDoesThePersonStudyPage.answerStudyDays(c.TEXT_VALUE);
-            await pages.pafDoYouKnowWhereInTheUKThePersonStudiesPage.answerStudyLocationKnown(c.YES);
-            await pages.pafWhatIsTheNameOfCollegeOrUniversityPage.answerInstitutionName(c.TEXT_VALUE);
-            await pages.pafWhatIsTheInstitutionsAddressIfKnownPage.answerInstitutionAddress(c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE);
-            await pages.pafWhatIsTheInstitutionsContactDetailsIfKnownPage.answerInstitutionContactDetails(c.TELEPHONE, c.SAS_HOF_EMAIL, c.URL);
-            await pages.pafInstitutionOwnerPage.answerInstitutionOwnerKnowledge(c.YES, c.TEXT_VALUE);
-            await pages.pafDoesThePersonOwnACarOrOtherVehiclePage.answerPersonOwnsVehicle(c.YES);
-            await pages.pafPersonTransportVehicleTypePage.answerPersonVehicleType('Caravan');
-            await pages.pafWhatAreTheVehiclesDetailsPage.answerPersonVehicleDetails(c.TEXT_VALUE);
-            await pages.pafPleaseTellUsAnythingElseAboutThePersonYouAreReportingThatYouThinkWeShouldKnowPage.answerAdditionalPersonInformation(c.TEXT_VALUE);
-            await pages.pafDoYouWantToTellUsAboutAnotherPersonWhoIsInvolvedInTheSameCrimePage.answerAnotherPersonInvolved(c.YES);
-            await pages.pafAdditionalPersonNamePage.answerAdditionalPersonName(c.FIRST_NAME, c.LAST_NAME, c.NICKNAME);
-            await pages.pafAdditionalPersonDobPage.answerAdditionalPersonDateOfBirth(c.DOB);
-            await pages.pafAdditionalPersonAgePage.answerAdditionalPersonAge('55-64');
-            await pages.pafAdditionalPersonNationalityPage.answerAdditionalPersonNationality(c.NATIONALITY);
-            await pages.pafAdditionalPersonGenderPage.answerAdditionalPersonGender('Other');
-            await pages.pafAdditionalPersonIdPage.answerAdditionalPersonIdentification(c.TEXT_VALUE);
-            await pages.pafTheOrganisationPage.answerReportOrganisation(c.YES);
-            await pages.pafWhatIsTheCompanyBusinessOrEducationProviderIfKnownPage.answerOrganisationName(c.COMPANY_NAME);
-            await pages.pafWhatIsTheAddressOfTheCompanyBusinessOrEducationProviderIfKnownPage.answerOrganisationAddress(c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE);
-            await pages.pafEnterTheCompanyBusinessOrEducationProvidersContactDetailsIfKnownPage.answerOrganisationContactDetails(c.TELEPHONE, c.SAS_HOF_EMAIL, c.WEBSITE);
-            await pages.pafWhatIsTheTypeOfCompanyBusinessOrEducationProviderPage.answerOrganisationType(c.ORGANISATION_TYPE);
-            await pages.pafOrganisationCompanyOwnerPage.answerOrganisationOwnerKnowledge(c.YES);
-            await pages.pafPleaseTellUsAnythingElseAboutTheCompanyBusinessOrEducationProviderThatYouThinkWeShouldKnowPage.answerAdditionalOrganisationInformation(c.TEXT_VALUE);
-            await pages.pafDoYouWantToTellUsAboutAnotherCompanyBusinessOrEducationProviderThatIsInvolvedInTheSameCrimePage.answerAnotherOrganisationInvolved(c.YES, c.TEXT_VALUE);
-            await pages.pafOtherInformationPage.answerOtherInformation(c.TEXT_VALUE);
-            await pages.pafDoYouWantToReportAnotherCrimeByTheSamePersonOrBusinessPage.answerAnotherCrime(c.YES, c.TEXT_VALUE);
-            await pages.pafPleaseAttachAnyDocumentsWhichMayHelpUsInvestigateThisCrimePage.answerAttachments('None');
-            await pages.pafAboutYouPage.answerHowDidYouFindOutAboutTheCrime(c.TEXT_VALUE);
-            await pages.pafDoesAnyoneElseKnowAboutTheCrimePage.answerDoesAnyoneElseKnow(c.TEXT_VALUE);
-            await pages.pafHaveYouReportedTheCrimeBeforePage.answerHaveYouReportedBefore(c.TEXT_VALUE);
-            await pages.pafHowDoYouKnowThisPersonThesePeoplePage.answerHowDoYouKnowThePerson(c.TEXT_VALUE);
-            await pages.pafCanWeActOnThisInformationWithoutPuttingYouOrOthersAtRiskPage.answerCanActWithoutRisk(c.YES);
-            await pages.pafPleaseProvideYourDetailsPage.answerAboutYouDetails(c.FIRST_NAME, c.LAST_NAME);
-            await pages.pafWhatIsYourDateOfBirthPage.answerAboutYouDateOfBirth(c.DOB);
-            await pages.pafWhatIsYourNationalityPage.answerAboutYouNationality(c.NATIONALITY);
-            await pages.pafWhatIsYourGenderPage.answerAboutYouGender('Male');
-            await pages.pafCanWeContactYouIfRequiredToDiscussTheInformationYouHaveProvidedPage.answerAboutYouContactDetails(c.YES);
-            await pages.pafAreYouOver18Page.answerAboutYouOver18(c.YES, c.TELEPHONE, c.TEXT_VALUE);
+            await pages.pafWhatIsTheCrimeYouAreReportingPage.completeWhatIsTheCrimeYouAreReportingPage('Immigration Crime - Illegal workers, Lied on application, Other immigration crimes');
+            await pages.pafAreThereChildrenInvolvedAChildIsAnyoneUnder18YearsOfAgePage.completeAreThereChildrenInvolvedAChildIsAnyoneUnder18YearsOfAgePage("I don't know");
+            await pages.pafWhenIsTheCrimeHappeningPage.completeWhenIsTheCrimeHappeningPage('Not yet happened', c.TEXT_VALUE);
+            await pages.pafWhenWillTheCrimeHappenPage.completeWhenWillTheCrimeHappenPage('Date more than 24 hours in the future');
+            await pages.pafTellUsTheTimeAndDateTheCrimeWillHappenIfYouKnowThemPage.completeTellUsTheTimeAndDateTheCrimeWillHappenIfYouKnowThemPage(c.FUTURE_DATE, c.TIME_HOUR, c.TIME_MINUTE);
+            await pages.pafIfYouHaveAnyMoreInformationAboutWhenItIsHappeningPleaseTellUsHerePage.completeIfYouHaveAnyMoreInformationAboutWhenItIsHappeningPleaseTellUsHerePage(c.TEXT_VALUE);
+            await pages.pafDoesTheCrimeInvolveAnyVehiclesTransportOrTravelPage.completeDoesTheCrimeInvolveAnyVehiclesTransportOrTravelPage('Vehicle');
+            await pages.pafCrimeTransportVehicleTypePage.completeCrimeWhatIsTheVehicleTypePage('Van (other)');
+            await pages.pafWhatAreTheVehicleDetailsPage.completeWhatAreTheVehicleDetailsPage(c.TEXT_VALUE);
+            await pages.pafTellUsWhichOfTheFollowingTheCrimeInvolvesPage.completeTellUsWhichOfTheFollowingTheCrimeInvolvesPage('Freight or cargo', c.TEXT_VALUE);
+            await pages.pafDoYouKnowWhereTheCrimeTakesPlaceTookPlaceOrWillTakePlacePage.completeDoYouKnowWhereTheCrimeTakesPlaceTookPlaceOrWillTakePlacePage(c.YES, c.COUNTRY_UK, c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE, c.TELEPHONE);
+            await pages.pafDoYouWantToTellUsAboutAnotherLocationWhereTheCrimeIsTakingPlacePage.completeDoYouWantToTellUsAboutAnotherLocationWhereTheCrimeIsTakingPlacePage(c.YES, c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE, c.TELEPHONE, c.COUNTRY_UK);
+            await pages.pafThePersonPage.completeThePersonPage(c.YES);
+            await pages.pafPersonNamePage.completeWhatIsThePersonSNamePage(c.FIRST_NAME, c.LAST_NAME, c.NICKNAME);
+            await pages.pafPersonDobPage.completeWhatIsThePersonSDateOfBirthPage(c.DOB);
+            await pages.pafPersonAgePage.completeWhatIsThePersonSApproximateAgePage('25-34');
+            await pages.pafPersonNationalityPage.completeWhatIsThePersonNationalityPage(c.NATIONALITY);
+            await pages.pafWhatIsThePersonsPlaceOfBirthPage.completeWhatIsThePersonsPlaceOfBirthPage(c.COUNTRY);
+            await pages.pafPersonGenderPage.completeWhatIsThePersonGenderPage('Other');
+            await pages.pafPersonIdPage.completeWhatAreThePersonFormsOfIdentificationPage(c.TEXT_VALUE);
+            await pages.pafWhereIsThePersonNowPage.completeWhereIsThePersonNowPage('Outside the UK');
+            await pages.pafWhatIsThePersonsAddressOutsideUKPage.completeWhatIsThePersonsAddressOutsideUKPage(c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE, c.COUNTRY);
+            await pages.pafPersonWhatTypeOfAddressIsItOutsideUkPage.completeWhatTypeOfAddressIsItOutsideUkPage('Relative');
+            await pages.pafPersonContactDetailsOutsideUkPage.completeWhatIsThePersonContactDetailsIfKnownUkPage(c.TELEPHONE, c.SAS_HOF_EMAIL);
+            await pages.pafDoYouKnowIfThePersonHasAJobPage.completeDoYouKnowIfThePersonHasAJobPage(c.YES);
+            await pages.pafWhatTypeOfJobOrOccupationDoesThePersonHavePage.completeWhatTypeOfJobOrOccupationDoesThePersonHavePage(c.OCCUPATION);
+            await pages.pafWhatHoursOfTheDayDoesThePersonWorkPage.completeWhatHoursOfTheDayDoesThePersonWorkPage(c.HOURS_WORK);
+            await pages.pafWhatDaysDoesThePersonWorkPage.completeWhatDaysDoesThePersonWorkPage(c.DAY_WORK);
+            await pages.pafDoYouKnowWhereThePersonWorksPage.completeDoYouKnowWhereThePersonWorksPage(c.YES);
+            await pages.pafWhatIsTheNameOfTheCompanyThePersonWorksAtPage.completeWhatIsTheNameOfTheCompanyThePersonWorksAtPage(c.TEXT_VALUE);
+            await pages.pafWhatIsTheCompanysContactDetailsIfKnownPage.completeWhatIsTheCompanysContactDetailsIfKnownPage(c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE, c.TELEPHONE);
+            await pages.pafPersonOccupationCompanyOwnerPage.completeCompanyOwnerPersonPage(c.YES);
+            await pages.pafDoesThePersonStudyPage.completeDoesThePersonStudyPage(c.YES);
+            await pages.pafDoYouKnowTheCourseOrTheSubjectOfStudyPage.completeDoYouKnowTheCourseOrTheSubjectOfStudyPage(c.TEXT_VALUE);
+            await pages.pafDoesThePersonStudyInTheUKPage.completeDoesThePersonStudyInTheUKPage(c.YES);
+            await pages.pafWhatHoursOfTheDayDoesThePersonStudyPage.completeWhatHoursOfTheDayDoesThePersonStudyPage(c.HOURS_WORK);
+            await pages.pafWhatDaysDoesThePersonStudyPage.completeWhatDaysDoesThePersonStudyPage(c.DAY_WORK);
+            await pages.pafDoYouKnowWhereInTheUKThePersonStudiesPage.completeDoYouKnowWhereInTheUKThePersonStudiesPage(c.YES);
+            await pages.pafWhatIsTheNameOfCollegeOrUniversityPage.completeWhatIsTheNameOfCollegeOrUniversityPage(c.TEXT_VALUE);
+            await pages.pafWhatIsTheInstitutionsAddressIfKnownPage.completeWhatIsTheInstitutionsAddressIfKnownPage(c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE);
+            await pages.pafWhatIsTheInstitutionsContactDetailsIfKnownPage.completeWhatIsTheInstitutionsContactDetailsIfKnownPage(c.TELEPHONE, c.SAS_HOF_EMAIL, c.URL);
+            await pages.pafInstitutionOwnerPage.completeInstitutionOwnerPage(c.YES, c.TEXT_VALUE);
+            await pages.pafDoesThePersonOwnACarOrOtherVehiclePage.completeDoesThePersonOwnACarOrOtherVehiclePage(c.YES);
+            await pages.pafPersonTransportVehicleTypePage.completePersonWhatIsTheVehicleTypePage('Caravan');
+            await pages.pafWhatAreTheVehiclesDetailsPage.completeWhatAreTheVehiclesDetailsPage(c.TEXT_VALUE);
+            await pages.pafPleaseTellUsAnythingElseAboutThePersonYouAreReportingThatYouThinkWeShouldKnowPage.completePleaseTellUsAnythingElseAboutThePersonYouAreReportingThatYouThinkWeShouldKnowPage(c.TEXT_VALUE);
+            await pages.pafDoYouWantToTellUsAboutAnotherPersonWhoIsInvolvedInTheSameCrimePage.completeDoYouWantToTellUsAboutAnotherPersonWhoIsInvolvedInTheSameCrimePage(c.YES);
+            await pages.pafAdditionalPersonNamePage.completeWhatIsThePersonSNameAdditionalPage(c.FIRST_NAME, c.LAST_NAME, c.NICKNAME);
+            await pages.pafAdditionalPersonDobPage.completeWhatIsThePersonSDateOfBirthAdditionalPage(c.DOB);
+            await pages.pafAdditionalPersonAgePage.completeWhatIsThePersonSApproximateAgeAdditionalPage('55-64');
+            await pages.pafAdditionalPersonNationalityPage.completeWhatIsThePersonNationalityAdditionalPage(c.NATIONALITY);
+            await pages.pafAdditionalPersonGenderPage.completeWhatIsThePersonGenderAdditionalPage('Other');
+            await pages.pafAdditionalPersonIdPage.completeWhatAreThePersonFormsOfIdentificationAdditionalPage(c.TEXT_VALUE);
+            await pages.pafAdditionalPeoplePage.completeAdditionalPeoplePage();
+            await pages.pafTheOrganisationPage.completeTheOrganisationPage(c.YES);
+            await pages.pafWhatIsTheCompanyBusinessOrEducationProviderIfKnownPage.completeWhatIsTheCompanyBusinessOrEducationProviderIfKnownPage(c.COMPANY_NAME);
+            await pages.pafWhatIsTheAddressOfTheCompanyBusinessOrEducationProviderIfKnownPage.completeWhatIsTheAddressOfTheCompanyBusinessOrEducationProviderIfKnownPage(c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE);
+            await pages.pafEnterTheCompanyBusinessOrEducationProvidersContactDetailsIfKnownPage.completeEnterTheCompanyBusinessOrEducationProvidersContactDetailsIfKnownPage(c.TELEPHONE, c.SAS_HOF_EMAIL, c.WEBSITE);
+            await pages.pafWhatIsTheTypeOfCompanyBusinessOrEducationProviderPage.completeWhatIsTheTypeOfCompanyBusinessOrEducationProviderPage(c.ORGANISATION_TYPE);
+            await pages.pafOrganisationCompanyOwnerPage.completeCompanyOwnerOrganisationPage(c.YES);
+            await pages.pafPleaseTellUsAnythingElseAboutTheCompanyBusinessOrEducationProviderThatYouThinkWeShouldKnowPage.completePleaseTellUsAnythingElseAboutTheCompanyBusinessOrEducationProviderThatYouThinkWeShouldKnowPage(c.TEXT_VALUE);
+            await pages.pafDoYouWantToTellUsAboutAnotherCompanyBusinessOrEducationProviderThatIsInvolvedInTheSameCrimePage.completeDoYouWantToTellUsAboutAnotherCompanyBusinessOrEducationProviderThatIsInvolvedInTheSameCrimePage(c.YES, c.TEXT_VALUE);
+            await pages.pafOtherInformationPage.completeOtherInformationPage(c.TEXT_VALUE);
+            await pages.pafDoYouWantToReportAnotherCrimeByTheSamePersonOrBusinessPage.completeDoYouWantToReportAnotherCrimeByTheSamePersonOrBusinessPage(c.YES, c.TEXT_VALUE);
+            await pages.pafPleaseAttachAnyDocumentsWhichMayHelpUsInvestigateThisCrimePage.completePleaseAttachAnyDocumentsWhichMayHelpUsInvestigateThisCrimePage('None');
+            await pages.pafAboutYouPage.completeAboutYouPage(c.TEXT_VALUE);
+            await pages.pafDoesAnyoneElseKnowAboutTheCrimePage.completeDoesAnyoneElseKnowAboutTheCrimePage(c.TEXT_VALUE);
+            await pages.pafHaveYouReportedTheCrimeBeforePage.completeHaveYouReportedTheCrimeBeforePage(c.TEXT_VALUE);
+            await pages.pafHowDoYouKnowThisPersonThesePeoplePage.completeHowDoYouKnowThisPersonThesePeoplePage(c.TEXT_VALUE);
+            await pages.pafCanWeActOnThisInformationWithoutPuttingYouOrOthersAtRiskPage.completeCanWeActOnThisInformationWithoutPuttingYouOrOthersAtRiskPage(c.YES);
+            await pages.pafPleaseProvideYourDetailsPage.completePleaseProvideYourDetailsPage(c.FIRST_NAME, c.LAST_NAME);
+            await pages.pafWhatIsYourDateOfBirthPage.completeWhatIsYourDateOfBirthPage(c.DOB);
+            await pages.pafWhatIsYourNationalityPage.completeWhatIsYourNationalityPage(c.NATIONALITY);
+            await pages.pafWhatIsYourGenderPage.completeWhatIsYourGenderPage('Male');
+            await pages.pafCanWeContactYouIfRequiredToDiscussTheInformationYouHaveProvidedPage.completeCanWeContactYouIfRequiredToDiscussTheInformationYouHaveProvidedPage(c.YES);
+            await pages.pafAreYouOver18Page.completeAreYouOver18Page(c.YES, c.TELEPHONE, c.TEXT_VALUE);
             break;
         default:
             throw new Error(`Unknown PAF scenario description: ${testScenarios}`);
@@ -309,11 +312,117 @@ When('I fill out my answers for the Public Allegations Form journey pertaining t
     await pages.pafDeclarationPage.submitApplication();
 });
 
-Then('I am navigated to {string} page', async ({ pages }, expectedPageHeaderText: string) => {
-  const actualPageHeaderTextLocator = pages.pafDeclarationPage.headerText;
-  await expect(actualPageHeaderTextLocator).toHaveText(expectedPageHeaderText);
+When('I complete the Public Allegations form to Additional People page', async ({ pages }) => {
+    await pages.pafReportAnImmigrationOrCustomsCrimePublicAllegationsFormPage.completepafReportAnImmigrationOrCustomsCrimePublicAllegationsFormPage();
+    await pages.pafWhatIsTheCrimeYouAreReportingPage.completeWhatIsTheCrimeYouAreReportingPage('Immigration all');
+    await pages.pafAreThereChildrenInvolvedAChildIsAnyoneUnder18YearsOfAgePage.completeAreThereChildrenInvolvedAChildIsAnyoneUnder18YearsOfAgePage(c.YES);
+    await pages.pafWhenIsTheCrimeHappeningPage.completeWhenIsTheCrimeHappeningPage('Already happened', c.TEXT_VALUE);
+    await pages.pafDoesTheCrimeInvolveAnyVehiclesTransportOrTravelPage.completeDoesTheCrimeInvolveAnyVehiclesTransportOrTravelPage('All');
+    await pages.pafCrimeTransportVehicleTypePage.completeCrimeWhatIsTheVehicleTypePage('Coach');
+    await pages.pafWhatAreTheVehicleDetailsPage.completeWhatAreTheVehicleDetailsPage(c.TEXT_VALUE);
+    await pages.pafWhatIsTheBoatTypePage.completeWhatIsTheBoatTypePage('Containership');
+    await pages.pafWhatAreTheBoatDetailsPage.completeWhatAreTheBoatDetailsPage(c.TEXT_VALUE, c.COUNTRY, c.DEPARTURE_TIME, c.ARRIVAL_TIME);
+    await pages.pafWhatAreTheTrainDetailsPage.completeWhatAreTheTrainDetailsPage(c.TRAIN_COMPANY, c.COUNTRY, c.TEXT_VALUE, c.DEPARTURE_TIME, c.ARRIVAL_TIME);
+    await pages.pafWhatAreTheAeroplaneDetailsPage.completeWhatAreTheAeroplaneDetailsPage(c.AIRLINE, c.FLIGHT_NUMBER, c.COUNTRY, c.TEXT_VALUE, c.DEPARTURE_TIME, c.ARRIVAL_TIME);
+    await pages.pafTellUsWhichOfTheFollowingTheCrimeInvolvesPage.completeTellUsWhichOfTheFollowingTheCrimeInvolvesPage('Freight or cargo', c.TEXT_VALUE);
+    await pages.pafDoYouKnowWhereTheCrimeTakesPlaceTookPlaceOrWillTakePlacePage.completeDoYouKnowWhereTheCrimeTakesPlaceTookPlaceOrWillTakePlacePage(c.YES, c.COUNTRY_UK, c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE, c.TELEPHONE);
+    await pages.pafDoYouWantToTellUsAboutAnotherLocationWhereTheCrimeIsTakingPlacePage.completeDoYouWantToTellUsAboutAnotherLocationWhereTheCrimeIsTakingPlacePage(c.YES, c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE, c.TELEPHONE, c.COUNTRY_UK);
+    await pages.pafThePersonPage.completeThePersonPage(c.YES);
+    await pages.pafPersonNamePage.completeWhatIsThePersonSNamePage(c.FIRST_NAME, c.LAST_NAME, c.NICKNAME);
+    await pages.pafPersonDobPage.completeWhatIsThePersonSDateOfBirthPage(c.DOB);
+    await pages.pafPersonAgePage.completeWhatIsThePersonSApproximateAgePage('35-44');
+    await pages.pafPersonNationalityPage.completeWhatIsThePersonNationalityPage(c.NATIONALITY);
+    await pages.pafWhatIsThePersonsPlaceOfBirthPage.completeWhatIsThePersonsPlaceOfBirthPage(c.COUNTRY);
+    await pages.pafPersonGenderPage.completeWhatIsThePersonGenderPage('Female');
+    await pages.pafPersonIdPage.completeWhatAreThePersonFormsOfIdentificationPage(c.TEXT_VALUE);
+    await pages.pafWhereIsThePersonNowPage.completeWhereIsThePersonNowPage('In the UK');
+    await pages.pafWhatIsThePersonsAddressUKPage.completeWhatIsThePersonsAddressUKPage(c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE);
+    await pages.pafPersonWhatTypeOfAddressIsItPage.completeWhatTypeOfAddressIsItPage('Home address');
+    await pages.pafPersonContactDetailsPage.completeWhatIsThePersonContactDetailsIfKnownPage(c.TELEPHONE, c.SAS_HOF_EMAIL);
+    await pages.pafDoYouKnowIfThePersonHasAJobPage.completeDoYouKnowIfThePersonHasAJobPage(c.YES);
+    await pages.pafWhatTypeOfJobOrOccupationDoesThePersonHavePage.completeWhatTypeOfJobOrOccupationDoesThePersonHavePage(c.OCCUPATION);
+    await pages.pafWhatHoursOfTheDayDoesThePersonWorkPage.completeWhatHoursOfTheDayDoesThePersonWorkPage(c.HOURS_WORK);
+    await pages.pafWhatDaysDoesThePersonWorkPage.completeWhatDaysDoesThePersonWorkPage(c.DAY_WORK);
+    await pages.pafDoYouKnowWhereThePersonWorksPage.completeDoYouKnowWhereThePersonWorksPage(c.YES);
+    await pages.pafWhatIsTheNameOfTheCompanyThePersonWorksAtPage.completeWhatIsTheNameOfTheCompanyThePersonWorksAtPage(c.TEXT_VALUE);
+    await pages.pafWhatIsTheCompanysContactDetailsIfKnownPage.completeWhatIsTheCompanysContactDetailsIfKnownPage(c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE, c.TELEPHONE);
+    await pages.pafPersonOccupationCompanyOwnerPage.completeCompanyOwnerPersonPage(c.YES);
+    await pages.pafDoesThePersonStudyPage.completeDoesThePersonStudyPage(c.YES);
+    await pages.pafDoYouKnowTheCourseOrTheSubjectOfStudyPage.completeDoYouKnowTheCourseOrTheSubjectOfStudyPage(c.TEXT_VALUE);
+    await pages.pafDoesThePersonStudyInTheUKPage.completeDoesThePersonStudyInTheUKPage(c.YES);
+    await pages.pafWhatHoursOfTheDayDoesThePersonStudyPage.completeWhatHoursOfTheDayDoesThePersonStudyPage(c.HOURS_WORK);
+    await pages.pafWhatDaysDoesThePersonStudyPage.completeWhatDaysDoesThePersonStudyPage(c.DAY_WORK);
+    await pages.pafDoYouKnowWhereInTheUKThePersonStudiesPage.completeDoYouKnowWhereInTheUKThePersonStudiesPage(c.YES);
+    await pages.pafWhatIsTheNameOfCollegeOrUniversityPage.completeWhatIsTheNameOfCollegeOrUniversityPage(c.TEXT_VALUE);
+    await pages.pafWhatIsTheInstitutionsAddressIfKnownPage.completeWhatIsTheInstitutionsAddressIfKnownPage(c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE);
+    await pages.pafWhatIsTheInstitutionsContactDetailsIfKnownPage.completeWhatIsTheInstitutionsContactDetailsIfKnownPage(c.TELEPHONE, c.SAS_HOF_EMAIL, c.URL);
+    await pages.pafInstitutionOwnerPage.completeInstitutionOwnerPage(c.YES, c.TEXT_VALUE);
+    await pages.pafDoesThePersonOwnACarOrOtherVehiclePage.completeDoesThePersonOwnACarOrOtherVehiclePage(c.YES);
+    await pages.pafPersonTransportVehicleTypePage.completePersonWhatIsTheVehicleTypePage('Motorbike');
+    await pages.pafWhatAreTheVehiclesDetailsPage.completeWhatAreTheVehiclesDetailsPage(c.TEXT_VALUE);
+    await pages.pafPleaseTellUsAnythingElseAboutThePersonYouAreReportingThatYouThinkWeShouldKnowPage.completePleaseTellUsAnythingElseAboutThePersonYouAreReportingThatYouThinkWeShouldKnowPage(c.TEXT_VALUE);
+    await pages.pafDoYouWantToTellUsAboutAnotherPersonWhoIsInvolvedInTheSameCrimePage.completeDoYouWantToTellUsAboutAnotherPersonWhoIsInvolvedInTheSameCrimePage(c.YES);
+    await pages.pafAdditionalPersonNamePage.completeWhatIsThePersonSNameAdditionalPage(c.FIRST_NAME, c.LAST_NAME, c.NICKNAME);
+    await pages.pafAdditionalPersonDobPage.completeWhatIsThePersonSDateOfBirthAdditionalPage(c.DOB);
+    await pages.pafAdditionalPersonAgePage.completeWhatIsThePersonSApproximateAgeAdditionalPage('45-54');
+    await pages.pafAdditionalPersonNationalityPage.completeWhatIsThePersonNationalityAdditionalPage(c.NATIONALITY);
+    await pages.pafAdditionalPersonGenderPage.completeWhatIsThePersonGenderAdditionalPage('Female');
+    await pages.pafAdditionalPersonIdPage.completeWhatAreThePersonFormsOfIdentificationAdditionalPage(c.TEXT_VALUE);
+    // await pages.pafAdditionalPeoplePage.completeAdditionalPeoplePage();
 });
 
+Then('link text {string} is displayed and is associated to url {string}', async ({ pages }, linkText: string, expectedUrl: string) => {
+    const isVisible = await pages.pafReportAnImmigrationOrCustomsCrimePublicAllegationsFormPage.linkTextIsDisplayed(linkText);
+    const actualUrl = await pages.pafReportAnImmigrationOrCustomsCrimePublicAllegationsFormPage.getUrlForLinkText(linkText);
+    expect(isVisible).toBe(true);
+    expect(actualUrl).toMatch(expectedUrl);
+});
+
+Then('I am navigated to {string} page', async ({ pages }, expectedPageHeaderText: string) => {
+    const actualPageHeaderTextLocator = pages.pafDeclarationPage.headerText;
+    await expect(actualPageHeaderTextLocator).toHaveText(expectedPageHeaderText);
+});
+
+Then('I should see {string}, {string} options for the additional people page', async ({ pages }, changeLink: string, deleteLink: string) => {
+    const changeOption = await pages.pafAdditionalPeoplePage.linkTextIsDisplayed(changeLink);
+    const deleteOption = await pages.pafAdditionalPeoplePage.linkTextIsDisplayed(deleteLink);
+    expect(changeOption).toBe(true);
+    expect(deleteOption).toBe(true);
+});
+
+Then('I should see the {string} button for adding additional person\'s details', async ({ pages }, addAnotherPerson: string) => {
+    const isVisible = await pages.pafAdditionalPeoplePage.linkTextIsDisplayed(addAnotherPerson);
+    expect(isVisible).toBe(true);
+});
+
+
+Then('I should see {string} on the Additional People page', async ({ pages }, expectedHeaderText: string) => {
+    let headerText: string;
+    switch (expectedHeaderText) {
+        case 'Person 1':
+            headerText = await pages.pafAdditionalPeoplePage.getTableHeaderText(0);
+            break;
+        case 'Person 2':
+            headerText = await pages.pafAdditionalPeoplePage.getTableHeaderText(1);
+            break;
+        default:
+            throw new Error(`Unknown person: ${expectedHeaderText}`);
+    }
+    expect(headerText).toEqual(expectedHeaderText);
+});
+
+When('I choose to add another person by selecting the Add another person link', async ({ pages }) => {
+    await pages.pafAdditionalPeoplePage.selectAddtionalPerson();
+});
+
+When('I complete the add another person process by filling out all required pages', async ({ pages }) => {
+    await pages.pafAdditionalPersonNamePage.completeWhatIsThePersonSNameAdditionalPage(c.FIRST_NAME, c.LAST_NAME, c.NICKNAME);
+    await pages.pafAdditionalPersonDobPage.completeWhatIsThePersonSDateOfBirthAdditionalPage(c.DOB);
+    await pages.pafAdditionalPersonAgePage.completeWhatIsThePersonSApproximateAgeAdditionalPage('45-54');
+    await pages.pafAdditionalPersonNationalityPage.completeWhatIsThePersonNationalityAdditionalPage(c.NATIONALITY);
+    await pages.pafAdditionalPersonGenderPage.completeWhatIsThePersonGenderAdditionalPage('Female');
+    await pages.pafAdditionalPersonIdPage.completeWhatAreThePersonFormsOfIdentificationAdditionalPage(c.TEXT_VALUE);
+});
 
 /// ********************************************************  Start of Accessibility ********************************************************
 
@@ -325,242 +434,245 @@ When('I choose to complete {string} page', async ({ pages, page }, pageName: str
     const addPersonPath = page.url().includes('/add-person');
     switch (pageName) {
         case 'Report an immigration or customs crime':
-            await pages.pafReportAnImmigrationOrCustomsCrimePublicAllegationsFormPage.start();
+            await pages.pafReportAnImmigrationOrCustomsCrimePublicAllegationsFormPage.completepafReportAnImmigrationOrCustomsCrimePublicAllegationsFormPage();
             break;
         case 'What is the crime you are reporting?':
-            await pages.pafWhatIsTheCrimeYouAreReportingPage.answerCrimeType('Immigration all');
+            await pages.pafWhatIsTheCrimeYouAreReportingPage.completeWhatIsTheCrimeYouAreReportingPage('Immigration all');
             break;
         case 'Are there children involved? (A child is anyone under 18 years of age)':
-            await pages.pafAreThereChildrenInvolvedAChildIsAnyoneUnder18YearsOfAgePage.answerChildrenInvolved(c.YES);
+            await pages.pafAreThereChildrenInvolvedAChildIsAnyoneUnder18YearsOfAgePage.completeAreThereChildrenInvolvedAChildIsAnyoneUnder18YearsOfAgePage(c.YES);
             break;
         case 'When is the crime happening?':
-            await pages.pafWhenIsTheCrimeHappeningPage.answerWhenCrimeHappens('Already happened', c.TEXT_VALUE);
+            await pages.pafWhenIsTheCrimeHappeningPage.completeWhenIsTheCrimeHappeningPage('Already happened', c.TEXT_VALUE);
             break;
         case 'Does the crime involve any vehicles, transport or travel?':
-            await pages.pafDoesTheCrimeInvolveAnyVehiclesTransportOrTravelPage.answerTransportInvolvement('All');
+            await pages.pafDoesTheCrimeInvolveAnyVehiclesTransportOrTravelPage.completeDoesTheCrimeInvolveAnyVehiclesTransportOrTravelPage('All');
             break;
         case 'What is the vehicle type?':
             if (page.url().includes('/crime-transport-vehicle-type')) {
-                await pages.pafCrimeTransportVehicleTypePage.answerVehicleType('Coach');
+                await pages.pafCrimeTransportVehicleTypePage.completeCrimeWhatIsTheVehicleTypePage('Coach');
             } else {
-                await pages.pafPersonTransportVehicleTypePage.answerPersonVehicleType('Motorbike');
+                await pages.pafPersonTransportVehicleTypePage.completePersonWhatIsTheVehicleTypePage('Motorbike');
             }
             break;
         case 'What are the vehicle details?':
-            await pages.pafWhatAreTheVehicleDetailsPage.answerVehicleDetails(c.TEXT_VALUE);
+            await pages.pafWhatAreTheVehicleDetailsPage.completeWhatAreTheVehicleDetailsPage(c.TEXT_VALUE);
             break;
         case 'What is the boat type?':
-            await pages.pafWhatIsTheBoatTypePage.answerBoatType('Containership');
+            await pages.pafWhatIsTheBoatTypePage.completeWhatIsTheBoatTypePage('Containership');
             break;
         case 'What are the boat details?':
-            await pages.pafWhatAreTheBoatDetailsPage.answerBoatDetails(c.TEXT_VALUE, c.COUNTRY, c.DEPARTURE_TIME, c.ARRIVAL_TIME);
+            await pages.pafWhatAreTheBoatDetailsPage.completeWhatAreTheBoatDetailsPage(c.TEXT_VALUE, c.COUNTRY, c.DEPARTURE_TIME, c.ARRIVAL_TIME);
             break;
         case 'What are the train details?':
-            await pages.pafWhatAreTheTrainDetailsPage.answerTrainDetails(c.TRAIN_COMPANY, c.COUNTRY, c.TEXT_VALUE, c.DEPARTURE_TIME, c.ARRIVAL_TIME);
+            await pages.pafWhatAreTheTrainDetailsPage.completeWhatAreTheTrainDetailsPage(c.TRAIN_COMPANY, c.COUNTRY, c.TEXT_VALUE, c.DEPARTURE_TIME, c.ARRIVAL_TIME);
             break;
         case 'What are the aeroplane details?':
-            await pages.pafWhatAreTheAeroplaneDetailsPage.answerAeroplaneDetails(c.AIRLINE, c.FLIGHT_NUMBER, c.COUNTRY, c.TEXT_VALUE, c.DEPARTURE_TIME, c.ARRIVAL_TIME);
+            await pages.pafWhatAreTheAeroplaneDetailsPage.completeWhatAreTheAeroplaneDetailsPage(c.AIRLINE, c.FLIGHT_NUMBER, c.COUNTRY, c.TEXT_VALUE, c.DEPARTURE_TIME, c.ARRIVAL_TIME);
             break;
         case 'Tell us which of the following the crime involves:':
-            await pages.pafTellUsWhichOfTheFollowingTheCrimeInvolvesPage.answerDeliveryInvolvement('Freight or cargo');
+            await pages.pafTellUsWhichOfTheFollowingTheCrimeInvolvesPage.completeTellUsWhichOfTheFollowingTheCrimeInvolvesPage('Freight or cargo', c.TEXT_VALUE);
             break;
         case 'Do you know where the crime takes place, took place or will take place?':
-            await pages.pafDoYouKnowWhereTheCrimeTakesPlaceTookPlaceOrWillTakePlacePage.answerCrimeLocation(c.YES, c.COUNTRY_UK, c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE, c.TELEPHONE);
+            await pages.pafDoYouKnowWhereTheCrimeTakesPlaceTookPlaceOrWillTakePlacePage.completeDoYouKnowWhereTheCrimeTakesPlaceTookPlaceOrWillTakePlacePage(c.YES, c.COUNTRY_UK, c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE, c.TELEPHONE);
             break;
         case 'Do you want to tell us about another location where the crime is taking place?':
-            await pages.pafDoYouWantToTellUsAboutAnotherLocationWhereTheCrimeIsTakingPlacePage.answerAnotherCrimeLocation(c.YES, c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE, c.TELEPHONE, c.COUNTRY_UK);
+            await pages.pafDoYouWantToTellUsAboutAnotherLocationWhereTheCrimeIsTakingPlacePage.completeDoYouWantToTellUsAboutAnotherLocationWhereTheCrimeIsTakingPlacePage(c.YES, c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE, c.TELEPHONE, c.COUNTRY_UK);
             break;
         case 'The Person':
-            await pages.pafThePersonPage.answerReportIndividual(c.YES);
+            await pages.pafThePersonPage.completeThePersonPage(c.YES);
             break;
         case "What is the person's name?":
             if (addPersonPath) {
-                await pages.pafAdditionalPersonNamePage.answerAdditionalPersonName(c.FIRST_NAME, c.LAST_NAME, c.NICKNAME);
+                await pages.pafAdditionalPersonNamePage.completeWhatIsThePersonSNameAdditionalPage(c.FIRST_NAME, c.LAST_NAME, c.NICKNAME);
             } else {
-                await pages.pafPersonNamePage.answerPersonName(c.FIRST_NAME, c.LAST_NAME, c.NICKNAME);
+                await pages.pafPersonNamePage.completeWhatIsThePersonSNamePage(c.FIRST_NAME, c.LAST_NAME, c.NICKNAME);
             }
             break;
         case "What is the person's date of birth?":
             if (addPersonPath) {
-                await pages.pafAdditionalPersonDobPage.answerAdditionalPersonDateOfBirth(c.DOB);
+                await pages.pafAdditionalPersonDobPage.completeWhatIsThePersonSDateOfBirthAdditionalPage(c.DOB);
             } else {
-                await pages.pafPersonDobPage.answerPersonDateOfBirth(c.DOB);
+                await pages.pafPersonDobPage.completeWhatIsThePersonSDateOfBirthPage(c.DOB);
             }
             break;
         case "What is the person's approximate age?":
             if (addPersonPath) {
-                await pages.pafAdditionalPersonAgePage.answerAdditionalPersonAge('45-54');
+                await pages.pafAdditionalPersonAgePage.completeWhatIsThePersonSApproximateAgeAdditionalPage('45-54');
             } else {
-                await pages.pafPersonAgePage.answerPersonAge('35-44');
+                await pages.pafPersonAgePage.completeWhatIsThePersonSApproximateAgePage('35-44');
             }
             break;
         case "What is the person's nationality?":
             if (addPersonPath) {
-                await pages.pafAdditionalPersonNationalityPage.answerAdditionalPersonNationality(c.NATIONALITY);
+                await pages.pafAdditionalPersonNationalityPage.completeWhatIsThePersonNationalityAdditionalPage(c.NATIONALITY);
             } else {
-                await pages.pafPersonNationalityPage.answerPersonNationality(c.NATIONALITY);
+                await pages.pafPersonNationalityPage.completeWhatIsThePersonNationalityPage(c.NATIONALITY);
             }
             break;
         case "What is the person's place of birth?":
-            await pages.pafWhatIsThePersonsPlaceOfBirthPage.answerPersonPlaceOfBirth(c.COUNTRY);
+            await pages.pafWhatIsThePersonsPlaceOfBirthPage.completeWhatIsThePersonsPlaceOfBirthPage(c.COUNTRY);
             break;
         case "What is the person's gender?":
             if (addPersonPath) {
-                await pages.pafAdditionalPersonGenderPage.answerAdditionalPersonGender('Female');
+                await pages.pafAdditionalPersonGenderPage.completeWhatIsThePersonGenderAdditionalPage('Female');
             } else {
-                await pages.pafPersonGenderPage.answerPersonGender('Female');
+                await pages.pafPersonGenderPage.completeWhatIsThePersonGenderPage('Female');
             }
             break;
         case "What are the person's forms of identification?":
             if (addPersonPath) {
-                await pages.pafAdditionalPersonIdPage.answerAdditionalPersonIdentification(c.TEXT_VALUE);
+                await pages.pafAdditionalPersonIdPage.completeWhatAreThePersonFormsOfIdentificationAdditionalPage(c.TEXT_VALUE);
             } else {
-                await pages.pafPersonIdPage.answerPersonIdentification(c.TEXT_VALUE);
+                await pages.pafPersonIdPage.completeWhatAreThePersonFormsOfIdentificationPage(c.TEXT_VALUE);
             }
             break;
+        case 'Additional People':
+            await pages.pafAdditionalPeoplePage.completeAdditionalPeoplePage();
+            break;
         case 'Where is the person now?':
-            await pages.pafWhereIsThePersonNowPage.answerPersonCurrentLocation('In the UK');
+            await pages.pafWhereIsThePersonNowPage.completeWhereIsThePersonNowPage('In the UK');
             break;
         case "What is the person's address (UK)?":
-            await pages.pafWhatIsThePersonsAddressUKPage.answerPersonAddressUk(c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE);
+            await pages.pafWhatIsThePersonsAddressUKPage.completeWhatIsThePersonsAddressUKPage(c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE);
             break;
         case 'What type of address is it?':
-            await pages.pafPersonWhatTypeOfAddressIsItPage.answerPersonAddressType('Home address');
+            await pages.pafPersonWhatTypeOfAddressIsItPage.completeWhatTypeOfAddressIsItPage('Home address');
             break;
         case "What is the person's contact details (if known)":
-            await pages.pafPersonContactDetailsPage.answerPersonContactDetails(c.TELEPHONE, c.SAS_HOF_EMAIL);
+            await pages.pafPersonContactDetailsPage.completeWhatIsThePersonContactDetailsIfKnownPage(c.TELEPHONE, c.SAS_HOF_EMAIL);
             break;
         case 'Do you know if the person has a job?':
-            await pages.pafDoYouKnowIfThePersonHasAJobPage.answerJobStatus(c.YES);
+            await pages.pafDoYouKnowIfThePersonHasAJobPage.completeDoYouKnowIfThePersonHasAJobPage(c.YES);
             break;
         case 'What type of job or occupation does the person have?':
-            await pages.pafWhatTypeOfJobOrOccupationDoesThePersonHavePage.answerOccupationType(c.OCCUPATION);
+            await pages.pafWhatTypeOfJobOrOccupationDoesThePersonHavePage.completeWhatTypeOfJobOrOccupationDoesThePersonHavePage(c.OCCUPATION);
             break;
         case 'What hours of the day does the person work?':
-            await pages.pafWhatHoursOfTheDayDoesThePersonWorkPage.answerWorkHours(c.TEXT_VALUE);
+            await pages.pafWhatHoursOfTheDayDoesThePersonWorkPage.completeWhatHoursOfTheDayDoesThePersonWorkPage(c.HOURS_WORK);
             break;
         case 'What days does the person work?':
-            await pages.pafWhatDaysDoesThePersonWorkPage.answerWorkDays(c.TEXT_VALUE);
+            await pages.pafWhatDaysDoesThePersonWorkPage.completeWhatDaysDoesThePersonWorkPage(c.DAY_WORK);
             break;
         case 'Do you know where the person works?':
-            await pages.pafDoYouKnowWhereThePersonWorksPage.answerWorkLocationKnown(c.YES);
+            await pages.pafDoYouKnowWhereThePersonWorksPage.completeDoYouKnowWhereThePersonWorksPage(c.YES);
             break;
         case 'What is the name of the company the person works at?':
-            await pages.pafWhatIsTheNameOfTheCompanyThePersonWorksAtPage.answerEmployerCompanyName(c.TEXT_VALUE);
+            await pages.pafWhatIsTheNameOfTheCompanyThePersonWorksAtPage.completeWhatIsTheNameOfTheCompanyThePersonWorksAtPage(c.TEXT_VALUE);
             break;
         case "What is the company's contact details (if known)?":
-            await pages.pafWhatIsTheCompanysContactDetailsIfKnownPage.answerEmployerCompanyContactDetails(c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE, c.TELEPHONE);
+            await pages.pafWhatIsTheCompanysContactDetailsIfKnownPage.completeWhatIsTheCompanysContactDetailsIfKnownPage(c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE, c.TELEPHONE);
             break;
         case 'Company Owner':
-            await pages.pafPersonOccupationCompanyOwnerPage.answerCompanyOwnerKnowledge(c.YES);
+            await pages.pafPersonOccupationCompanyOwnerPage.completeCompanyOwnerPersonPage(c.YES);
             break;
         case 'Does the person study?':
-            await pages.pafDoesThePersonStudyPage.answerStudyStatus(c.YES);
+            await pages.pafDoesThePersonStudyPage.completeDoesThePersonStudyPage(c.YES);
             break;
         case 'Do you know the course or the subject of study?':
-            await pages.pafDoYouKnowTheCourseOrTheSubjectOfStudyPage.answerStudySubject(c.TEXT_VALUE);
+            await pages.pafDoYouKnowTheCourseOrTheSubjectOfStudyPage.completeDoYouKnowTheCourseOrTheSubjectOfStudyPage(c.TEXT_VALUE);
             break;
         case 'Does the person study in the UK?':
-            await pages.pafDoesThePersonStudyInTheUKPage.answerStudyInUk(c.YES);
+            await pages.pafDoesThePersonStudyInTheUKPage.completeDoesThePersonStudyInTheUKPage(c.YES);
             break;
         case 'What hours of the day does the person study?':
-            await pages.pafWhatHoursOfTheDayDoesThePersonStudyPage.answerStudyHours(c.TEXT_VALUE);
+            await pages.pafWhatHoursOfTheDayDoesThePersonStudyPage.completeWhatHoursOfTheDayDoesThePersonStudyPage(c.HOURS_WORK);
             break;
         case 'What days does the person study?':
-            await pages.pafWhatDaysDoesThePersonStudyPage.answerStudyDays(c.TEXT_VALUE);
+            await pages.pafWhatDaysDoesThePersonStudyPage.completeWhatDaysDoesThePersonStudyPage(c.DAY_WORK);
             break;
         case 'Do you know where in the UK the person studies?':
-            await pages.pafDoYouKnowWhereInTheUKThePersonStudiesPage.answerStudyLocationKnown(c.YES);
+            await pages.pafDoYouKnowWhereInTheUKThePersonStudiesPage.completeDoYouKnowWhereInTheUKThePersonStudiesPage(c.YES);
             break;
         case 'What is the name of college or university?':
-            await pages.pafWhatIsTheNameOfCollegeOrUniversityPage.answerInstitutionName(c.TEXT_VALUE);
+            await pages.pafWhatIsTheNameOfCollegeOrUniversityPage.completeWhatIsTheNameOfCollegeOrUniversityPage(c.TEXT_VALUE);
             break;
         case "What is the institution's address (if known)?":
-            await pages.pafWhatIsTheInstitutionsAddressIfKnownPage.answerInstitutionAddress(c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE,);
+            await pages.pafWhatIsTheInstitutionsAddressIfKnownPage.completeWhatIsTheInstitutionsAddressIfKnownPage(c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE,);
             break;
         case "What is the institution's contact details (if known)?":
-            await pages.pafWhatIsTheInstitutionsContactDetailsIfKnownPage.answerInstitutionContactDetails(c.TELEPHONE, c.SAS_HOF_EMAIL, c.URL);
+            await pages.pafWhatIsTheInstitutionsContactDetailsIfKnownPage.completeWhatIsTheInstitutionsContactDetailsIfKnownPage(c.TELEPHONE, c.SAS_HOF_EMAIL, c.URL);
             break;
         case 'Institution Owner':
-            await pages.pafInstitutionOwnerPage.answerInstitutionOwnerKnowledge(c.YES, c.TEXT_VALUE);
+            await pages.pafInstitutionOwnerPage.completeInstitutionOwnerPage(c.YES, c.TEXT_VALUE);
             break;
         case 'Does the person own a car or other vehicle?':
-            await pages.pafDoesThePersonOwnACarOrOtherVehiclePage.answerPersonOwnsVehicle(c.YES);
+            await pages.pafDoesThePersonOwnACarOrOtherVehiclePage.completeDoesThePersonOwnACarOrOtherVehiclePage(c.YES);
             break;
         case "What are the vehicle's details?":
-            await pages.pafWhatAreTheVehiclesDetailsPage.answerPersonVehicleDetails(c.TEXT_VALUE);
+            await pages.pafWhatAreTheVehiclesDetailsPage.completeWhatAreTheVehiclesDetailsPage(c.TEXT_VALUE);
             break;
         case 'Please tell us anything else about the person you are reporting that you think we should know':
-            await pages.pafPleaseTellUsAnythingElseAboutThePersonYouAreReportingThatYouThinkWeShouldKnowPage.answerAdditionalPersonInformation(c.TEXT_VALUE);
+            await pages.pafPleaseTellUsAnythingElseAboutThePersonYouAreReportingThatYouThinkWeShouldKnowPage.completePleaseTellUsAnythingElseAboutThePersonYouAreReportingThatYouThinkWeShouldKnowPage(c.TEXT_VALUE);
             break;
         case 'Do you want to tell us about another person who is involved in the same crime?':
-            await pages.pafDoYouWantToTellUsAboutAnotherPersonWhoIsInvolvedInTheSameCrimePage.answerAnotherPersonInvolved(c.YES);
+            await pages.pafDoYouWantToTellUsAboutAnotherPersonWhoIsInvolvedInTheSameCrimePage.completeDoYouWantToTellUsAboutAnotherPersonWhoIsInvolvedInTheSameCrimePage(c.YES);
             break;
         case 'The Organisation':
-            await pages.pafTheOrganisationPage.answerReportOrganisation(c.YES);
+            await pages.pafTheOrganisationPage.completeTheOrganisationPage(c.YES);
             break;
         case 'What is the company, business or education provider (if known)?':
-            await pages.pafWhatIsTheCompanyBusinessOrEducationProviderIfKnownPage.answerOrganisationName(c.COMPANY_NAME);
+            await pages.pafWhatIsTheCompanyBusinessOrEducationProviderIfKnownPage.completeWhatIsTheCompanyBusinessOrEducationProviderIfKnownPage(c.COMPANY_NAME);
             break;
         case 'What is the address of the company, business or education provider (if known)?':
-            await pages.pafWhatIsTheAddressOfTheCompanyBusinessOrEducationProviderIfKnownPage.answerOrganisationAddress(c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE);
+            await pages.pafWhatIsTheAddressOfTheCompanyBusinessOrEducationProviderIfKnownPage.completeWhatIsTheAddressOfTheCompanyBusinessOrEducationProviderIfKnownPage(c.ADDRESS_LINE_1, c.ADDRESS_LINE_2, c.TOWN_OR_CITY, c.COUNTY, c.POSTCODE);
             break;
         case "Enter the company, business or education provider's contact details (if known)":
-            await pages.pafEnterTheCompanyBusinessOrEducationProvidersContactDetailsIfKnownPage.answerOrganisationContactDetails(c.TELEPHONE, c.SAS_HOF_EMAIL, c.WEBSITE);
+            await pages.pafEnterTheCompanyBusinessOrEducationProvidersContactDetailsIfKnownPage.completeEnterTheCompanyBusinessOrEducationProvidersContactDetailsIfKnownPage(c.TELEPHONE, c.SAS_HOF_EMAIL, c.WEBSITE);
             break;
         case 'What is the type of company, business or education provider?':
-            await pages.pafWhatIsTheTypeOfCompanyBusinessOrEducationProviderPage.answerOrganisationType(c.ORGANISATION_TYPE);
+            await pages.pafWhatIsTheTypeOfCompanyBusinessOrEducationProviderPage.completeWhatIsTheTypeOfCompanyBusinessOrEducationProviderPage(c.ORGANISATION_TYPE);
             break;
         case 'Company owner':
-            await pages.pafOrganisationCompanyOwnerPage.answerOrganisationOwnerKnowledge(c.YES);
+            await pages.pafOrganisationCompanyOwnerPage.completeCompanyOwnerOrganisationPage(c.YES);
             break;
         case 'Please tell us anything else about the company, business or education provider that you think we should know':
-            await pages.pafPleaseTellUsAnythingElseAboutTheCompanyBusinessOrEducationProviderThatYouThinkWeShouldKnowPage.answerAdditionalOrganisationInformation(c.TEXT_VALUE);
+            await pages.pafPleaseTellUsAnythingElseAboutTheCompanyBusinessOrEducationProviderThatYouThinkWeShouldKnowPage.completePleaseTellUsAnythingElseAboutTheCompanyBusinessOrEducationProviderThatYouThinkWeShouldKnowPage(c.TEXT_VALUE);
             break;
         case 'Do you want to tell us about another company, business or education provider that is involved in the same crime?':
-            await pages.pafDoYouWantToTellUsAboutAnotherCompanyBusinessOrEducationProviderThatIsInvolvedInTheSameCrimePage.answerAnotherOrganisationInvolved(c.YES, c.TEXT_VALUE);
+            await pages.pafDoYouWantToTellUsAboutAnotherCompanyBusinessOrEducationProviderThatIsInvolvedInTheSameCrimePage.completeDoYouWantToTellUsAboutAnotherCompanyBusinessOrEducationProviderThatIsInvolvedInTheSameCrimePage(c.YES, c.TEXT_VALUE);
             break;
         case 'Other information':
-            await pages.pafOtherInformationPage.answerOtherInformation(c.TEXT_VALUE);
+            await pages.pafOtherInformationPage.completeOtherInformationPage(c.TEXT_VALUE);
             break;
         case 'Do you want to report another crime by the same person or business?':
-            await pages.pafDoYouWantToReportAnotherCrimeByTheSamePersonOrBusinessPage.answerAnotherCrime(c.YES, c.TEXT_VALUE);
+            await pages.pafDoYouWantToReportAnotherCrimeByTheSamePersonOrBusinessPage.completeDoYouWantToReportAnotherCrimeByTheSamePersonOrBusinessPage(c.YES, c.TEXT_VALUE);
             break;
         case 'Please attach any documents which may help us investigate this crime':
-            await pages.pafPleaseAttachAnyDocumentsWhichMayHelpUsInvestigateThisCrimePage.answerAttachments('3');
+            await pages.pafPleaseAttachAnyDocumentsWhichMayHelpUsInvestigateThisCrimePage.completePleaseAttachAnyDocumentsWhichMayHelpUsInvestigateThisCrimePage('3');
             break;
         case 'About You':
-            await pages.pafAboutYouPage.answerHowDidYouFindOutAboutTheCrime(c.TEXT_VALUE);
+            await pages.pafAboutYouPage.completeAboutYouPage(c.TEXT_VALUE);
             break;
         case 'Does anyone else know about the crime?':
-            await pages.pafDoesAnyoneElseKnowAboutTheCrimePage.answerDoesAnyoneElseKnow(c.TEXT_VALUE);
+            await pages.pafDoesAnyoneElseKnowAboutTheCrimePage.completeDoesAnyoneElseKnowAboutTheCrimePage(c.TEXT_VALUE);
             break;
         case 'Have you reported the crime before?':
-            await pages.pafHaveYouReportedTheCrimeBeforePage.answerHaveYouReportedBefore(c.TEXT_VALUE);
+            await pages.pafHaveYouReportedTheCrimeBeforePage.completeHaveYouReportedTheCrimeBeforePage(c.TEXT_VALUE);
             break;
         case 'How do you know this person/ these people?':
-            await pages.pafHowDoYouKnowThisPersonThesePeoplePage.answerHowDoYouKnowThePerson(c.TEXT_VALUE);
+            await pages.pafHowDoYouKnowThisPersonThesePeoplePage.completeHowDoYouKnowThisPersonThesePeoplePage(c.TEXT_VALUE);
             break;
         case 'Can we act on this information without putting you or others at risk?':
-            await pages.pafCanWeActOnThisInformationWithoutPuttingYouOrOthersAtRiskPage.answerCanActWithoutRisk(c.YES);
+            await pages.pafCanWeActOnThisInformationWithoutPuttingYouOrOthersAtRiskPage.completeCanWeActOnThisInformationWithoutPuttingYouOrOthersAtRiskPage(c.YES);
             break;
         case 'Please provide your details.':
-            await pages.pafPleaseProvideYourDetailsPage.answerAboutYouDetails(c.FIRST_NAME, c.LAST_NAME);
+            await pages.pafPleaseProvideYourDetailsPage.completePleaseProvideYourDetailsPage(c.FIRST_NAME, c.LAST_NAME);
             break;
         case 'What is your date of birth?':
-            await pages.pafWhatIsYourDateOfBirthPage.answerAboutYouDateOfBirth(c.DOB);
+            await pages.pafWhatIsYourDateOfBirthPage.completeWhatIsYourDateOfBirthPage(c.DOB);
             break;
         case 'What is your nationality?':
-            await pages.pafWhatIsYourNationalityPage.answerAboutYouNationality(c.NATIONALITY);
+            await pages.pafWhatIsYourNationalityPage.completeWhatIsYourNationalityPage(c.NATIONALITY);
             break;
         case 'What is your gender?':
-            await pages.pafWhatIsYourGenderPage.answerAboutYouGender('Male');
+            await pages.pafWhatIsYourGenderPage.completeWhatIsYourGenderPage('Male');
             break;
         case 'Can we contact you if required, to discuss the information you have provided?':
-            await pages.pafCanWeContactYouIfRequiredToDiscussTheInformationYouHaveProvidedPage.answerAboutYouContactDetails(c.YES);
+            await pages.pafCanWeContactYouIfRequiredToDiscussTheInformationYouHaveProvidedPage.completeCanWeContactYouIfRequiredToDiscussTheInformationYouHaveProvidedPage(c.YES);
             break;
         case 'Are you over 18?':
-            await pages.pafAreYouOver18Page.answerAboutYouOver18(c.YES, c.TELEPHONE, c.TEXT_VALUE);
+            await pages.pafAreYouOver18Page.completeAreYouOver18Page(c.YES, c.TELEPHONE, c.TEXT_VALUE);
             break;
         default:
             throw new Error(`Unknown PAF scenario description: ${pageName}`);

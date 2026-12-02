@@ -23,7 +23,7 @@ export class pafWhatIsTheInstitutionsContactDetailsIfKnownPage extends basePage 
       : "What is the institution's contact details (if known)? – GOV.UK";
   }
 
-  async answerInstitutionContactDetails(testTelephone: string, testSasHofEmail: string, testUrl: string) {
+  async completeWhatIsTheInstitutionsContactDetailsIfKnownPage(testTelephone: string, testSasHofEmail: string, testUrl: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.clearAndEnterTextInElement(this.telephone, testTelephone);
     await this.clearAndEnterTextInElement(this.email, testSasHofEmail);

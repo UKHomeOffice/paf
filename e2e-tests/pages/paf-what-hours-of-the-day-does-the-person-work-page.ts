@@ -19,7 +19,7 @@ export class pafWhatHoursOfTheDayDoesThePersonWorkPage extends basePage {
       : "What hours of the day does the person work? – GOV.UK";
   }
 
-  async answerWorkHours(testText: string) {
+  async completeWhatHoursOfTheDayDoesThePersonWorkPage(testText: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.clearAndEnterTextInElement(this.reportPersonOccupationHours, testText);
     await this.clickContinueButton();

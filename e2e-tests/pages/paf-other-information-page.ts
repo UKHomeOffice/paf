@@ -18,7 +18,7 @@ export class pafOtherInformationPage extends basePage {
       : "Other information – GOV.UK";
   }
 
-  async answerOtherInformation(testText: string) {
+  async completeOtherInformationPage(testText: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.clearAndEnterTextInElement(this.otherInformationTextArea, testText);
     await this.clickContinueButton();

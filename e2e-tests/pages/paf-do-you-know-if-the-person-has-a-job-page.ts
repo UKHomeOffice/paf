@@ -9,7 +9,7 @@ export class pafDoYouKnowIfThePersonHasAJobPage extends basePage {
       : "Do you know if the person has a job? – GOV.UK";
   }
 
-  async answerJobStatus(value: string) {
+  async completeDoYouKnowIfThePersonHasAJobPage(value: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.selectRadioOrCheckOptionWithText(value);
     await this.clickContinueButton();

@@ -31,7 +31,7 @@ export class pafWhatIsTheCompanysContactDetailsIfKnownPage extends basePage {
       : "What is the company's contact details (if known)? – GOV.UK";
   }
 
-  async answerEmployerCompanyContactDetails(testAddressLine1: string, testAddressLine2: string, testAddressTown: string, testAddressCounty: string, testPostcode: string, testTelephone: string) {
+  async completeWhatIsTheCompanysContactDetailsIfKnownPage(testAddressLine1: string, testAddressLine2: string, testAddressTown: string, testAddressCounty: string, testPostcode: string, testTelephone: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.clearAndEnterTextInElement(this.reportPersonOccupationCompanyAddressLine1, testAddressLine1);
     await this.clearAndEnterTextInElement(this.reportPersonOccupationCompanyAddressLine2, testAddressLine2);

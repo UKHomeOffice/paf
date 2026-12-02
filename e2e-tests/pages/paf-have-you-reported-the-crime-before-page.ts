@@ -19,7 +19,7 @@ export class pafHaveYouReportedTheCrimeBeforePage extends basePage {
   }
   readonly pageHeading = this.headerText;
 
-  async answerHaveYouReportedBefore(testText: string) {
+  async completeHaveYouReportedTheCrimeBeforePage(testText: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.clearAndEnterTextInElement(this.haveYouReportedBefore, testText);
     await this.clickContinueButton();

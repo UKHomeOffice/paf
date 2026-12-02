@@ -9,7 +9,7 @@ export class pafWhatIsTheCrimeYouAreReportingPage extends basePage {
       : "What is the crime you are reporting? – GOV.UK";
   }
 
-  async answerCrimeType(crimeType: string) {
+  async completeWhatIsTheCrimeYouAreReportingPage(crimeType: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
 
     switch (crimeType) {

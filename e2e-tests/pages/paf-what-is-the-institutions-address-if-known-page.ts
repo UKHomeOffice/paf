@@ -27,7 +27,7 @@ export class pafWhatIsTheInstitutionsAddressIfKnownPage extends basePage {
       : "What is the institution's address (if known)? – GOV.UK";
   }
 
-  async answerInstitutionAddress(testAddressLine1: string, testAddressLine2: string, testAddressTown: string, testAddressCounty: string, testPostcode: string) {
+  async completeWhatIsTheInstitutionsAddressIfKnownPage(testAddressLine1: string, testAddressLine2: string, testAddressTown: string, testAddressCounty: string, testPostcode: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.clearAndEnterTextInElement(this.addressLineOne, testAddressLine1);
     await this.clearAndEnterTextInElement(this.addressLineTwo, testAddressLine2);

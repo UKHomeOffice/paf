@@ -28,7 +28,7 @@ export class pafWhatIsTheAddressOfTheCompanyBusinessOrEducationProviderIfKnownPa
   }
   readonly pageHeading = this.headerText;
 
-  async answerOrganisationAddress(testAddressLine1: string, testAddressLine2: string, testAddressTown: string, testAddressCounty: string, testPostcode: string) {
+  async completeWhatIsTheAddressOfTheCompanyBusinessOrEducationProviderIfKnownPage(testAddressLine1: string, testAddressLine2: string, testAddressTown: string, testAddressCounty: string, testPostcode: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.clearAndEnterTextInElement(this.companyAddressLine1, testAddressLine1);
     await this.clearAndEnterTextInElement(this.companyAddressLine2, testAddressLine2);
