@@ -10,7 +10,7 @@ export class pafDoesTheCrimeInvolveAnyVehiclesTransportOrTravelPage extends base
   }
   readonly pageHeading = this.headerText;
 
-  async answerTransportInvolvement(transport: string) {
+  async completeDoesTheCrimeInvolveAnyVehiclesTransportOrTravelPage(transport: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
 
     switch (transport) {

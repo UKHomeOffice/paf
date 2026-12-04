@@ -9,7 +9,7 @@ export class pafThePersonPage extends basePage {
       : "The Person – GOV.UK";
   }
 
-  async answerReportIndividual(value: string) {
+  async completeThePersonPage(value: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.selectRadioOrCheckOptionWithText(value);
     await this.clickContinueButton();

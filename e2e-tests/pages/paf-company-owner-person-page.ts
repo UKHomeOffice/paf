@@ -19,7 +19,7 @@ export class pafCompanyOwnerPersonPage extends basePage {
       : "Company Owner – GOV.UK";
   }
 
-  async answerCompanyOwnerKnowledge(value: string) {
+  async completeCompanyOwnerPersonPage(value: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.selectRadioOrCheckOptionWithText(value);
     await this.clickContinueButton();

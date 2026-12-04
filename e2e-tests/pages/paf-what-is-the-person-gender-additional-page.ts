@@ -9,7 +9,7 @@ export class pafWhatIsThePersonGenderAdditionalPage extends basePage {
       : "What is the person's gender? – GOV.UK";
   }
 
-  async answerAdditionalPersonGender(value: string) {
+  async completeWhatIsThePersonGenderAdditionalPage(value: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.selectRadioOrCheckOptionWithText(value);
     await this.clickContinueButton();

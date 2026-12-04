@@ -27,7 +27,7 @@ export class pafWhatAreTheVehiclesDetailsPage extends basePage {
       : "What are the vehicle's details? – GOV.UK";
   }
 
-  async answerPersonVehicleDetails(testText: string) {
+  async completeWhatAreTheVehiclesDetailsPage(testText: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.clearAndEnterTextInElement(this.make, testText);
     await this.clearAndEnterTextInElement(this.model, testText);

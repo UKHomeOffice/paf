@@ -22,7 +22,7 @@ export class pafTellUsTheTimeAndDateTheCrimeWillHappenIfYouKnowThemPage extends 
   }
   readonly pageHeading = this.headerText;
 
-  async answerCrimeDateTime(testFutureDate: string, testTimeHour: string, testTimeMinute: string) {
+  async completeTellUsTheTimeAndDateTheCrimeWillHappenIfYouKnowThemPage(testFutureDate: string, testTimeHour: string, testTimeMinute: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.enterDateOrDob(testFutureDate);
     await this.clearAndEnterTextInElement(this.timeCrimeWillHappenHour, testTimeHour);

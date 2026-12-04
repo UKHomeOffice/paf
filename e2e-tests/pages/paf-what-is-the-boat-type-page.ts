@@ -10,7 +10,7 @@ export class pafWhatIsTheBoatTypePage extends basePage {
   }
   readonly pageHeading = this.headerText;
 
-  async answerBoatType(boatType: string) {
+  async completeWhatIsTheBoatTypePage(boatType: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.selectRadioOrCheckOptionWithText(boatType.replace(' (Boat)', ''));
     await this.clickContinueButton();

@@ -20,7 +20,7 @@ export class pafWhatIsTheTypeOfCompanyBusinessOrEducationProviderPage extends ba
   }
   readonly pageHeading = this.headerText;
 
-  async answerOrganisationType(testOrganisationType: string) {
+  async completeWhatIsTheTypeOfCompanyBusinessOrEducationProviderPage(testOrganisationType: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.clearAndEnterTextInElement(this.companyTypes, testOrganisationType);
     await this.clickContinueButton();

@@ -11,7 +11,7 @@ export class pafPleaseAttachAnyDocumentsWhichMayHelpUsInvestigateThisCrimePage e
   }
   readonly pageHeading = this.headerText;
 
-  async answerAttachments(value: string) {
+  async completePleaseAttachAnyDocumentsWhichMayHelpUsInvestigateThisCrimePage(value: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
 
     switch (value.toLowerCase()) {

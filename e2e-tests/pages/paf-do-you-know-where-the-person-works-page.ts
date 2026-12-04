@@ -9,7 +9,7 @@ export class pafDoYouKnowWhereThePersonWorksPage extends basePage {
       : "Do you know where the person works? – GOV.UK";
   }
 
-  async answerWorkLocationKnown(value: string) {
+  async completeDoYouKnowWhereThePersonWorksPage(value: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.selectRadioOrCheckOptionWithText(value);
     await this.clickContinueButton();

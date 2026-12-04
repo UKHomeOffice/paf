@@ -262,6 +262,8 @@ Feature: PAF validation
     When I choose to complete "What is the person's gender?" page
 # What are the person's forms of identification? page    
     When I choose to complete "What are the person's forms of identification?" page
+# Additional People page
+    When I choose to complete "Additional People" page
 # The Organisation page
     When I choose to complete "The Organisation" page
 # What is the company, business or education provider (if known)? page

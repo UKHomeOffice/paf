@@ -19,7 +19,7 @@ export class pafWhatTypeOfJobOrOccupationDoesThePersonHavePage extends basePage 
       : "What type of job or occupation does the person have? – GOV.UK";
   }
 
-  async answerOccupationType(testOccupation: string) {
+  async completeWhatTypeOfJobOrOccupationDoesThePersonHavePage(testOccupation: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.clearAndEnterTextInElement(this.reportPersonOccupationType, testOccupation);
     await this.clickContinueButton();

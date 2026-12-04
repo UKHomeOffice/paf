@@ -32,7 +32,7 @@ export class pafDoYouWantToTellUsAboutAnotherLocationWhereTheCrimeIsTakingPlaceP
   }
   readonly pageHeading = this.headerText;
 
-  async answerAnotherCrimeLocation(value: string, testAddressLine1: string, testAddressLine2: string, testAddressTown: string, testAddressCounty: string, testPostcode: string, testTelephone: string, testCountryUk: string) {
+  async completeDoYouWantToTellUsAboutAnotherLocationWhereTheCrimeIsTakingPlacePage(value: string, testAddressLine1: string, testAddressLine2: string, testAddressTown: string, testAddressCounty: string, testPostcode: string, testTelephone: string, testCountryUk: string) {
     if (value.trim().toLowerCase() === 'n/a') return;
 
     await this.assertPageTitle(await this.expectedPageTitle());

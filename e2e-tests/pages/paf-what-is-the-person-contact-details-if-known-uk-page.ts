@@ -23,7 +23,7 @@ export class pafWhatIsThePersonContactDetailsIfKnownUkPage extends basePage {
       : "What is the person's contact details (if known) – GOV.UK";
   }
 
-  async answerPersonContactDetailsOutsideUk(testTelephone: string, testSasHofEmail: string) {
+  async completeWhatIsThePersonContactDetailsIfKnownUkPage(testTelephone: string, testSasHofEmail: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.clearAndEnterTextInElement(this.reportPersonLocationOutsideUkMobile, testTelephone);
     await this.clearAndEnterTextInElement(this.reportPersonLocationOutsideUkPhone, testTelephone);

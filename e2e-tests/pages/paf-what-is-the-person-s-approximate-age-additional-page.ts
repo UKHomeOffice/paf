@@ -10,7 +10,7 @@ export class pafWhatIsThePersonSApproximateAgeAdditionalPage extends pafWhatIsTh
   }
   readonly pageHeading = this.headerText;
 
-  async answerAdditionalPersonAge(value: string) {
+  async completeWhatIsThePersonSApproximateAgeAdditionalPage(value: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.selectRadioOrCheckOptionWithText(value);
     await this.clickContinueButton();

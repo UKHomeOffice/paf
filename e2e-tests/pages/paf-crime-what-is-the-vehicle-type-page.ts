@@ -10,7 +10,7 @@ export class pafCrimeWhatIsTheVehicleTypePage extends basePage {
   }
   readonly pageHeading = this.headerText;
 
-  async answerVehicleType(vehicleType: string) {
+  async completeCrimeWhatIsTheVehicleTypePage(vehicleType: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     const parentLabel = this.vehicleParentLabel(vehicleType);
 

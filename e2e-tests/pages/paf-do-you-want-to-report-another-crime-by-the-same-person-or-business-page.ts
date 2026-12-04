@@ -20,7 +20,7 @@ export class pafDoYouWantToReportAnotherCrimeByTheSamePersonOrBusinessPage exten
   }
   readonly pageHeading = this.headerText;
 
-  async answerAnotherCrime(value: string, testText: string) {
+  async completeDoYouWantToReportAnotherCrimeByTheSamePersonOrBusinessPage(value: string, testText: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     if (value.trim().toLowerCase() === 'yes') {
       await this.selectRadioOrCheckOptionWithText('Yes');

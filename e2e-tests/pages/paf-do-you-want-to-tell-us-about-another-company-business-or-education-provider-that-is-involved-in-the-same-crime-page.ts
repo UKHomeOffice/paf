@@ -18,7 +18,7 @@ export class pafDoYouWantToTellUsAboutAnotherCompanyBusinessOrEducationProviderT
       : "Do you want to tell us about another company, business or education provider that is involved in the same crime? – GOV.UK";
   }
 
-  async answerAnotherOrganisationInvolved(value: string, testText: string) {
+  async completeDoYouWantToTellUsAboutAnotherCompanyBusinessOrEducationProviderThatIsInvolvedInTheSameCrimePage(value: string, testText: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.selectRadioOrCheckOptionWithText(value);
     await this.clearAndEnterTextInElement(this.anotherTextArea, testText);

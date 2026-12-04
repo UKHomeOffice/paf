@@ -19,7 +19,7 @@ export class pafPleaseTellUsAnythingElseAboutThePersonYouAreReportingThatYouThin
       : "Please tell us anything else about the person you are reporting that you think we should know – GOV.UK";
   }
 
-  async answerAdditionalPersonInformation(testText: string) {
+  async completePleaseTellUsAnythingElseAboutThePersonYouAreReportingThatYouThinkWeShouldKnowPage(testText: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.clearAndEnterTextInElement(this.reportPersonAnythingElse, testText);
     await this.clickContinueButton();

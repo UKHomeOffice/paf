@@ -9,7 +9,7 @@ export class pafWhenWillTheCrimeHappenPage extends basePage {
       : "When will the crime happen? – GOV.UK";
   }
 
-  async answerWhenCrimeWillHappen(value: string) {
+  async completeWhenWillTheCrimeHappenPage(value: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
 
     switch (value) {

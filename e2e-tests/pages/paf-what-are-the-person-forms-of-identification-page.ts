@@ -23,7 +23,7 @@ export class pafWhatAreThePersonFormsOfIdentificationPage extends basePage {
       : "What are the person's forms of identification? – GOV.UK";
   }
 
-  async answerPersonIdentification(testText: string) {
+  async completeWhatAreThePersonFormsOfIdentificationPage(testText: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.clearAndEnterTextInElement(this.reportPersonPassport, testText);
     await this.clearAndEnterTextInElement(this.reportPersonId, testText);

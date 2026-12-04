@@ -9,7 +9,7 @@ export class pafWhereIsThePersonNowPage extends basePage {
       : "Where is the person now? – GOV.UK";
   }
 
-  async answerPersonCurrentLocation(value: string) {
+  async completeWhereIsThePersonNowPage(value: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.selectRadioOrCheckOptionWithText(value);
     await this.clickContinueButton();

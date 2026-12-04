@@ -19,7 +19,7 @@ export class pafWhatIsThePersonNationalityPage extends basePage {
       : "What is the person's nationality? – GOV.UK";
   }
 
-  async answerPersonNationality(testNationality: string) {
+  async completeWhatIsThePersonNationalityPage(testNationality: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.clearAndEnterTextInElement(this.reportPersonNationality, testNationality);
     await this.clickContinueButton();

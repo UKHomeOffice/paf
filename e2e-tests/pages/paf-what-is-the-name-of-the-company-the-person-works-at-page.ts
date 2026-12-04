@@ -19,7 +19,7 @@ export class pafWhatIsTheNameOfTheCompanyThePersonWorksAtPage extends basePage {
       : "What is the name of the company the person works at? – GOV.UK";
   }
 
-  async answerEmployerCompanyName(testText: string) {
+  async completeWhatIsTheNameOfTheCompanyThePersonWorksAtPage(testText: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.clearAndEnterTextInElement(this.reportPersonOccupationCompanyName, testText);
     await this.clickContinueButton();

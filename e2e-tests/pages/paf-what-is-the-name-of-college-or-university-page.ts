@@ -19,7 +19,7 @@ export class pafWhatIsTheNameOfCollegeOrUniversityPage extends basePage {
       : "What is the name of college or university? – GOV.UK";
   }
 
-  async answerInstitutionName(testText: string) {
+  async completeWhatIsTheNameOfCollegeOrUniversityPage(testText: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.clearAndEnterTextInElement(this.reportPersonStudyName, testText);
     await this.clickContinueButton();

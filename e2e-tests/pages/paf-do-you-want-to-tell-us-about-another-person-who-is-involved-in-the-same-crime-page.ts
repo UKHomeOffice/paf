@@ -9,7 +9,7 @@ export class pafDoYouWantToTellUsAboutAnotherPersonWhoIsInvolvedInTheSameCrimePa
       : "Do you want to tell us about another person who is involved in the same crime? – GOV.UK";
   }
 
-  async answerAnotherPersonInvolved(value: string) {
+  async completeDoYouWantToTellUsAboutAnotherPersonWhoIsInvolvedInTheSameCrimePage(value: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.selectRadioOrCheckOptionWithText(value);
     await this.clickContinueButton();

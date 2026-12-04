@@ -24,7 +24,7 @@ export class pafEnterTheCompanyBusinessOrEducationProvidersContactDetailsIfKnown
   }
   readonly pageHeading = this.headerText;
 
-  async answerOrganisationContactDetails(testTelephone: string, testSasHofEmail: string, testWebsite: string) {
+  async completeEnterTheCompanyBusinessOrEducationProvidersContactDetailsIfKnownPage(testTelephone: string, testSasHofEmail: string, testWebsite: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.clearAndEnterTextInElement(this.companyPhone, testTelephone);
     await this.clearAndEnterTextInElement(this.companyEmail, testSasHofEmail);

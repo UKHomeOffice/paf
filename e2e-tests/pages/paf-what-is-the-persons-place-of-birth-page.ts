@@ -19,7 +19,7 @@ export class pafWhatIsThePersonsPlaceOfBirthPage extends basePage {
       : "What is the person's place of birth? – GOV.UK";
   }
 
-  async answerPersonPlaceOfBirth(testCountry: string) {
+  async completeWhatIsThePersonsPlaceOfBirthPage(testCountry: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.clearAndEnterTextInElement(this.reportPersonPlaceOfBirth, testCountry);
     await this.clickContinueButton();

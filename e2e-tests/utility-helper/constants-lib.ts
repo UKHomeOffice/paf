@@ -33,6 +33,8 @@ export class ConstantsLib {
     static readonly UPLOAD_FILE = path.join(__dirname, '..', 'test-data', 'VPN_Guide_7.36MB.pdf');
     static readonly TIME_HOUR = '13';
     static readonly TIME_MINUTE = '45';
+    static readonly DAY_WORK = '5';
+    static readonly HOURS_WORK = '45';
 }
 
 function requiredEnv(name: string): string {

@@ -93,4 +93,12 @@ export class basePage {
     const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
     return Array.from({ length }, () => alphabet[Math.floor(Math.random() * alphabet.length)]).join('');
   }
+
+  async linkTextIsDisplayed(linkText: string): Promise<boolean> {
+    return await this.page.getByRole('link', { name: linkText }).isVisible();
+  }
+
+  async getUrlForLinkText(linkText: string): Promise<string | null> {
+    return await this.page.getByRole('link', { name: linkText }).getAttribute('href');
+  }
 }

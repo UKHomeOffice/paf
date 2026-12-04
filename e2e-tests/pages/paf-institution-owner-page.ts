@@ -21,7 +21,7 @@ export class pafInstitutionOwnerPage extends basePage {
       : "Institution Owner – GOV.UK";
   }
 
-  async answerInstitutionOwnerKnowledge(value: string, testText: string) {
+  async completeInstitutionOwnerPage(value: string, testText: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.clearAndEnterTextInElement(this.whoOwnsOrManages, testText);
     await this.selectRadioOrCheckOptionWithText(value);

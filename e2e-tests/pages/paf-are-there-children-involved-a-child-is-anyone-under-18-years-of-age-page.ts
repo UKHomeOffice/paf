@@ -10,7 +10,7 @@ export class pafAreThereChildrenInvolvedAChildIsAnyoneUnder18YearsOfAgePage exte
   }
   readonly pageHeading = this.headerText;
 
-  async answerChildrenInvolved(childrenInvolved: string) {
+  async completeAreThereChildrenInvolvedAChildIsAnyoneUnder18YearsOfAgePage(childrenInvolved: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.selectRadioOrCheckOptionWithText(childrenInvolved);
     await this.clickContinueButton();

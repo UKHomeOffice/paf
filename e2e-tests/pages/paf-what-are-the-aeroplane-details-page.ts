@@ -32,7 +32,7 @@ export class pafWhatAreTheAeroplaneDetailsPage extends basePage {
   }
   readonly pageHeading = this.headerText;
 
-  async answerAeroplaneDetails(testAirline: string, testFlightNumber: string, testCountry: string, testText: string, testDepartureTime: string, testArrivalTime: string) {
+  async completeWhatAreTheAeroplaneDetailsPage(testAirline: string, testFlightNumber: string, testCountry: string, testText: string, testDepartureTime: string, testArrivalTime: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.clearAndEnterTextInElement(this.airlineCompany, testAirline);
     await this.clearAndEnterTextInElement(this.airlineFlightNumber, testFlightNumber);

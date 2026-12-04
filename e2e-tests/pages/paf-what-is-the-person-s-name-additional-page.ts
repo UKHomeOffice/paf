@@ -23,7 +23,7 @@ export class pafWhatIsThePersonSNameAdditionalPage extends basePage {
   }
   readonly pageHeading = this.headerText;
 
-  async answerAdditionalPersonName(testFirstName: string, testLastName: string, testNickname: string) {
+  async completeWhatIsThePersonSNameAdditionalPage(testFirstName: string, testLastName: string, testNickname: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.clearAndEnterTextInElement(this.personAddFirstName, testFirstName);
     await this.clearAndEnterTextInElement(this.personAddFamilyName, testLastName);

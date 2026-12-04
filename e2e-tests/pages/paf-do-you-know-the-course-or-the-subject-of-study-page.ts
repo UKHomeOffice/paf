@@ -19,7 +19,7 @@ export class pafDoYouKnowTheCourseOrTheSubjectOfStudyPage extends basePage {
       : "Do you know the course or the subject of study? – GOV.UK";
   }
 
-  async answerStudySubject(testText: string) {
+  async completeDoYouKnowTheCourseOrTheSubjectOfStudyPage(testText: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.clearAndEnterTextInElement(this.reportPersonStudySubject, testText);
     await this.clickContinueButton();

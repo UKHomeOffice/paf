@@ -9,15 +9,9 @@ export class pafReportAnImmigrationOrCustomsCrimePublicAllegationsFormPage exten
 
   constructor(page: Page) {
     super(page);
-    this.startNowButton = page.getByRole('button', { name: 'Start now' })
-      .or(page.getByRole('link', { name: 'Start now' }))
-      .or(page.locator('input[value="Start now"]'));
-
-    this.acceptCookiesButton = page.getByRole('button', { name: 'Accept additional cookies' })
-      .or(page.locator('#accept-cookies-button'));
-      
-    this.hideCookiesMessageButton = page.getByRole('button', { name: 'Hide this message' })
-      .or(page.locator('#hide-accept-cookie-banner'));
+    this.startNowButton = page.locator('input[value="Start Now"]');
+    this.acceptCookiesButton = page.locator('#accept-cookies-button');
+    this.hideCookiesMessageButton = (page.locator('#hide-accept-cookie-banner'));
   }
 
   async expectedPageTitle(): Promise<string> {
@@ -30,10 +24,7 @@ export class pafReportAnImmigrationOrCustomsCrimePublicAllegationsFormPage exten
 
   async openPaf() {
     await this.page.goto('/');
-    await this.acceptCookies();
-  }
 
-  async acceptCookies() {
     if (await this.acceptCookiesButton.isVisible()) {
       await this.acceptCookiesButton.click();
     }
@@ -43,7 +34,7 @@ export class pafReportAnImmigrationOrCustomsCrimePublicAllegationsFormPage exten
     }
   }
 
-  async start() {
+  async completepafReportAnImmigrationOrCustomsCrimePublicAllegationsFormPage() {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.startNowButton.click();
   }

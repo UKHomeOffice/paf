@@ -21,7 +21,7 @@ export class pafAreYouOver18Page extends basePage {
       : "Are you over 18? – GOV.UK";
   }
 
-  async answerAboutYouOver18(value: string, testTelephone: string, testText: string) {
+  async completeAreYouOver18Page(value: string, testTelephone: string, testText: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     if (value.trim().toLowerCase() === 'yes') {
       await this.selectRadioOrCheckOptionWithText('Yes');

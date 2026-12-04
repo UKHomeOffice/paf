@@ -19,7 +19,7 @@ export class pafWhatIsYourNationalityPage extends basePage {
   }
   readonly pageHeading = this.headerText;
 
-  async answerAboutYouNationality(testNationality: string) {
+  async completeWhatIsYourNationalityPage(testNationality: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.clearAndEnterTextInElement(this.aboutYouNationality, testNationality);
     await this.clickContinueButton();

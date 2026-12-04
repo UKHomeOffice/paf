@@ -19,7 +19,7 @@ export class pafWhatDaysDoesThePersonWorkPage extends basePage {
       : "What days does the person work? – GOV.UK";
   }
 
-  async answerWorkDays(testText: string) {
+  async completeWhatDaysDoesThePersonWorkPage(testText: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.clearAndEnterTextInElement(this.reportPersonOccupationDays, testText);
     await this.clickContinueButton();

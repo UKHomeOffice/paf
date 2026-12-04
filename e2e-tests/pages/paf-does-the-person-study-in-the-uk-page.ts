@@ -9,7 +9,7 @@ export class pafDoesThePersonStudyInTheUKPage extends basePage {
       : "Does the person study in the UK? – GOV.UK";
   }
 
-  async answerStudyInUk(value: string) {
+  async completeDoesThePersonStudyInTheUKPage(value: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.selectRadioOrCheckOptionWithText(value);
     await this.clickContinueButton();

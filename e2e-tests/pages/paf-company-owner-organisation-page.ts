@@ -20,7 +20,7 @@ export class pafCompanyOwnerOrganisationPage extends basePage {
   }
   readonly pageHeading = this.headerText;
 
-  async answerOrganisationOwnerKnowledge(value: string) {
+  async completeCompanyOwnerOrganisationPage(value: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.selectRadioOrCheckOptionWithText(value);
     await this.clickContinueButton();

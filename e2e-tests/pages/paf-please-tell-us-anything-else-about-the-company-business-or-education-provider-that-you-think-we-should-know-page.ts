@@ -19,7 +19,7 @@ export class pafPleaseTellUsAnythingElseAboutTheCompanyBusinessOrEducationProvid
       : "Please tell us anything else about the company, business or education provider that you think we should know – GOV.UK";
   }
 
-  async answerAdditionalOrganisationInformation(testText: string) {
+  async completePleaseTellUsAnythingElseAboutTheCompanyBusinessOrEducationProviderThatYouThinkWeShouldKnowPage(testText: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.clearAndEnterTextInElement(this.companyOtherInfo, testText);
     await this.clickContinueButton();

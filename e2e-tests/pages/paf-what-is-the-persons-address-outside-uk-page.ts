@@ -29,7 +29,7 @@ export class pafWhatIsThePersonsAddressOutsideUKPage extends basePage {
       : "What is the person's address (Outside UK)? – GOV.UK";
   }
 
-  async answerPersonAddressOutsideUk(testAddressLine1: string, testAddressLine2: string, testAddressTown: string, testAddressCounty: string, testPostcode: string, testCountry: string) {
+  async completeWhatIsThePersonsAddressOutsideUKPage(testAddressLine1: string, testAddressLine2: string, testAddressTown: string, testAddressCounty: string, testPostcode: string, testCountry: string) {
     await this.assertPageTitle(await this.expectedPageTitle());
     await this.clearAndEnterTextInElement(this.reportPersonLocationOutsideUkAddressLine1, testAddressLine1);
     await this.clearAndEnterTextInElement(this.reportPersonLocationOutsideUkAddressLine2, testAddressLine2);
