@@ -82,11 +82,7 @@ spec:
                   name: keycloak-client
                   key: secret
             - name: SEND_TO_VERINT
-              #{{ if or (eq .KUBE_NAMESPACE .UAT_ENV) (eq .KUBE_NAMESPACE .PROD_ENV) }}
-              #value: "true"
-              #{{ else }}
               value: "false"
-              #{{ end }}
             - name: KEYCLOAK_CLIENT_ID
               valueFrom:
                 secretKeyRef:
