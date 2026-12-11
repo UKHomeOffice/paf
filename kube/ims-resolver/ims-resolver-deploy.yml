@@ -81,6 +81,8 @@ spec:
                 secretKeyRef:
                   name: keycloak-client
                   key: secret
+            - name: SEND_TO_VERINT
+              value: "false"
             - name: KEYCLOAK_CLIENT_ID
               valueFrom:
                 secretKeyRef:
