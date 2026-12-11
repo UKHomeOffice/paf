@@ -969,12 +969,12 @@
     "@parcel/watcher-win32-arm64" "2.6.0"
     "@parcel/watcher-win32-x64" "2.6.0"
 
-"@playwright/test@1.65.0":
-  version "1.65.0"
-  resolved "https://registry.yarnpkg.com/@playwright/test/-/test-1.65.0.tgz#11038333bcbe91badadbb1dbf0449d252c754f2e"
-  integrity sha512-iGURLGuKDLakSEl7Pgfv8h7f+XLT+V861Wfhz0zlEl5nyFuKUopdkFBPKqTllTUp06aOwPuH8iuUEb3yp3MpbQ==
+"@playwright/test@1.65.2":
+  version "1.65.2"
+  resolved "https://registry.yarnpkg.com/@playwright/test/-/test-1.65.2.tgz#7fc283a18f48fded9224827224af44c965aa0b41"
+  integrity sha512-YCNiTHPXCL7V3SOXfjAW27WcmwhqtInvsSbz8by1nRKZ7n6/GGgZfXtEx2ALLs+yUpiMptPFCT9V4HskTVw8Tg==
   dependencies:
-    playwright "1.65.0"
+    playwright "1.65.2"
 
 "@rollup/plugin-commonjs@^29.0.3":
   version "29.0.3"
@@ -1524,19 +1524,19 @@ allure-commandline@^2.46.2:
   resolved "https://registry.yarnpkg.com/allure-commandline/-/allure-commandline-2.46.2.tgz#9a52b814b4d1a74d0ed3b70e372e9574ec7c1d4d"
   integrity sha512-kzC9ZpKihGwRPOZoJNNxoXUouGShDsC+IH646fMLfdLL3cLHJDw4nvjIyces1+7tnIL2noCTz268IA70QNm/7g==
 
-allure-js-commons@3.15.0:
-  version "3.15.0"
-  resolved "https://registry.yarnpkg.com/allure-js-commons/-/allure-js-commons-3.15.0.tgz#83b3ea09bf150cd5afb57fc65972035b6e595885"
-  integrity sha512-UpRChK/WIqb/xJcXa8qOXx2k/AkNPDhqDCseNrvqpk6ZqmbMQIVoERA/kuCwhtssyR++74BY9zivcJZhAYxfrA==
+allure-js-commons@3.16.0:
+  version "3.16.0"
+  resolved "https://registry.yarnpkg.com/allure-js-commons/-/allure-js-commons-3.16.0.tgz#627a1ca23958b77c423a9817c30e0295ab3ec012"
+  integrity sha512-lnH+PBoz8CadNrgkQWGnz4h758kLbSg2q/rqtb1tx79BblScKiTXSXji7jr0aJzDg1sMwYM4QKfskba8Q2g7iQ==
   dependencies:
     md5 "^2.3.0"
 
-allure-playwright@^3.15.0:
-  version "3.15.0"
-  resolved "https://registry.yarnpkg.com/allure-playwright/-/allure-playwright-3.15.0.tgz#f109098668c97ec7caecbca6b7d62200286417e7"
-  integrity sha512-PVPvd4lsQ0ruqylk/LmNTfoeSYjCREKIjqUUx56R2zgGQpSeek1ibqlKuG5BPCLnA4pBW5U9r3EKFtMeEQ74XQ==
+allure-playwright@^3.16.0:
+  version "3.16.0"
+  resolved "https://registry.yarnpkg.com/allure-playwright/-/allure-playwright-3.16.0.tgz#4e16cbcc48a81052cd31e45bef95b8dac4d07af6"
+  integrity sha512-a7NOcWdqMTmJhX3HzsQhNca5eZMlYMMlvzA7P96UbJxtFAgvifSq4S8UXQdmMACBSuVXu/0NgemcpG8AjU5KXQ==
   dependencies:
-    allure-js-commons "3.15.0"
+    allure-js-commons "3.16.0"
 
 ansi-regex@^5.0.1:
   version "5.0.1"
@@ -3208,10 +3208,10 @@ foreground-child@^3.3.0:
     cross-spawn "^7.0.6"
     signal-exit "^4.0.1"
 
-form-data@^4.0.6:
-  version "4.0.6"
-  resolved "https://registry.yarnpkg.com/form-data/-/form-data-4.0.6.tgz#28e864e1b786dbebb68db1f452f9635278665827"
-  integrity sha512-vKatAh4SlVfgbv+YtmhiRjhEMJsYpsG1Y2rMQtR+SVSbytsSD1YGzDIcrAJmdFec88u/+VoGmxnl+80gL1tRCQ==
+form-data@^4.0.6, form-data@^4.0.7:
+  version "4.0.7"
+  resolved "https://registry.yarnpkg.com/form-data/-/form-data-4.0.7.tgz#c5375d74c3eb02b81f86f6556106d7507073b1f2"
+  integrity sha512-ih1mhUKO67ZUiadFzRnVmvt++G5h/Cvz2+NBUrxB9ll8z89J3sTnvxRWFXPNttCUE0+XYUnWm8zrBx2xJ89J5g==
   dependencies:
     asynckit "^0.4.0"
     combined-stream "^1.0.8"
@@ -5094,17 +5094,17 @@ playwright-bdd@^9.2.0:
     mime-types "^3.0.2"
     tinyglobby "0.2.17"
 
-playwright-core@1.65.0:
-  version "1.65.0"
-  resolved "https://registry.yarnpkg.com/playwright-core/-/playwright-core-1.65.0.tgz#2b4671949db79c6ea47facf09f4aeffb90bc5c7f"
-  integrity sha512-vNSKgH6YqtN7cdT/L334zo0a+YwkrpicyrHJlWWPIm/Q+Nn2SWInil01oT0mbu96U4GgoRtCYQD9CzJQgju+lA==
+playwright-core@1.65.2:
+  version "1.65.2"
+  resolved "https://registry.yarnpkg.com/playwright-core/-/playwright-core-1.65.2.tgz#10b242db00a3cf9d01d2cc38cd91afb66664be6c"
+  integrity sha512-aHu9F46Mx5ha9iiB+VLZMUUtex3PBw4am9MHptc0IXaJhz++6YXsH96eEyThwCwMkIUiB8TdZcwXqnb3xKDzmA==
 
-playwright@1.65.0:
-  version "1.65.0"
-  resolved "https://registry.yarnpkg.com/playwright/-/playwright-1.65.0.tgz#d890f700bf7a04b42cbdc4baab8d0e16b1d73f41"
-  integrity sha512-F3AMWcR44qMBt4kq+6Kb6mX7bjGXshktKFOPULd7reED6ZJWevjbNRqysP7q+AATE9kdPEZBibex1BYsvpVoeA==
+playwright@1.65.2:
+  version "1.65.2"
+  resolved "https://registry.yarnpkg.com/playwright/-/playwright-1.65.2.tgz#0d52d659720f7bd5fe1bfd26602c442092e23487"
+  integrity sha512-Bfg9lfUnqknFzjWrvz2GMckl656TWYwDHiR+T8MQK1V+Sp1D+ODuxpcsnMQ31BYH+LBiKs6kXRMInesqO8F41w==
   dependencies:
-    playwright-core "1.65.0"
+    playwright-core "1.65.2"
 
 possible-typed-array-names@^1.0.0, possible-typed-array-names@^1.1.0:
   version "1.1.0"
@@ -5125,10 +5125,10 @@ prelude-ls@^1.2.1:
   resolved "https://registry.yarnpkg.com/prelude-ls/-/prelude-ls-1.2.1.tgz#debc6489d7a6e6b0e7611888cec880337d316396"
   integrity sha512-vkcDPrRZo1QZLbn5RLGPpg/WmIQ65qoWWhcGKf/b5eplkkarX0m9z8ppCat4mlOqUsWpyNuYgO3VRyrYHSzX5g==
 
-prettier@^3.9.9:
-  version "3.10.1"
-  resolved "https://registry.yarnpkg.com/prettier/-/prettier-3.10.1.tgz#00b1c1872f9650ec22093d5bdafdca0fe6760f77"
-  integrity sha512-70vp3ZUYoPlFbF9uiTdXHUUCGEIp7d4+6p+8DYbkm2jP7x/3i/paXVF6dopSI3zd/CEitrZN1rc4i85xWmmXlg==
+prettier@^3.10.2:
+  version "3.10.2"
+  resolved "https://registry.yarnpkg.com/prettier/-/prettier-3.10.2.tgz#b5cecbafb490b54f749723ca735ee3407a5834c9"
+  integrity sha512-VQGIFOC0JNYLvfT57+Tre9wvgpc1Njx0JcnTDwRD6IFQGPTfPMghvi2A7gSwa/I0emKTK4KpBIN4mWYHyCDNDQ==
 
 process-nextick-args@~2.0.0:
   version "2.0.1"
