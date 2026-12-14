@@ -39,7 +39,7 @@ spec:
     spec:
       containers:
         - name: ims-resolver
-          image: quay.io/ukhomeofficedigital/ims-resolver:3.0.0@sha256:0929a797fa1302fa1577dc36d8f23df4a2aee66c7bc339a4cedc5380c2acdc13
+          image: quay.io/ukhomeofficedigital/ims-resolver:3.1.0@sha256:56e944a6c1e0695fe808fdb0f617d9bbafcc5a611e8ddb5c0f94986bb8433445
           imagePullPolicy: Always
           envFrom:
             - configMapRef:
