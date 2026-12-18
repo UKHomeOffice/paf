@@ -6,7 +6,7 @@ let settings = require('./hof.settings');
 const config = require('./config.js');
 const fileUploadConfig = require('./apps/paf/models/file-upload-config');
 const busboy = require('busboy');
-const BufferList = require('bl').default;
+const { buffer } = require('node:stream/consumers');
 const _ = require('lodash');
 
 settings = Object.assign({}, settings, {
@@ -70,11 +70,11 @@ app.use((req, res, next) => {
       next(err);
     };
 
+    const pendingFiles = [];
+    let fileError;
+
     bb.on('file', function (key, file, fileInfo) {
-      file.pipe(new BufferList((err, data) => {
-        if (err) {
-          return complete(err);
-        }
+      pendingFiles.push(buffer(file).then(data => {
         if (!(data.length || fileInfo.filename)) {
           return;
         }
@@ -93,11 +93,14 @@ app.use((req, res, next) => {
         } else {
           req.files[key] = fileData;
         }
+      }, err => {
+        fileError = fileError || err;
       }));
     });
 
     bb.on('error', complete);
-    bb.on('finish', () => complete());
+    // buffer() resolves asynchronously, so wait for every file before continuing
+    bb.on('finish', () => Promise.all(pendingFiles).then(() => complete(fileError)));
     req.files = req.files || {};
     req.body = req.body || {};
     req.pipe(bb);
