@@ -1,6 +1,7 @@
 'use strict';
 
 const { EventEmitter } = require('events');
+const { Readable } = require('stream');
 const { expect } = require('chai');
 const proxyquire = require('proxyquire');
 
@@ -22,12 +23,15 @@ describe('server multipart middleware', () => {
         upload: { maxFileSizeInBytes: 2048 }
       },
       './apps/paf/models/file-upload-config': { maxFileSizeInBytes: 2048 },
-      busboy,
-      bl: { default: function BufferList(callback) { return callback; } }
+      busboy
     });
 
     return { app, busboy };
   };
+
+  const fileStream = (data, truncated = false) => Object.assign(Readable.from([data]), { truncated });
+  const errorStream = () => new Readable({ read() { this.destroy(new Error('stream error')); } });
+  const flush = () => new Promise(resolve => setImmediate(resolve));
 
   const multipartMiddleware = app => app.use.lastCall.args[0];
 
@@ -50,7 +54,7 @@ describe('server multipart middleware', () => {
     expect(req.pipe).not.to.have.been.called;
   });
 
-  it('passes configured upload limits and parses fields and file metadata', () => {
+  it('passes configured upload limits and parses fields and file metadata', async () => {
     const { app, busboy } = loadServer();
     const middleware = multipartMiddleware(app);
     const req = createRequest(true);
@@ -68,16 +72,14 @@ describe('server multipart middleware', () => {
     parser.emit('field', 'description', 'test field');
     expect(req.body.description).to.equal('test field');
 
-    const file = {
-      truncated: false,
-      pipe: callback => callback(null, data)
-    };
-    parser.emit('file', 'attachment', file, {
+    parser.emit('file', 'attachment', fileStream(data), {
       filename: 'evidence.txt',
       encoding: '7bit',
       mimeType: 'text/plain'
     });
     parser.emit('finish');
+    expect(next).not.to.have.been.called;
+    await flush();
 
     expect(req.files.attachment).to.deep.equal({
       data,
@@ -90,7 +92,7 @@ describe('server multipart middleware', () => {
     expect(next).to.have.been.calledOnceWithExactly(undefined);
   });
 
-  it('stores uploads as arrays when multi-file mode is enabled', () => {
+  it('stores uploads as arrays when multi-file mode is enabled', async () => {
     const { app } = loadServer({ multi: true });
     const req = createRequest(true);
     const next = sinon.spy();
@@ -99,47 +101,52 @@ describe('server multipart middleware', () => {
     middleware(req, {}, next);
     const parser = req.pipe.firstCall.args[0];
     const fileInfo = { filename: 'one.png', encoding: '7bit', mimeType: 'image/png' };
-    const firstFile = { truncated: false, pipe: callback => callback(null, Buffer.from('1')) };
-    const secondFile = { truncated: false, pipe: callback => callback(null, Buffer.from('2')) };
+    const firstFile = fileStream(Buffer.from('1'));
+    const secondFile = fileStream(Buffer.from('2'));
 
     parser.emit('file', 'attachments', firstFile, fileInfo);
     parser.emit('file', 'attachments', secondFile, { ...fileInfo, filename: 'two.png' });
+    parser.emit('finish');
+    await flush();
 
     expect(req.files.attachments).to.have.length(2);
     expect(req.files.attachments.map(file => file.name)).to.deep.equal(['one.png', 'two.png']);
   });
 
-  it('records truncated uploads with null data and size', () => {
+  it('records truncated uploads with null data and size', async () => {
     const { app } = loadServer();
     const req = createRequest(true);
     multipartMiddleware(app)(req, {}, sinon.spy());
     const parser = req.pipe.firstCall.args[0];
-    const file = {
-      truncated: true,
-      pipe: callback => callback(null, Buffer.from('partial'))
-    };
-
-    parser.emit('file', 'attachment', file, {
+    parser.emit('file', 'attachment', fileStream(Buffer.from('partial'), true), {
       filename: 'large.bin',
       encoding: '7bit',
       mimeType: 'application/octet-stream'
     });
+    parser.emit('finish');
+    await flush();
 
     expect(req.files.attachment).to.include({ data: null, size: null, truncated: true });
   });
 
-  it('ignores file data that has an error or no content and no filename', () => {
+  it('ignores empty files and passes stream errors to next after all files settle', async () => {
     const { app } = loadServer();
     const req = createRequest(true);
-    multipartMiddleware(app)(req, {}, sinon.spy());
+    const next = sinon.spy();
+    multipartMiddleware(app)(req, {}, next);
     const parser = req.pipe.firstCall.args[0];
-    const emptyFile = { truncated: false, pipe: callback => callback(null, Buffer.alloc(0)) };
-    const erroredFile = { truncated: false, pipe: callback => callback(new Error('stream error')) };
+    const emptyFile = fileStream(Buffer.alloc(0));
+    const erroredFile = errorStream();
 
     parser.emit('file', 'empty', emptyFile, { filename: '', encoding: '7bit', mimeType: 'text/plain' });
     parser.emit('file', 'broken', erroredFile, { filename: 'broken.txt', encoding: '7bit', mimeType: 'text/plain' });
 
+    parser.emit('finish');
+    await flush();
+
     expect(req.files).to.deep.equal({});
+    expect(next).to.have.been.calledOnce;
+    expect(next.firstCall.args[0]).to.be.an('error').with.property('message', 'stream error');
   });
 
   it('passes Busboy construction and parser errors to next and does not continue after parser error', () => {
