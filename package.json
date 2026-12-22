@@ -64,6 +64,9 @@
     "supertest-session": "^5.0.1",
     "typescript": "^7.0.2"
   },
+  "resolutions": {
+    "semver": "7.8.6"
+  },
   "mocha": {
     "reporter": "spec",
     "require": "test/setup.js",
