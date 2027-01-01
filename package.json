@@ -43,7 +43,7 @@
     "@playwright/test": "1.66.1",
     "@types/node": "^26.6.12",
     "allure-commandline": "^2.46.2",
-    "allure-playwright": "^3.16.0",
+    "allure-playwright": "^3.17.0",
     "chai": "^6.2.2",
     "chai-as-promised": "^8.0.2",
     "chai-subset": "^1.6.0",
